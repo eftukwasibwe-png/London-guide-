@@ -1,0 +1,2575 @@
+{
+"Barking and Dagenham": {
+"n": "Barking and Dagenham",
+"r": "London borough",
+"c": [
+{
+"t": "Temporary accommodation & housing allocation",
+"d": "The council's own ombudsman report says complaints about temporary accommodation and housing allocations have surged, often involving vulnerable residents.",
+"s": [
+[
+"LBBD ombudsman performance report",
+"https://www.lbbd.gov.uk/sites/default/files/2025-09/LGSCO%20and%20HO%20Report%20.pdf"
+]
+],
+"k": "housing"
+},
+{
+"t": "Borough-wide parking zone expansion",
+"d": "The council plans to extend permit parking zones to the last 25% of the borough by 2028; residents have petitioned against permit fees and new zones.",
+"s": [
+[
+"Barking & Dagenham Post",
+"https://www.barkinganddagenhampost.co.uk/news/26532611.controlled-parking-zones-planned-across-barking-dagenham/"
+],
+[
+"Barking & Dagenham Star (LDRS)",
+"https://barkingstar.co.uk/2026/09/03/borough-wide-expansion-of-permit-parking-set-to-be-considered-by-councillors/"
+],
+[
+"Petition: scrap permit fees",
+"https://www.change.org/p/scrap-resident-parking-permit-fees-in-lbbd"
+]
+],
+"k": "roads"
+},
+{
+"t": "Anti-social behaviour",
+"d": "ASB is the most reported crime in Barking Riverside; residents near Goodmayes Park report alleyway ASB and rough sleeping behind gardens.",
+"s": [
+[
+"Met Police – Barking Riverside crime data",
+"https://www.met.police.uk/area/your-area/met/barking-and-dagenham/barking-riverside/on-the-team/top-reported-crimes-in-this-area"
+],
+[
+"Met Police – Becontree priorities",
+"https://www.met.police.uk/area/your-area/met/barking-and-dagenham/becontree/on-the-team/our-priorities"
+]
+],
+"k": "crime"
+},
+{
+"t": "Council home repairs & heating failures",
+"d": "Housing Ombudsman cases include repeated loss of communal heating and hot water, with the council offering affected residents compensation.",
+"s": [
+[
+"Housing Ombudsman decision 202438161",
+"https://www.housing-ombudsman.org.uk/decisions/london-borough-of-barking-and-dagenham-202438161/"
+]
+],
+"k": "housing"
+}
+],
+"x": {
+"t": 24389,
+"r": 104.8,
+"a": 4577,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 8333,
+"r": 35.8
+},
+{
+"c": "Vehicle crime",
+"n": 2132,
+"r": 9.2
+},
+{
+"c": "Other theft",
+"n": 1612,
+"r": 6.9
+}
+],
+"u": "https://opencrime.co.uk/greater-london/barking-and-dagenham/"
+}
+},
+"Barnet": {
+"n": "Barnet",
+"r": "London borough",
+"c": [
+{
+"t": "Controlled parking zones & parking charges",
+"d": "Residents in Underhill and around Barnet Hospital fought CPZs and pay-by-phone charges; one experimental CPZ went ahead despite 61% opposition.",
+"s": [
+[
+"Barnet Society – Underhill deputations",
+"https://www.barnetsociety.org.uk/two-deputations-from-underhill-challenge-barnet-councillors-over-their-failure-to-consult-residents-and-take-local-views-into-account/"
+],
+[
+"Barnet Society – Mays Lane parking",
+"https://www.barnetsociety.org.uk/blacked-out-parking-signs-thought-to-be-indication-of-anger-and-frustration-at-barnet-councils-pay-by-phone-parking-charges-in-mays-lane/"
+]
+],
+"k": "roads"
+},
+{
+"t": "Bin collection cuts & council tax",
+"d": "In a residents' survey on bin changes, 89% said bins are already full or overflowing by collection day, and one in four comments raised council tax.",
+"s": [
+[
+"Barnet Post – Don't bin residents' ideas",
+"https://barnetpost.co.uk/2026/10/27/dont-bin-residents-ideas/"
+]
+],
+"k": "waste"
+},
+{
+"t": "Overdevelopment (High Barnet station flats)",
+"d": "A 283-flat scheme on High Barnet station car park was refused by the council but approved by City Hall, angering local groups.",
+"s": [
+[
+"Barnet Residents Association news",
+"https://barnetresidentsassociation.org.uk/news/2026/05"
+]
+],
+"k": "planning"
+},
+{
+"t": "Housing advice & homelessness handling",
+"d": "The ombudsman found the council gave a resident wrong housing advice, leaving him in debt and distress.",
+"s": [
+[
+"North London News",
+"https://northlondonnews.co.uk/local/barnet/barnet-council/barnet-council-wrong-housing-advice-caused-resident-distress-2026/"
+]
+],
+"k": "housing"
+}
+],
+"x": {
+"t": 37559,
+"r": 92.7,
+"a": 8815,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 9244,
+"r": 22.8
+},
+{
+"c": "Vehicle crime",
+"n": 3795,
+"r": 9.4
+},
+{
+"c": "Shoplifting",
+"n": 3373,
+"r": 8.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/barnet/"
+}
+},
+"Bexley": {
+"n": "Bexley",
+"r": "London borough",
+"c": [
+{
+"t": "Fly-tipping & potholes",
+"d": "Belvedere residents describe long-standing potholes and dumped rubbish attracting rats and foxes; the council has issued hundreds of fly-tipping fines there.",
+"s": [
+[
+"LDRS via Edinburgh News syndication",
+"https://www.edinburghnews.scotsman.com/watch-this/see-nightmare-potholes-and-revolting-rubbish-fly-tipping-that-leave-mum-wanting-to-move-away-4898573"
+]
+],
+"k": "waste"
+},
+{
+"t": "Council tax and charges rising",
+"d": "Council tax, parking and garden-waste charges were raised; residents told reporters council tax rises were among their main grievances before the May 2026 elections.",
+"s": [
+[
+"South London News – election concerns",
+"https://southlondonnews.co.uk/local/bexley/could-reform-uk-shatter-bexleys-tory-heartland-farage-launches-bexley-2026/"
+],
+[
+"Bexley Labour – budget meeting",
+"https://bexleylabour.org.uk/480-2/"
+]
+],
+"k": "money"
+},
+{
+"t": "Loss of park space (Danson Park Go Ape)",
+"d": "A high-ropes course was approved in Danson Park despite a 2,000-signature petition and 650 objections.",
+"s": [
+[
+"Greenwich Wire",
+"https://greenwichwire.co.uk/2026/06/12/go-ape-danson-park-bexley-council-welling-bexleyheath/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Estate demolition (Lesnes Estate)",
+"d": "Remaining residents of the 596-home Lesnes Estate in Thamesmead are fighting demolition plans, now subject to judicial review.",
+"s": [
+[
+"Greenwich Wire – Bexley Council tag",
+"https://greenwichwire.co.uk/tag/bexley-council/"
+]
+],
+"k": "housing"
+}
+],
+"x": {
+"t": 20071,
+"r": 78.3,
+"a": 4219,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 6200,
+"r": 24.2
+},
+{
+"c": "Vehicle crime",
+"n": 1626,
+"r": 6.3
+},
+{
+"c": "Shoplifting",
+"n": 1596,
+"r": 6.2
+}
+],
+"u": "https://opencrime.co.uk/greater-london/bexley/"
+}
+},
+"Brent": {
+"n": "Brent",
+"r": "London borough",
+"c": [
+{
+"t": "Fly-tipping & dirty streets",
+"d": "Residents' deputations to scrutiny committee complained about fly-tipping and litter, even as the council reports incidents more than halved since 2022/23.",
+"s": [
+[
+"Brent scrutiny minutes Feb 2026",
+"https://democracy.brent.gov.uk/documents/s158860/Draft%20RPR%20Minutes%20-%2024%20February%202026.pdf"
+],
+[
+"Brent Council fly-tipping figures",
+"https://www.brent.gov.uk/news-in-brent/2026/february/flytipping-fines-up-fivefold-as-brents-enforcement-drive-pays-off"
+]
+],
+"k": "waste"
+},
+{
+"t": "Unsafe, poorly maintained council blocks",
+"d": "Roy Smith House tenants protested at the Civic Centre in Nov 2026 over broken doors, squatters, drug use and fires after three years of complaints.",
+"s": [
+[
+"Asian Standard",
+"https://www.asianstandard.co.uk/brent-council-tenants-protest-over-broken-doors-fires-and-safety-fears-at-north-london-flats/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Shortage of social housing",
+"d": "Facing 'extremely high demand', the council consulted on tightening social housing allocation rules affecting thousands on its register.",
+"s": [
+[
+"Harrow Online",
+"https://harrowonline.org/2026/08/05/thousands-of-brent-residents-could-be-impacted-by-councils-social-housing-changes/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Recycling scheme confusion",
+"d": "The council admitted recycling performance was 'not good enough' and is rolling back its blue-sack scheme after resident frustration.",
+"s": [
+[
+"North London News",
+"https://northlondonnews.co.uk/local/brent/brent-council/brent-council-rolls-back-blue-sack-recycling-amid-performance-issues-2026/"
+]
+],
+"k": "waste"
+}
+],
+"x": {
+"t": 43138,
+"r": 122.2,
+"a": 10303,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 11156,
+"r": 31.6
+},
+{
+"c": "Other theft",
+"n": 3152,
+"r": 8.9
+},
+{
+"c": "Shoplifting",
+"n": 2941,
+"r": 8.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/brent/"
+}
+},
+"Bromley": {
+"n": "Bromley",
+"r": "London borough",
+"c": [
+{
+"t": "Council tax rises",
+"d": "A 4.99% rise was approved amid protests, and the council later asked government to let it go above 5% citing its 'biggest ever financial challenge'.",
+"s": [
+[
+"Salamander News",
+"https://www.salamandernews.org/2026-09-bromley-asks-permission-to-raise-council-tax-above-5-percent/"
+],
+[
+"South London News",
+"https://southlondonnews.co.uk/local/bromley/bromley-council/bromley-tories-threatened-by-reform-tax-rise-confirmed-2026/"
+]
+],
+"k": "money"
+},
+{
+"t": "Green Belt development",
+"d": "An 11,500-signature petition opposes the 2,200-home Ravensbourne Place scheme; an AI data centre on Green Belt land also faces opposition.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/bromley/bromley-council/2200-home-green-belt-plan-divides-bromley-residents-in-2026/"
+],
+[
+"Salamander News – Bromley Council",
+"https://www.salamandernews.org/tag/bromley-council/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Waste collection failures",
+"d": "FOI data showed formal complaints about missed collections and crews leaving mess; protesters at the budget meeting demanded the council 'fix the waste first'.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/bromley/bromley-council/bromley-orpington-top-waste-complaint-streets-2026/"
+]
+],
+"k": "waste"
+},
+{
+"t": "SEND & complaint delays",
+"d": "The Ombudsman's 2025-26 letter flagged delays, particularly in special educational needs services.",
+"s": [
+[
+"LGSCO annual review letter 2026",
+"https://www.lgo.org.uk/documents/councilperformance/2026/london%20borough%20of%20bromley.pdf"
+]
+],
+"k": "other"
+}
+],
+"x": {
+"t": 29229,
+"r": 87.2,
+"a": 5698,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 7659,
+"r": 22.8
+},
+{
+"c": "Vehicle crime",
+"n": 3485,
+"r": 10.4
+},
+{
+"c": "Shoplifting",
+"n": 2768,
+"r": 8.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/bromley/"
+}
+},
+"Camden": {
+"n": "Camden",
+"r": "London borough",
+"c": [
+{
+"t": "Fly-tipping",
+"d": "Camden has London's highest fly-tipping rate – 166.9 incidents per 1,000 people in 2024-25.",
+"s": [
+[
+"London Assembly research",
+"https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-research-unit-publications/fly-tipping-london"
+],
+[
+"Inside Croydon – DEFRA league",
+"https://insidecroydon.com/2026/02/25/croydon-has-worst-fly-tipping-record-in-whole-of-england/amp/"
+]
+],
+"k": "waste"
+},
+{
+"t": "Council housing repairs, damp & mould",
+"d": "The Housing Ombudsman found a 'defensive' complaints culture with property condition the main driver; opposition councillors say housing complaints nearly doubled in two years.",
+"s": [
+[
+"Local Government Lawyer",
+"https://localgovernmentlawyer.co.uk/housing-law/397-housing-news/59270-housing-ombudsman-accuses-london-borough-of-having-defensive-complaint-handling-culture"
+],
+[
+"Camden Lib Dems letter",
+"https://fleet.libdems.org.uk/001b000000Q0NIB/news/article/cllr-farrell-monk-calls-out-camden-councils-mismanagement-of-housing-complaints"
+]
+],
+"k": "housing"
+},
+{
+"t": "Cuts to affordable homes in big schemes",
+"d": "Critics say the council has sided with developers, including cutting the affordable share of a major scheme from 32% to 18%.",
+"s": [
+[
+"Novara Media",
+"https://novaramedia.com/2026/10/07/how-labour-put-big-property-above-camdens-local-residents/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Late-night noise & licensing",
+"d": "Plaza Camden won 3am alcohol licences despite 49 objections including police and environmental health.",
+"s": [
+[
+"North London News",
+"https://northlondonnews.co.uk/local/camden/camden-town/camden-towns-plaza-camden-allowed-alcohol-until-3am-despite-resident-fears-2026/"
+]
+],
+"k": "other"
+}
+],
+"x": {
+"t": 46860,
+"r": 216.0,
+"a": 9121,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 8372,
+"r": 38.6
+},
+{
+"c": "Other theft",
+"n": 6687,
+"r": 30.8
+},
+{
+"c": "Theft from the person",
+"n": 6349,
+"r": 29.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/camden/"
+}
+},
+"City of London": {
+"n": "City of London",
+"r": "London borough",
+"c": [
+{
+"t": "Big council tax rise ahead",
+"d": "Residents were told in Nov–Dec 2026 to expect a significant rise from April 2027 as the Corporation faces a £70m+ funding gap.",
+"s": [
+[
+"Asian Standard (LDRS)",
+"https://www.asianstandard.co.uk/city-of-london-residents-warned-of-major-council-tax-hike-as-70m-funding-gap-looms/"
+]
+],
+"k": "money"
+},
+{
+"t": "Lack of consultation on cuts",
+"d": "Members called the Corporation's attitude to engaging residents on tax rises and service cuts 'dismissive'.",
+"s": [
+[
+"Asian Standard (LDRS)",
+"https://www.asianstandard.co.uk/city-of-london-residents-demand-consultation-over-possible-tax-rises-and-service-cuts/"
+]
+],
+"k": "money"
+},
+{
+"t": "Tall office schemes vs heritage & light",
+"d": "Campaigners object to bulky offices such as 1 Silk Street next to the Barbican and the Liverpool Street station redevelopment.",
+"s": [
+[
+"The Art Newspaper",
+"https://www.theartnewspaper.com/2026/08/10/office-block-developers-fight-with-heritage-campaigners-over-londons-historic-square-mile"
+]
+],
+"k": "planning"
+},
+{
+"t": "Residents sidelined / too few homes",
+"d": "Residents' groups say the City prioritises offices over its ~8,600 residents and want stranded offices converted to housing.",
+"s": [
+[
+"OnLondon",
+"https://www.onlondon.co.uk/city-of-london-residents-call-for-more-square-mile-homes/"
+]
+],
+"k": "housing"
+}
+],
+"x": {
+"t": 9805,
+"r": 648.9,
+"a": 194,
+"top": [
+{
+"c": "Other theft",
+"n": 2395,
+"r": 158.5
+},
+{
+"c": "Shoplifting",
+"n": 1634,
+"r": 108.1
+},
+{
+"c": "Violence and sexual offences",
+"n": 1500,
+"r": 99.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/city-of-london/"
+}
+},
+"Croydon": {
+"n": "Croydon",
+"r": "London borough",
+"c": [
+{
+"t": "Fly-tipping",
+"d": "DEFRA data published Feb 2026 put Croydon worst in England for fly-tipping; London Assembly figures show 130 incidents per 1,000 people.",
+"s": [
+[
+"Inside Croydon",
+"https://insidecroydon.com/2026/02/25/croydon-has-worst-fly-tipping-record-in-whole-of-england/amp/"
+],
+[
+"London Assembly research",
+"https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-research-unit-publications/fly-tipping-london"
+]
+],
+"k": "waste"
+},
+{
+"t": "Council finances, cuts & asset sales",
+"d": "An expert warned the best case for 2026 is that finances 'don't get any worse'; parents and older residents fear cuts to school transport and home care.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/croydon/croydon-council/croydons-grim-2026-finances-expert-warns-of-service-cuts-2026/"
+]
+],
+"k": "money"
+},
+{
+"t": "Poor complaint handling & council housing",
+"d": "Tenant satisfaction with complaint handling fell to 29%; complaints to the ombudsman rose 51% in two years.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/croydon/croydon-council/croydon-tenants-ignored-complaints-at-29-croydon-2025-26/"
+],
+[
+"Inside Croydon",
+"https://insidecroydon.com/2026/08/04/complaints-against-perrys-council-soar-by-51-in-two-years/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Homelessness services cut back",
+"d": "Closure of the Access Croydon walk-in centre triggered a High Court challenge over homelessness duties.",
+"s": [
+[
+"Extra London",
+"https://extralondon.co.uk/local/croydon/high-court-threat-for-perrys-council-over-access-croydon-croydon-2026"
+]
+],
+"k": "housing"
+}
+],
+"x": {
+"t": 42591,
+"r": 104.1,
+"a": 8808,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 12788,
+"r": 31.2
+},
+{
+"c": "Vehicle crime",
+"n": 3688,
+"r": 9.0
+},
+{
+"c": "Shoplifting",
+"n": 3575,
+"r": 8.7
+}
+],
+"u": "https://opencrime.co.uk/greater-london/croydon/"
+}
+},
+"Ealing": {
+"n": "Ealing",
+"r": "London borough",
+"c": [
+{
+"t": "Council housing repairs",
+"d": "Tenants waited up to 50 minutes on the phone to report repairs; urgent repairs on time fell to under 80% in Aug 2026.",
+"s": [
+[
+"Ealing.News",
+"https://www.ealing.news/homes-property/ealing-council-under-fire-over-housing-repairs-failures-and-lengthy-phone-waits/"
+]
+],
+"k": "housing"
+},
+{
+"t": "HMOs & rogue landlords",
+"d": "A consultation found residents across the borough want tougher enforcement against illegal HMO conversions and faster responses.",
+"s": [
+[
+"Ealing.News",
+"https://www.ealing.news/homes-property/residents-call-for-tougher-hmo-enforcement-by-ealing-council/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Walpole Park theatre plan",
+"d": "Hundreds signed petitions against a 1,200-seat temporary theatre in historic Walpole Park.",
+"s": [
+[
+"Ealing.News",
+"https://www.ealing.news/arts-culture/backlash-grows-over-plans-for-1200-seat-troubadour-theatre-in-walpole-park/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Southall feels neglected",
+"d": "Southall residents protested the relocation of drug and alcohol services to the old town hall and published a report on council failings.",
+"s": [
+[
+"Ealing.News – RISE protest",
+"https://www.ealing.news/news/southall-residents-protest-over-ealing-rise-relocation/"
+],
+[
+"Ealing.News – Southall report",
+"https://www.ealing.news/news/southall-residents-to-publish-report-on-ealing-council/"
+]
+],
+"k": "other"
+}
+],
+"x": {
+"t": 43653,
+"r": 113.1,
+"a": 11492,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 11569,
+"r": 30.0
+},
+{
+"c": "Vehicle crime",
+"n": 4264,
+"r": 11.1
+},
+{
+"c": "Other theft",
+"n": 2876,
+"r": 7.5
+}
+],
+"u": "https://opencrime.co.uk/greater-london/ealing/"
+}
+},
+"Enfield": {
+"n": "Enfield",
+"r": "London borough",
+"c": [
+{
+"t": "Green Belt 'new town'",
+"d": "Up to 21,000 homes proposed at Crews Hill and Chase Park; 3,000+ letters to the PM and a formal complaint about the consultation.",
+"s": [
+[
+"Enfield Dispatch",
+"https://enfielddispatch.co.uk/government-defends-new-town-consultation-as-deadline-looms/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Dirty streets & overflowing bins",
+"d": "Councillors debated a perceived decline in street cleaning since May 2026, citing overflowing bins and fewer cleaners.",
+"s": [
+[
+"London Local",
+"https://londonlocal.news/topic/330-enfield-council"
+]
+],
+"k": "waste"
+},
+{
+"t": "Council tax support cuts",
+"d": "Disabled residents and carers who used to pay nothing now face council tax bills; a petition demands full discounts back.",
+"s": [
+[
+"Enfield Dispatch",
+"https://enfielddispatch.co.uk/new-petition-calls-for-full-restoration-of-council-tax-support-scheme/"
+]
+],
+"k": "money"
+},
+{
+"t": "Anti-social behaviour inaction",
+"d": "The Ombudsman criticised the council for failing to use its powers after a resident reported threats from a neighbour.",
+"s": [
+[
+"Enfield Dispatch",
+"https://enfielddispatch.co.uk/council-criticised-after-resident-left-to-feel-unsafe-in-own-home-by-threatening-neighbour/"
+]
+],
+"k": "crime"
+}
+],
+"x": {
+"t": 36957,
+"r": 112.9,
+"a": 7789,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 9945,
+"r": 30.4
+},
+{
+"c": "Vehicle crime",
+"n": 3772,
+"r": 11.5
+},
+{
+"c": "Other theft",
+"n": 2652,
+"r": 8.1
+}
+],
+"u": "https://opencrime.co.uk/greater-london/enfield/"
+}
+},
+"Greenwich": {
+"n": "Greenwich",
+"r": "London borough",
+"c": [
+{
+"t": "Spread of HMOs",
+"d": "Landlords converting family homes into bedsits has alarmed residents; new planning controls arrived in Oct 2026 but some say they don't go far enough.",
+"s": [
+[
+"Greenwich Wire",
+"https://greenwichwire.co.uk/2026/07/30/greenwich-local-plan-consultation-hmos/"
+],
+[
+"South London News",
+"https://southlondonnews.co.uk/local/greenwich/greenwich-council/greenwich-council-grants-powers-to-block-substandard-hmo-conversions-greenwich-2026/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Curbs on public scrutiny",
+"d": "Rules restricting public questions at council meetings were pushed through weeks before the 2026 election, causing uproar.",
+"s": [
+[
+"Greenwich Wire",
+"https://greenwichwire.co.uk/2026/03/20/greenwich-council-public-questions-scrutiny-labour/"
+]
+],
+"k": "other"
+},
+{
+"t": "Estate redevelopment fears",
+"d": "Woolwich Dockyard Estate residents found their homes earmarked for 1,000+ new homes in the draft Local Plan without warning.",
+"s": [
+[
+"Greenwich Wire",
+"https://greenwichwire.co.uk/2026/06/26/woolwich-dockyard-estate-regeneration-demolition-greenwich-council/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Traffic from town-centre pedestrianisation",
+"d": "Plans to close Greenwich town centre to daytime traffic drew objections about displaced traffic in Blackheath and Lewisham.",
+"s": [
+[
+"London Streets",
+"https://londonstreets.uk/greenwich-town-centre-pedestrianisation-consultation/"
+]
+],
+"k": "roads"
+}
+],
+"x": {
+"t": 33981,
+"r": 113.5,
+"a": 6493,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 10388,
+"r": 34.7
+},
+{
+"c": "Shoplifting",
+"n": 2739,
+"r": 9.1
+},
+{
+"c": "Vehicle crime",
+"n": 2581,
+"r": 8.6
+}
+],
+"u": "https://opencrime.co.uk/greater-london/greenwich/"
+}
+},
+"Hackney": {
+"n": "Hackney",
+"r": "London borough",
+"c": [
+{
+"t": "Low Traffic Neighbourhoods & congestion",
+"d": "Hundreds protested in Jan and Nov 2026 that LTNs, now covering about half the borough, push traffic and pollution onto poorer main roads; buses queued along the high street.",
+"s": [
+[
+"Hackney Citizen – Nov 2026 protest",
+"https://hackneycitizen.co.uk/2026/11/27/ltn-protest-hackney-town-hall-jacob-cable-dalston/"
+],
+[
+"Hackney Citizen – Jan 2026 protest",
+"https://hackneycitizen.co.uk/2026/01/30/hackney-residents-urge-council-to-open-our-roads-and-scrap-excessive-ltns/"
+]
+],
+"k": "roads"
+},
+{
+"t": "Overcrowded & temporary housing",
+"d": "Housing campaigners occupied the town hall foyer in Aug 2026 over families stuck in overcrowded temporary accommodation.",
+"s": [
+[
+"Hackney Citizen",
+"https://hackneycitizen.co.uk/2026/09/12/hackney-council-security-guard-filmed-throwing-housing-protester/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Estate regeneration plans",
+"d": "Homerton residents accused the council of 'riding roughshod' over them on Marian Court, where green space was cut.",
+"s": [
+[
+"Hackney Citizen",
+"https://hackneycitizen.co.uk/2026/01/27/hackney-residents-marian-court-council/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Fly-tipping",
+"d": "The council dealt with 28,779 fly-tips and over 10,000 tonnes of dumped waste in 2024/25.",
+"s": [
+[
+"Hackney Council",
+"https://news.hackney.gov.uk/news/fly-tippers-in-hackney-fined-gbp-117-000-last-year-as-council-reveals-true-cost-of-illegal-dumping"
+]
+],
+"k": "waste"
+}
+],
+"x": {
+"t": 39179,
+"r": 146.9,
+"a": 7894,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 9003,
+"r": 33.8
+},
+{
+"c": "Theft from the person",
+"n": 4101,
+"r": 15.4
+},
+{
+"c": "Other theft",
+"n": 3090,
+"r": 11.6
+}
+],
+"u": "https://opencrime.co.uk/greater-london/hackney/"
+}
+},
+"Hammersmith and Fulham": {
+"n": "Hammersmith and Fulham",
+"r": "London borough",
+"c": [
+{
+"t": "Council tax could rise ~150%",
+"d": "After losing about 40% of its funding in the Fair Funding review, the council warned its share of council tax may need to rise by up to 150% in 2027/28; residents say they already struggle.",
+"s": [
+[
+"SW Londoner",
+"https://www.swlondoner.co.uk/news/14112026-hammersmith-and-fulham-residents-frustrated-by-proposed-council-tax-changes"
+],
+[
+"West London Times",
+"https://westlondontimes.co.uk/local/hammersmith-and-fulham/hammersmith-council-warns-of-massive-150-percent-council-tax-rise-in-hammersmith-2026/"
+]
+],
+"k": "money"
+},
+{
+"t": "Parking & transport",
+"d": "Asked by local reporters before the 2026 vote, residents repeatedly raised parking and transport as the borough's biggest problems.",
+"s": [
+[
+"LDRS via Yahoo",
+"https://uk.news.yahoo.com/hammersmith-fulhams-biggest-problems-start-064500182.html"
+]
+],
+"k": "roads"
+},
+{
+"t": "Crime",
+"d": "Recorded crime ran at about 139 per 1,000 residents in the year to July 2026, around 52% above the England and Wales average.",
+"s": [
+[
+"OpenCrime (police.uk data)",
+"https://opencrime.co.uk/greater-london/hammersmith-and-fulham/"
+]
+],
+"k": "crime"
+},
+{
+"t": "Damp, mould & leaks in council homes",
+"d": "The Housing Ombudsman found fault in 21 repair cases since Jan 2025, damp and mould the most common.",
+"s": [
+[
+"Housing Ombudsman decisions summary",
+"https://reportrepair.org.uk/landlords/hammersmith-and-fulham/housing-ombudsman/"
+]
+],
+"k": "housing"
+}
+],
+"x": {
+"t": 26219,
+"r": 139.0,
+"a": 5992,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 6398,
+"r": 33.9
+},
+{
+"c": "Shoplifting",
+"n": 2788,
+"r": 14.8
+},
+{
+"c": "Other theft",
+"n": 2265,
+"r": 12.0
+}
+],
+"u": "https://opencrime.co.uk/greater-london/hammersmith-and-fulham/"
+}
+},
+"Haringey": {
+"n": "Haringey",
+"r": "London borough",
+"c": [
+{
+"t": "Council housing repairs & damp",
+"d": "The social housing regulator gave Haringey its lowest C4 rating in Oct 2026 for 'very serious failings' on repairs, complaints and ASB.",
+"s": [
+[
+"Haringey Community Press",
+"https://haringeycommunitypress.co.uk/2026/10/28/housing-regulator-issues-fierce-criticism-of-haringey-councils-housing-repairs-service-again/"
+],
+[
+"North London News",
+"https://northlondonnews.co.uk/local/haringey/haringey-council/regulator-of-social-housing-hands-c4-rating-to-haringey-council-2026/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Budget crisis & service cuts",
+"d": "A £119m gap for 2027/28 – 'the most severe financial position' in its history – with cuts planned to adult social care and housing.",
+"s": [
+[
+"Haringey Community Press",
+"https://haringeycommunitypress.co.uk/2026/11/25/council-invites-haringey-residents-to-have-their-say-on-next-budget-amid-severe-financial-pressures/"
+]
+],
+"k": "money"
+},
+{
+"t": "Council tax rises & support changes",
+"d": "Four years of council tax rises fed voter anger; changes to the scheme giving low-income families 100% relief were fought in the chamber.",
+"s": [
+[
+"City AM – election preview",
+"https://www.cityam.com/local-elections-2026-who-will-win-in-haringey-council/"
+],
+[
+"Haringey Green Party news",
+"https://haringey.greenparty.org.uk/news/"
+]
+],
+"k": "money"
+},
+{
+"t": "Commercial events in parks",
+"d": "The Finsbury Park events deal and a funfair in Downhills Park drew objections from residents.",
+"s": [
+[
+"City AM",
+"https://www.cityam.com/local-elections-2026-who-will-win-in-haringey-council/"
+],
+[
+"Haringey Green Party news",
+"https://haringey.greenparty.org.uk/news/"
+]
+],
+"k": "planning"
+}
+],
+"x": {
+"t": 35064,
+"r": 132.9,
+"a": 8370,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 8903,
+"r": 33.7
+},
+{
+"c": "Vehicle crime",
+"n": 3090,
+"r": 11.7
+},
+{
+"c": "Shoplifting",
+"n": 2442,
+"r": 9.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/haringey/"
+}
+},
+"Harrow": {
+"n": "Harrow",
+"r": "London borough",
+"c": [
+{
+"t": "Damp, mould & rogue landlords",
+"d": "Tenant group Harrow Healthy Homes protested that the council is ignoring renters on damp, mould, rents and enforcement.",
+"s": [
+[
+"Harrow Online",
+"https://harrowonline.org/2026/02/24/harrow-council-accused-of-breaking-promise-to-housing-campaigners/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Too many flats, not enough infrastructure",
+"d": "Residents overwhelmingly opposed more flat-building, citing strain on GPs, schools, parking and traffic; HMO plans also draw objections.",
+"s": [
+[
+"West London Times",
+"https://westlondontimes.co.uk/local/harrow/harrow-residents-demand-halt-to-flat-building-overload/"
+],
+[
+"Harrow Online – HMO",
+"https://harrowonline.org/2026/11/29/too-many-hmos-plans-to-convert-former-harrow-hotel-into-25-person-accommodation-withdrawn/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Parking restrictions",
+"d": "Hundreds of Eastman Village residents petitioned after being excluded from a new CPZ.",
+"s": [
+[
+"Harrow Online",
+"https://harrowonline.org/2026/04/26/hundreds-of-residents-sign-petition-to-harrow-council-over-eastman-village-parking/"
+]
+],
+"k": "roads"
+},
+{
+"t": "Road condition & unsafe alleyways",
+"d": "Petitions in Nov 2026 demanded resurfacing in Wealdstone and CCTV and lighting for an ASB-hit South Harrow alley.",
+"s": [
+[
+"Harrow Online – roads",
+"https://harrowonline.org/2026/12/02/wealdstone-residents-call-for-road-to-be-resurfaced-over-safety-concerns/"
+],
+[
+"Harrow Online – alleyway",
+"https://harrowonline.org/2026/12/02/south-harrow-residents-call-for-cctv-in-alleyway-over-safety-concerns/"
+]
+],
+"k": "roads"
+}
+],
+"x": {
+"t": 22094,
+"r": 81.6,
+"a": 5336,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 5806,
+"r": 21.5
+},
+{
+"c": "Vehicle crime",
+"n": 1876,
+"r": 6.9
+},
+{
+"c": "Shoplifting",
+"n": 1609,
+"r": 5.9
+}
+],
+"u": "https://opencrime.co.uk/greater-london/harrow/"
+}
+},
+"Havering": {
+"n": "Havering",
+"r": "London borough",
+"c": [
+{
+"t": "Green Belt data centre",
+"d": "Plans for one of Europe's largest data centres on Green Belt in North Ockendon angered residents over the scale and a short consultation.",
+"s": [
+[
+"Havering Daily",
+"https://thehaveringdaily.co.uk/2026/03/27/packed-room-rising-anger-data-centre-meeting-leaves-residents-frustrated/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Gallows Corner roadworks",
+"d": "Repeated TfL delays reopening the Gallows Corner junction caused months of disruption and 'fiasco' complaints.",
+"s": [
+[
+"Havering Daily",
+"https://thehaveringdaily.co.uk/2026/04/30/havering-council-push-for-partial-opening-of-gallows-corner-as-delays-spark-fury/"
+]
+],
+"k": "roads"
+},
+{
+"t": "Overdevelopment & tower blocks",
+"d": "Residents oppose Green Belt loss and high-rise schemes such as 138 flats at Como Street, Romford.",
+"s": [
+[
+"Havering Daily",
+"https://thehaveringdaily.co.uk/2026/11/27/residents-challenge-reform-over-alleged-pre-election-assurances-on-como-street/"
+],
+[
+"East London Times",
+"https://eastlondontimes.co.uk/local/havering/will-havering-elect-new-council-amid-apathy-havering-2026/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Launders Lane fires, ASB & dirty streets",
+"d": "Fire-prone landfill at Launders Lane, Rainham remains unresolved; ASB and dirty high streets were also top election concerns.",
+"s": [
+[
+"Havering Daily",
+"https://thehaveringdaily.co.uk/2026/03/30/legal-fights-and-resident-anger-haverings-planning-issues-intensify/"
+],
+[
+"East London Times",
+"https://eastlondontimes.co.uk/local/havering/will-havering-elect-new-council-amid-apathy-havering-2026/"
+]
+],
+"k": "waste"
+}
+],
+"x": {
+"t": 24479,
+"r": 88.6,
+"a": 5265,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 7024,
+"r": 25.4
+},
+{
+"c": "Vehicle crime",
+"n": 2231,
+"r": 8.1
+},
+{
+"c": "Shoplifting",
+"n": 2201,
+"r": 8.0
+}
+],
+"u": "https://opencrime.co.uk/greater-london/havering/"
+}
+},
+"Hillingdon": {
+"n": "Hillingdon",
+"r": "London borough",
+"c": [
+{
+"t": "23% council tax rise sought",
+"d": "The council asked government in Dec 2026 for permission to raise council tax by 23%.",
+"s": [
+[
+"Ruislip Residents",
+"https://ruislipresidents.org.uk/23-council-tax-rise"
+]
+],
+"k": "money"
+},
+{
+"t": "Cuts: 700 dog-waste bins removed",
+"d": "Residents fear streets covered in dog mess after the council removed 700 bins to save money.",
+"s": [
+[
+"Guardian via AOL",
+"https://www.aol.co.uk/articles/hitting-fan-london-council-angers-060046000.html"
+]
+],
+"k": "waste"
+},
+{
+"t": "Shop rent hikes",
+"d": "Shop owners walked out of a council meeting over rent rises of more than 100%, initially backdated.",
+"s": [
+[
+"Harrow Online (LDRS)",
+"https://harrowonline.org/2026/09/26/shame-on-you-hillingdon-shop-owners-walk-out-of-council-meeting-over-rent-increases/"
+]
+],
+"k": "money"
+},
+{
+"t": "Heathrow third runway",
+"d": "Expansion would hit Hillingdon villages hardest; the council has reaffirmed its opposition.",
+"s": [
+[
+"West London Times",
+"https://westlondontimes.co.uk/local/hillingdon/"
+],
+[
+"Flight path noise map",
+"https://flightpathnoise.com/london/"
+]
+],
+"k": "planning"
+}
+],
+"x": {
+"t": 39446,
+"r": 119.8,
+"a": 8722,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 9876,
+"r": 30.0
+},
+{
+"c": "Vehicle crime",
+"n": 3530,
+"r": 10.7
+},
+{
+"c": "Shoplifting",
+"n": 3270,
+"r": 9.9
+}
+],
+"u": "https://opencrime.co.uk/greater-london/hillingdon/"
+}
+},
+"Hounslow": {
+"n": "Hounslow",
+"r": "London borough",
+"c": [
+{
+"t": "Heathrow noise & third runway",
+"d": "Residents complain of aircraft noise, night flights and air quality; letters to homes in the proposed demolition zone caused outrage.",
+"s": [
+[
+"Hounslow Herald",
+"https://hounslowherald.com/heathrow-outrage-as-letters-sent-to-rd-runway-residents-p31282-95.htm"
+],
+[
+"Hounslow Herald – public meeting",
+"https://hounslowherald.com/heathrow-expansion-sparks-concerns-at-public-meeting-p33392-95.htm"
+]
+],
+"k": "planning"
+},
+{
+"t": "Aggressive fly-tipping fines",
+"d": "The council raised £3.32m in a year from £1,000 fly-tipping fines; residents allege contractor officers target minor or staged offences.",
+"s": [
+[
+"London Crime News",
+"https://londoncrimenews.co.uk/community-safety/hounslow-council-collects-332m-from-fly-tipping-fines-in-one-year"
+]
+],
+"k": "money"
+},
+{
+"t": "Tax, rent & traffic camera rises",
+"d": "The 2026/27 budget brought a 4.99% council tax rise, a 4.8% social rent rise and a £5.2m expansion of CCTV traffic enforcement.",
+"s": [
+[
+"Hounslow Herald",
+"https://hounslowherald.com/proposed-council-tax-and-rent-hikes-face-opposition-backlash-p30311-95.htm"
+]
+],
+"k": "money"
+},
+{
+"t": "Adult social care",
+"d": "A family alleged the council threatened to move a terminally ill mother into a care home unless her daughter quit her job.",
+"s": [
+[
+"West London Times",
+"https://westlondontimes.co.uk/local/hounslow/hounslow-council-faces-care-home-threat-allegations-hounslow-2026/"
+]
+],
+"k": "other"
+}
+],
+"x": {
+"t": 33076,
+"r": 110.5,
+"a": 6982,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 9915,
+"r": 33.1
+},
+{
+"c": "Vehicle crime",
+"n": 2620,
+"r": 8.8
+},
+{
+"c": "Shoplifting",
+"n": 2516,
+"r": 8.4
+}
+],
+"u": "https://opencrime.co.uk/greater-london/hounslow/"
+}
+},
+"Islington": {
+"n": "Islington",
+"r": "London borough",
+"c": [
+{
+"t": "Private renting crisis",
+"d": "The council declared a renting crisis in Sept 2026 as average rents hit £2,868/month, up 6.2% in a year; tenants describe battles to get repairs done.",
+"s": [
+[
+"North London News",
+"https://northlondonnews.co.uk/local/islington/islington-council/islington-declares-rent-crisis-and-demands-power-to-cap-rents-2026/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Low Traffic Neighbourhoods",
+"d": "Mildmay residents and businesses say the Liveable Neighbourhood consultation was biased and has hit trade.",
+"s": [
+[
+"North London News",
+"https://northlondonnews.co.uk/local/islington/islington-ltn-plans-divide-mildmay-residents-and-business-owners-2026/"
+]
+],
+"k": "roads"
+},
+{
+"t": "Council tax rise & potholes",
+"d": "Council tax went up the maximum 4.99%; residents asked where the money goes when roads are full of potholes.",
+"s": [
+[
+"Islington Now",
+"https://islingtonnow.co.uk/residents-divided-as-council-tax-raised-to-maximum/"
+]
+],
+"k": "money"
+},
+{
+"t": "ASB & neglected public spaces",
+"d": "Residents doubt new spending on ASB, play spaces and cleaning will work, saying past money was wasted.",
+"s": [
+[
+"Islington Now",
+"https://islingtonnow.co.uk/locals-tell-council-dont-take-us-as-idiots-over-new-budget/"
+]
+],
+"k": "crime"
+}
+],
+"x": {
+"t": 41000,
+"r": 183.8,
+"a": 9187,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 8863,
+"r": 39.7
+},
+{
+"c": "Shoplifting",
+"n": 4262,
+"r": 19.1
+},
+{
+"c": "Other theft",
+"n": 3722,
+"r": 16.7
+}
+],
+"u": "https://opencrime.co.uk/greater-london/islington/"
+}
+},
+"Kensington and Chelsea": {
+"n": "Kensington and Chelsea",
+"r": "London borough",
+"c": [
+{
+"t": "Council tax rise of up to 70%",
+"d": "Facing a £108m funding cut, the council is consulting on 65–70% rises for 2027/28; residents called it 'outrageous'.",
+"s": [
+[
+"The Chelsea Citizen",
+"https://thechelseacitizen.com/council-tax-rise-shock-70-increase-bombshell-detonated-by-council-leaders/"
+],
+[
+"Brit Brief",
+"https://britbrief.co.uk/politics/councils/kensington-and-chelsea-residents-slam-70-tax-rise-plan.html"
+]
+],
+"k": "money"
+},
+{
+"t": "Social housing shortage",
+"d": "North Kensington campaigners near Grenfell are fighting for more social homes at Kensal Canalside; some council tenants have been told to leave leased homes.",
+"s": [
+[
+"City News",
+"https://www.citylondonnews.co.uk/news/20260122/88743/the-community-shaken-by-grenfell-tower-now-fights-against-3bn-development"
+],
+[
+"LDRS via Yahoo",
+"https://uk.news.yahoo.com/kensington-chelsea-council-told-us-085104022.html"
+]
+],
+"k": "housing"
+},
+{
+"t": "Knife crime & youth services",
+"d": "Residents told reporters that knife crime and underfunded youth centres are serious problems, alongside food-bank reliance.",
+"s": [
+[
+"LDRS via Yahoo",
+"https://uk.news.yahoo.com/london-wealthiest-borough-where-residents-152820170.html"
+]
+],
+"k": "crime"
+},
+{
+"t": "Estate heating failures",
+"d": "Tempers frayed at a Sept 2026 meeting over a new heating system for the Cremorne Estate.",
+"s": [
+[
+"The Chelsea Citizen",
+"https://thechelseacitizen.com/community/"
+]
+],
+"k": "housing"
+}
+],
+"x": {
+"t": 25550,
+"r": 176.8,
+"a": 4988,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 5081,
+"r": 35.2
+},
+{
+"c": "Shoplifting",
+"n": 3282,
+"r": 22.7
+},
+{
+"c": "Other theft",
+"n": 2880,
+"r": 19.9
+}
+],
+"u": "https://opencrime.co.uk/greater-london/kensington-and-chelsea/"
+}
+},
+"Kingston upon Thames": {
+"n": "Kingston upon Thames",
+"r": "London borough",
+"c": [
+{
+"t": "Local Plan: 20,000 homes incl. Green Belt",
+"d": "Residents protested outside the Guildhall in June 2026, accusing the council of rushing a plan for nearly 20,000 homes.",
+"s": [
+[
+"southlondon.co.uk (LDRS)",
+"https://southlondon.co.uk/news/residents-protest-over-local-plan-for-boroughs-future/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Spread of HMOs",
+"d": "Petitions with 1,700+ signatures led the council to require planning permission for small HMOs from 2027.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/kingston-upon-thames/kingston-hmo-planning-permission-rules-tightened-for-2026/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Tall buildings out of character",
+"d": "1,000+ residents objected to a 29m university arts block, which was refused; other dense schemes were approved despite opposition.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/kingston-upon-thames/kingston-upon-thames-council/kingston-university-29m-arts-block-refused-south-london-2026/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Heathrow expansion divides opinion",
+"d": "The council joined others opposing a third runway, while some residents protested that councils ignore a pro-expansion 'silent majority'.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/kingston-upon-thames/heathrow-runway-protest-challenges-local-councils-kingston-2026/"
+]
+],
+"k": "planning"
+}
+],
+"x": {
+"t": 14970,
+"r": 86.7,
+"a": 3281,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 4213,
+"r": 24.4
+},
+{
+"c": "Shoplifting",
+"n": 1575,
+"r": 9.1
+},
+{
+"c": "Vehicle crime",
+"n": 1021,
+"r": 5.9
+}
+],
+"u": "https://opencrime.co.uk/greater-london/kingston-upon-thames/"
+}
+},
+"Lambeth": {
+"n": "Lambeth",
+"r": "London borough",
+"c": [
+{
+"t": "Council housing: leaks, damp, mould",
+"d": "The Housing Ombudsman says improvements aren't felt by residents; Loughborough Estate tenants describe leaks, sewage and pests.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/lambeth/lambeth-council/lambeth-council-housing-failures-slammed-by-ombudsman-2026/"
+],
+[
+"Brixton Buzz",
+"https://www.brixtonbuzz.com/2026/10/lembs-management-must-end-loughborough-residents-demand-action-from-lambeth/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Homes for Lambeth £68m write-off",
+"d": "The council is writing off up to £68m lent to its housing company, which delivered under 300 of 900 promised homes.",
+"s": [
+[
+"London Loves Property",
+"https://londonlovesproperty.com/not-a-single-decision-maker-has-resigned-fury-as-lambeth-writes-off-68m/"
+]
+],
+"k": "money"
+},
+{
+"t": "Temporary accommodation",
+"d": "Lambeth has one of London's highest rates of households in temporary accommodation (about 32 per 1,000).",
+"s": [
+[
+"Trust for London",
+"https://trustforlondon.org.uk/data/temporary-accommodation-borough/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Complaints & accountability",
+"d": "Ombudsman upheld complaints ran at 18.9 per 100,000 residents in 2025-26; residents cite wrongful billing and bureaucracy.",
+"s": [
+[
+"Inside Croydon (LGSCO league)",
+"https://insidecroydon.com/2026/08/04/complaints-against-perrys-council-soar-by-51-in-two-years/amp/"
+],
+[
+"South London News",
+"https://southlondonnews.co.uk/local/lambeth/lambeth-council/coalition-of-independents-challenge-labour-grip-on-lambeth-council-2026/"
+]
+],
+"k": "other"
+}
+],
+"x": {
+"t": 48559,
+"r": 153.2,
+"a": 10250,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 11277,
+"r": 35.6
+},
+{
+"c": "Theft from the person",
+"n": 5018,
+"r": 15.8
+},
+{
+"c": "Other theft",
+"n": 4585,
+"r": 14.5
+}
+],
+"u": "https://opencrime.co.uk/greater-london/lambeth/"
+}
+},
+"Lewisham": {
+"n": "Lewisham",
+"r": "London borough",
+"c": [
+{
+"t": "Fly-tipping",
+"d": "33,471 fly-tips in 2024-25, up 21% – third-worst in England.",
+"s": [
+[
+"Inside Croydon (DEFRA data)",
+"https://insidecroydon.com/2026/02/25/croydon-has-worst-fly-tipping-record-in-whole-of-england/amp/"
+],
+[
+"Lewisham Lib Dems",
+"https://fleet.libdems.org.uk/001b000000Q0NJI/news/article/labours-rubbish-fly-tipping-soars-yet-again"
+]
+],
+"k": "waste"
+},
+{
+"t": "Rubbish left on streets",
+"d": "Lee residents say bags left by street cleaners are torn open by foxes, scattering glass, needles and dog mess.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/lewisham/lewisham-council/lewisham-council-rubbish-row-sparks-lee-fly-tipping-claims-2026/"
+]
+],
+"k": "waste"
+},
+{
+"t": "Anti-social behaviour",
+"d": "A Nov 2026 petition sought a PSPO, CCTV and cleaning to curb drinking, noise and litter at Grove Park station.",
+"s": [
+[
+"London Crime News",
+"https://londoncrimenews.co.uk/community-safety/lewisham-council-must-answer-antisocial-behaviour-petition-for-grove-park-statio"
+]
+],
+"k": "crime"
+},
+{
+"t": "Stalled town-centre regeneration",
+"d": "Landsec paused its £1.5bn Lewisham Centre scheme, losing 1,700 planned homes; earlier critics said only 6% would be affordable.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/lewisham/lewisham-centre-1-5b-redevelopment-halted-landsec-pauses-scheme-in-lewisham-2026/"
+]
+],
+"k": "planning"
+}
+],
+"x": {
+"t": 36975,
+"r": 122.7,
+"a": 7190,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 11128,
+"r": 36.9
+},
+{
+"c": "Shoplifting",
+"n": 3220,
+"r": 10.7
+},
+{
+"c": "Vehicle crime",
+"n": 2612,
+"r": 8.7
+}
+],
+"u": "https://opencrime.co.uk/greater-london/lewisham/"
+}
+},
+"Newham": {
+"n": "Newham",
+"r": "London borough",
+"c": [
+{
+"t": "Temporary accommodation crisis",
+"d": "Newham has London's highest rate – 59 households per 1,000 in temporary accommodation – and campaigners say families are being moved to worse, cheaper places.",
+"s": [
+[
+"Trust for London",
+"https://trustforlondon.org.uk/data/temporary-accommodation-borough/"
+],
+[
+"Kate Belgrave",
+"https://www.katebelgrave.com/2026/06/newham-council-threatens-people-in-temporary-housing-into-worse-housing/comment-page-1/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Council tax up, services cut",
+"d": "Opposition councillors called the 2026 budget 'austerity by another name' amid cuts to libraries, community centres and social care.",
+"s": [
+[
+"Newham Voices",
+"https://newhamvoices.co.uk/2026/03/02/newham-councils-budget-passed-as-independent-councillors-stage-walk-out/"
+],
+[
+"Newham Voices Jan 2026",
+"https://newhamvoices.co.uk/wp-content/uploads/2025/12/Newham-Voices-January-2026.pdf"
+]
+],
+"k": "money"
+},
+{
+"t": "Poor-quality temporary homes",
+"d": "Focus E15 campaigners protested over disrepair in homes offered to families leaving TA.",
+"s": [
+[
+"Focus E15",
+"https://focuse15.org/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Airport expansion, tunnel tolls & parking",
+"d": "Local media list London City Airport expansion, the Silvertown Tunnel and 'unfair' parking policies among residents' grievances.",
+"s": [
+[
+"Newham Voices Jan 2026",
+"https://newhamvoices.co.uk/wp-content/uploads/2025/12/Newham-Voices-January-2026.pdf"
+]
+],
+"k": "roads"
+}
+],
+"x": {
+"t": 50890,
+"r": 135.9,
+"a": 9971,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 12406,
+"r": 33.1
+},
+{
+"c": "Vehicle crime",
+"n": 4682,
+"r": 12.5
+},
+{
+"c": "Other theft",
+"n": 4336,
+"r": 11.6
+}
+],
+"u": "https://opencrime.co.uk/greater-london/newham/"
+}
+},
+"Redbridge": {
+"n": "Redbridge",
+"r": "London borough",
+"c": [
+{
+"t": "Overcrowding, poor housing & HMOs",
+"d": "Resident reports of overcrowding, bad conditions and ASB triggered a joint council–police housing operation in Oct 2026.",
+"s": [
+[
+"Redbridge Council",
+"https://www.redbridge.gov.uk/news/october-2026/council-and-met-police-launch-major-housing-operation-following-residents-reports/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Budget overspend & service cuts",
+"d": "A £26.8m overspend driven by social care and temporary accommodation means £14.4m of service cuts.",
+"s": [
+[
+"East London Times",
+"https://eastlondontimes.co.uk/local/redbridge/redbridge-council/redbridge-council-unveils-26-81m-overspend-redbridge-2026/"
+]
+],
+"k": "money"
+},
+{
+"t": "Temporary & unsuitable housing",
+"d": "The Ombudsman ordered compensation after unsuitable housing harmed a resident's health; TA demand keeps rising.",
+"s": [
+[
+"East London Times",
+"https://eastlondontimes.co.uk/local/redbridge/redbridge-council/redbridge-council-pays-1000-for-unsuitable-housing-fault-redbridge-2026/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Overdevelopment",
+"d": "Barkingside residents fought a 100-home scheme, accusing the council of guiding the developer.",
+"s": [
+[
+"Ilford Recorder",
+"https://www.ilfordrecorder.co.uk/news/25043552.barkingside-residents-rage-redbridge-council-homes-plan/"
+]
+],
+"k": "planning"
+}
+],
+"x": {
+"t": 30687,
+"r": 95.5,
+"a": 6167,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 9518,
+"r": 29.6
+},
+{
+"c": "Vehicle crime",
+"n": 2700,
+"r": 8.4
+},
+{
+"c": "Shoplifting",
+"n": 2560,
+"r": 8.0
+}
+],
+"u": "https://opencrime.co.uk/greater-london/redbridge/"
+}
+},
+"Merton": {
+"n": "Merton",
+"r": "London borough",
+"c": [
+{
+"t": "Street drinking & ASB in Mitcham",
+"d": "A business owner says street drinking in Mitcham town centre is 'out of control', with police called several times, yet the council won't renew police powers.",
+"s": [
+[
+"southlondon.co.uk (LDRS)",
+"https://southlondon.co.uk/category/area/merton/"
+]
+],
+"k": "crime"
+},
+{
+"t": "Tall buildings in Mitcham",
+"d": "Community groups want an emergency Local Plan review after the 249-home Majestic Way scheme was approved, fearing more towers.",
+"s": [
+[
+"southlondon.co.uk (LDRS)",
+"https://southlondon.co.uk/area/merton/merton-council-urged-to-launch-emergency-local-plan-review-after-majestic-way-approval/"
+]
+],
+"k": "planning"
+},
+{
+"t": "No police front counters",
+"d": "Wimbledon and Mitcham police front counters closed, leaving residents unable to report crime in person in the borough.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/merton/wimbledon/met-closes-wimbledon-mitcham-counters-feb-28-2026/"
+]
+],
+"k": "crime"
+},
+{
+"t": "Dockless e-bikes blocking pavements",
+"d": "FOI emails show 18 months of warnings that an overcrowded Wimbledon e-bike bay forced pedestrians into the road.",
+"s": [
+[
+"Brit Brief",
+"https://britbrief.co.uk/politics/councils/merton-council-accused-of-ignoring-e-bike-bay-safety-warnings.html"
+]
+],
+"k": "roads"
+}
+],
+"x": {
+"t": 16295,
+"r": 74.6,
+"a": 3452,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 4926,
+"r": 22.5
+},
+{
+"c": "Vehicle crime",
+"n": 1303,
+"r": 6.0
+},
+{
+"c": "Shoplifting",
+"n": 1273,
+"r": 5.8
+}
+],
+"u": "https://opencrime.co.uk/greater-london/merton/"
+}
+},
+"Richmond upon Thames": {
+"n": "Richmond upon Thames",
+"r": "London borough",
+"c": [
+{
+"t": "Heathrow noise & third runway",
+"d": "Over 100 residents told a council event expansion would damage homes, health and quality of life; there was 'a real sense of anger'.",
+"s": [
+[
+"Richmond Council",
+"https://www.richmond.gov.uk/news/news_july_2026/residents_voice_heathrow_expansion_concerns"
+]
+],
+"k": "planning"
+},
+{
+"t": "Sewage in the Thames",
+"d": "Rowers and residents, backed by River Action, launched legal action in Nov 2026 over the council's failure to investigate sewage nuisance.",
+"s": [
+[
+"River Action",
+"https://riveractionuk.com/news/richmond-council-legal-challenge-thames-sewage-nuisance/"
+]
+],
+"k": "other"
+},
+{
+"t": "High council tax & 'mansion tax'",
+"d": "Band D rose 5% to about £2,486; residents called it 'extortionate', and many fear the new high-value property charge.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/richmond-upon-thames/richmond-upon-thames-council/richmond-council-tax-hike-by-band-full-breakdown-2026/"
+],
+[
+"Richmond Council – Mansion Tax",
+"https://www.richmond.gov.uk/news/news_november_2026/mansion_tax_concerns_unanswered"
+]
+],
+"k": "money"
+},
+{
+"t": "No police front counter",
+"d": "Twickenham's closure left Richmond one of five London boroughs without any face-to-face police counter.",
+"s": [
+[
+"Richmond Council",
+"https://www.richmond.gov.uk/news/news_may_2026/frustration_as_richmond_left_without_police_front_counter"
+]
+],
+"k": "crime"
+}
+],
+"x": {
+"t": 14398,
+"r": 73.2,
+"a": 3236,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 3546,
+"r": 18.0
+},
+{
+"c": "Vehicle crime",
+"n": 1605,
+"r": 8.2
+},
+{
+"c": "Shoplifting",
+"n": 1135,
+"r": 5.8
+}
+],
+"u": "https://opencrime.co.uk/greater-london/richmond-upon-thames/"
+}
+},
+"Southwark": {
+"n": "Southwark",
+"r": "London borough",
+"c": [
+{
+"t": "Council housing allocations",
+"d": "A new allocations scheme (siblings sharing rooms until 20) was adopted despite protests that 390 housing-group responses were ignored.",
+"s": [
+[
+"Southwark News",
+"https://southwarknews.co.uk/area/southwark/new-rules-agreed-on-getting-a-council-home-in-southwark/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Run-down estates (Aylesbury)",
+"d": "Remaining Aylesbury residents report broken windows, gas-leak pipework and ASB around derelict blocks.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/southwark/walworth/aylesbury-estate-renewal-summit-southwark-council-faces-scrutiny-in-walworth-2026/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Private tenants facing eviction",
+"d": "Tenants of a South Bermondsey private estate protested at the council fearing 'mass evictions'.",
+"s": [
+[
+"Southwark News",
+"https://southwarknews.co.uk/news/news-plus/bermondsey-tenants-protest-outside-southwark-council-fearing-mass-evictions-from-private-housing-estate/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Council tax rise amid cost of living",
+"d": "Residents voiced frustration at another council tax rise while opposition said reserves could have avoided it.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/southwark/southwark-council/southwark-council-tax-rise-lib-dems-vs-labour-2026/"
+]
+],
+"k": "money"
+}
+],
+"x": {
+"t": 49003,
+"r": 155.7,
+"a": 9551,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 10189,
+"r": 32.4
+},
+{
+"c": "Theft from the person",
+"n": 7037,
+"r": 22.4
+},
+{
+"c": "Other theft",
+"n": 5041,
+"r": 16.0
+}
+],
+"u": "https://opencrime.co.uk/greater-london/southwark/"
+}
+},
+"Sutton": {
+"n": "Sutton",
+"r": "London borough",
+"c": [
+{
+"t": "Rubbish left & fly-tipping",
+"d": "The council apologised after waste sat outside Cheam Resource Centre for over a month, drawing pests and more dumping.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/sutton/sutton-council/sutton-council-apologises-for-month-long-rubbish-pile-at-cheam-resource-centre-north-cheam-2026/"
+]
+],
+"k": "waste"
+},
+{
+"t": "Parking pressure",
+"d": "Residents report growing parking problems around St Helier Hospital, schools and the town centre; a parking review was under consultation in Nov 2026.",
+"s": [
+[
+"Sutton Council consultations",
+"https://sutton.citizenspace.com/"
+],
+[
+"Sutton North Lib Dems",
+"https://suttonnorth.focusteam.org.uk/category/dibdin-road/"
+]
+],
+"k": "roads"
+},
+{
+"t": "Illegal waste site on Green Belt",
+"d": "Wallington residents report dust, noise and HGVs from a site accused of degrading Green Belt for five years.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/sutton/sutton-council/sutton-illegal-waste-site-battle-in-wallington-2026/"
+]
+],
+"k": "waste"
+},
+{
+"t": "Crumbling St Helier Hospital",
+"d": "Councillors warn the ageing hospital is 'literally falling to pieces' amid a £142m maintenance backlog.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/sutton/st-helier-hospital-repair-costs-soar-amid-maintenance-backlog-sutton-2026/"
+]
+],
+"k": "other"
+}
+],
+"x": {
+"t": 16474,
+"r": 76.8,
+"a": 3255,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 5342,
+"r": 24.9
+},
+{
+"c": "Shoplifting",
+"n": 1451,
+"r": 6.8
+},
+{
+"c": "Vehicle crime",
+"n": 1250,
+"r": 5.8
+}
+],
+"u": "https://opencrime.co.uk/greater-london/sutton/"
+}
+},
+"Tower Hamlets": {
+"n": "Tower Hamlets",
+"r": "London borough",
+"c": [
+{
+"t": "Towers blocking daylight",
+"d": "Locksley Estate residents were barred from addressing the cabinet over a scheme they say will block their light; a 19-storey Whitechapel tower was approved over objections.",
+"s": [
+[
+"Tower Hamlets Slice (LDRS)",
+"https://towerhamletsslice.co.uk/poplar/daylight-row-residents-silenced-council-meeting-locksley-estate/"
+],
+[
+"LDRS via Yahoo",
+"https://uk.news.yahoo.com/tower-hamlets-resident-claims-19-111400826.html"
+]
+],
+"k": "planning"
+},
+{
+"t": "Rats & overflowing market bins",
+"d": "Residents near a market report 'cat-sized' rats breeding in food waste and say complaints have gone unanswered.",
+"s": [
+[
+"East London Times",
+"https://eastlondontimes.co.uk/local/tower-hamlets-market-rubbish-draws-cat-sized-rats-2026/"
+]
+],
+"k": "waste"
+},
+{
+"t": "Avoidable evictions",
+"d": "The Ombudsman found 'serious and systematic failings' in helping residents served no-fault eviction notices.",
+"s": [
+[
+"East London Times",
+"https://eastlondontimes.co.uk/local/tower-hamlets/tower-hamlets-council/ombudsman-finds-council-failures-led-to-evictions-tower-hamlets-2026/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Loss of park space to events",
+"d": "A deal allowing more festival days in Victoria Park to 2030, and a padel court on a popular sports court (2,300-signature petition), angered residents.",
+"s": [
+[
+"East London Times",
+"https://eastlondontimes.co.uk/local/tower-hamlets/councillors-challenge-aeg-presents-victoria-park-festivals-and-lido-tower-hamlets-2026/"
+],
+[
+"Tower Hamlets Slice",
+"https://towerhamletsslice.co.uk/bethnalgreen/gardens-padel-court-anger-skating-sport/"
+]
+],
+"k": "planning"
+}
+],
+"x": {
+"t": 48015,
+"r": 144.7,
+"a": 10691,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 11922,
+"r": 35.9
+},
+{
+"c": "Other theft",
+"n": 3824,
+"r": 11.5
+},
+{
+"c": "Shoplifting",
+"n": 3752,
+"r": 11.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/tower-hamlets/"
+}
+},
+"Waltham Forest": {
+"n": "Waltham Forest",
+"r": "London borough",
+"c": [
+{
+"t": "Council tax support cuts",
+"d": "Plans to cut support for 7,000+ low-income households were dropped on 1 Dec 2026 after backlash; the council needed a £17m emergency government loan.",
+"s": [
+[
+"Waltham Forest Echo",
+"https://walthamforestecho.co.uk/2026/12/01/greens-row-back-on-proposed-council-tax-support-cuts/"
+],
+[
+"Brit Brief",
+"https://britbrief.co.uk/politics/councils/waltham-forest-scraps-council-tax-cuts-after-backlash.html"
+]
+],
+"k": "money"
+},
+{
+"t": "Council housing & homelessness",
+"d": "The deputy leader admitted 'too many' tenants are dissatisfied and too many homes are below standard, with 1,500+ in temporary accommodation.",
+"s": [
+[
+"Waltham Forest Echo",
+"https://walthamforestecho.co.uk/2026/09/08/too-many-residents-homeless-or-dissatisfied-with-council-housing-greens-say/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Aggressive waste-enforcement fines",
+"d": "Residents and businesses describe 'fined first, questions later' tactics by outsourced enforcement contractors.",
+"s": [
+[
+"Waltham Forest Echo Apr 2026",
+"https://walthamforestecho.co.uk/wp-content/uploads/2026/04/WFE_Apr26_ForWeb_V2-1.pdf"
+]
+],
+"k": "money"
+},
+{
+"t": "Rising complaints to the Ombudsman",
+"d": "Complaints rose from 175 to 255 and upheld cases roughly doubled to 45 in 2025-26.",
+"s": [
+[
+"Waltham Forest Echo",
+"https://walthamforestecho.co.uk/2026/10/13/number-of-upheld-complaints-about-council-doubles/"
+]
+],
+"k": "other"
+}
+],
+"x": {
+"t": 29474,
+"r": 105.4,
+"a": 6889,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 7359,
+"r": 26.3
+},
+{
+"c": "Vehicle crime",
+"n": 2502,
+"r": 8.9
+},
+{
+"c": "Other theft",
+"n": 2316,
+"r": 8.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/waltham-forest/"
+}
+},
+"Wandsworth": {
+"n": "Wandsworth",
+"r": "London borough",
+"c": [
+{
+"t": "94% council tax rise",
+"d": "A proposed rise would take Band D from about £1,020 to £1,978; a petition against it passed 3,000 signatures.",
+"s": [
+[
+"SW Londoner",
+"https://www.swlondoner.co.uk/news/07112026-were-not-going-to-give-up-residents-fight-wandsworth-council-tax-increase"
+],
+[
+"South London News",
+"https://southlondonnews.co.uk/local/wandsworth/wandsworth-council/wandsworth-council-faces-backlash-over-proposed-tax-hike-wandsworth-2026/"
+]
+],
+"k": "money"
+},
+{
+"t": "Alton Estate left to 'rot'",
+"d": "Roehampton residents accused the new administration of 'spitting in our faces' by rowing back on a balloted regeneration.",
+"s": [
+[
+"South London News",
+"https://southlondonnews.co.uk/local/wandsworth/roehampton/wandsworth-council-tory-councillors-challenged-over-alton-estate-regeneration-in-roehampton-2026/"
+]
+],
+"k": "housing"
+},
+{
+"t": "Heathrow noise & pollution",
+"d": "Residents raised aircraft noise, pollution and traffic at a Nov 2026 council event on the third runway.",
+"s": [
+[
+"Wandsworth Council",
+"https://www.wandsworth.gov.uk/news/news-november-2026/residents-have-their-say-on-heathrow-expansion/"
+]
+],
+"k": "planning"
+},
+{
+"t": "Tenants losing a say",
+"d": "Residents' associations object to plans to replace the area panels they sit on with application-only groups.",
+"s": [
+[
+"Putney.news",
+"https://putney.news/2026/09/29/residents-associations-raise-estates-concerns-with-the-council-new-plans-would-make-tenants-apply-instead/"
+]
+],
+"k": "housing"
+}
+],
+"x": {
+"t": 33499,
+"r": 99.2,
+"a": 7318,
+"top": [
+{
+"c": "Violence and sexual offences",
+"n": 8566,
+"r": 25.4
+},
+{
+"c": "Vehicle crime",
+"n": 2894,
+"r": 8.6
+},
+{
+"c": "Other theft",
+"n": 2794,
+"r": 8.3
+}
+],
+"u": "https://opencrime.co.uk/greater-london/wandsworth/"
+}
+},
+"Westminster": {
+"n": "Westminster",
+"r": "London borough",
+"c": [
+{
+"t": "Council tax up to 100% & deep cuts",
+"d": "After a £100m funding drop, the council plans higher parking charges, shorter library hours and an end to KS3 free school meals alongside big tax rises.",
+"s": [
+[
+"Fitzrovia News (LDRS)",
+"https://fitzrovianews.com/2026/08/02/westminster-council-seeks-residents-views-on-difficult-choices-on-council-tax-and-cuts-to-services/"
+]
+],
+"k": "money"
+},
+{
+"t": "Community hub closures",
+"d": "Six recently opened community hubs are earmarked for closure in £58m of proposed cuts, alongside shorter library hours; residents are campaigning to save them.",
+"s": [
+[
+"Fitzrovia News (LDRS)",
+"https://fitzrovianews.com/2026/11/23/westminster-council-plans-58mn-of-cuts/"
+],
+[
+"Brit Brief",
+"https://britbrief.co.uk/politics/councils/westminster-council-tax-rise-and-cuts-plan-revealed.html"
+],
+[
+"Westminster Labour petition",
+"https://www.westminsterlabour.org.uk/issues/community/2026/11/15/save-our-community-hubs-petition/"
+]
+],
+"k": "other"
+},
+{
+"t": "Phone snatching & street crime",
+"d": "Phone-snatching and housing affordability were the frustrations that shaped the 2026 vote.",
+"s": [
+[
+"City AM",
+"https://www.cityam.com/london-local-elections-2026-who-will-win-in-the-city-of-westminster/"
+]
+],
+"k": "crime"
+},
+{
+"t": "West End nightlife rules & Oxford St",
+"d": "Draft limits on standing in Soho pubs and City Hall's Oxford Street intervention caused uproar.",
+"s": [
+[
+"Britain Today News",
+"https://britaintodaynews.com/local/london/westminster-pub-standing-row-in-soho-and-west-end"
+],
+[
+"City AM",
+"https://www.cityam.com/london-local-elections-2026-who-will-win-in-the-city-of-westminster/"
+]
+],
+"k": "other"
+}
+],
+"x": {
+"t": 87349,
+"r": 416.0,
+"a": 13474,
+"top": [
+{
+"c": "Theft from the person",
+"n": 17843,
+"r": 85.0
+},
+{
+"c": "Other theft",
+"n": 15148,
+"r": 72.1
+},
+{
+"c": "Violence and sexual offences",
+"n": 12949,
+"r": 61.7
+}
+],
+"u": "https://opencrime.co.uk/greater-london/westminster/"
+}
+}
+}

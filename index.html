@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>London Borough Guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Choose where to live in London: every borough scored on rent, house prices, commute, crime, air quality, parks, schools and council tax.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: a public website that helps someone choose where in London to live
+   IDEA an Ordnance-style survey map with a legend margin: the map scores every borough for you
+   PICTURE the borough map coloured by how well each borough fits your priorities (home hero and explorer)
+   COLOUR land off-white, sea-blue map ground, deep ink, survey magenta for "you" and the selection
+   TYPE Overpass 800 for titles, Overpass for text
+   LAYOUT sticky nav; home = headline + quick start beside the fit map, then top matches, "best for" lists; explorer = map + profile; borough pages = figures grid then sections */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent}
+.leaflet-pane{z-index:400}.leaflet-overlay-pane{z-index:400}.leaflet-tooltip-pane{z-index:650}.leaflet-map-pane svg{z-index:200}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-right .leaflet-control{float:right;margin-right:10px}.leaflet-top .leaflet-control{margin-top:10px}
+.leaflet-zoom-animated{transform-origin:0 0}.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:grabbing}
+.leaflet-pane>svg path{pointer-events:none}.leaflet-pane>svg path.leaflet-interactive{pointer-events:auto}
+.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{touch-action:none}
+.leaflet-bar{border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.leaflet-bar a{display:block;width:34px;height:34px;text-align:center;text-decoration:none;background:var(--panel);color:var(--ink);font:600 18px/34px Overpass,sans-serif;border-bottom:1px solid var(--line)}
+.leaflet-bar a:last-child{border-bottom:0}
+.leaflet-tooltip{position:absolute;pointer-events:none;white-space:nowrap;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:14px/1.35 Overpass,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+
+:root{--land:#fbfbf2;--sea:#bfe3ee;--ink:#13242e;--ink2:#4f5f68;--line:#d9dccf;--panel:#ffffff;--mag:#d6127e;--empty:#d8dbd0;--edge:#fbfbf2;--up:#b8332a;--down:#23804f;
+--m1:#f1f1d4;--m2:#c9e2a3;--m3:#86c27f;--m4:#3e9773;--m5:#105f5c;--s1:#e5eef3;--s2:#b6d0de;--s3:#7aa8c2;--s4:#3f7598;--s5:#163f5f;
+--housing:#257de0;--waste:#f47230;--money:#00a37f;--roads:#e09c00;--planning:#e0679b;--crime:#4b8a2f;--other:#6a4ce2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--land:#0d1c24;--sea:#0a2733;--ink:#e9eee8;--ink2:#9fb0b6;--line:#26404b;--panel:#12252f;--mag:#ff4fa6;--empty:#22333b;--edge:#0d1c24;--up:#f08a7e;--down:#7fd6a2;
+--m1:#2b3a2a;--m2:#3c6640;--m3:#4f9466;--m4:#7cc497;--m5:#cfeec2;--s1:#1a3242;--s2:#24506a;--s3:#3b7a9c;--s4:#73aecb;--s5:#c3e2f0;
+--housing:#4f9bf0;--waste:#f0844a;--money:#22c39b;--roads:#e6b030;--planning:#ef8ab5;--crime:#7cc25a;--other:#9d8bf2}}
+:root[data-theme=dark]{--land:#0d1c24;--sea:#0a2733;--ink:#e9eee8;--ink2:#9fb0b6;--line:#26404b;--panel:#12252f;--mag:#ff4fa6;--empty:#22333b;--edge:#0d1c24;--up:#f08a7e;--down:#7fd6a2;
+--m1:#2b3a2a;--m2:#3c6640;--m3:#4f9466;--m4:#7cc497;--m5:#cfeec2;--s1:#1a3242;--s2:#24506a;--s3:#3b7a9c;--s4:#73aecb;--s5:#c3e2f0;
+--housing:#4f9bf0;--waste:#f0844a;--money:#22c39b;--roads:#e6b030;--planning:#ef8ab5;--crime:#7cc25a;--other:#9d8bf2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--land);color:var(--ink)}
+body{font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:1999}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2000;background:var(--ink);color:var(--land)}
+nav .wrap{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;min-height:58px;padding-block:8px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:auto}
+.logo svg{flex:none}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:6px;color:color-mix(in srgb,var(--land) 78%,transparent)}
+nav .links a.on{color:var(--land);background:color-mix(in srgb,var(--land) 14%,transparent)}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0}
+h2{font-weight:800;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
+.lede{color:var(--ink2);margin:10px 0 0;max-width:60ch;font-size:17px}
+.sub{color:var(--ink2);margin:0 0 16px;max-width:70ch}
+section{padding-block:34px 6px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 40px;align-items:center;padding-block:34px 10px}
+.qs{margin-top:22px;display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.qs .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.go{background:var(--mag);color:#fff;border:0;border-radius:8px;font:800 16px Overpass,sans-serif;padding:12px 18px;cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
+.mini{position:relative;aspect-ratio:1.28;width:100%;background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.mini path{stroke:var(--edge);stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+.mini path:hover{opacity:.8}
+.mini .cap{position:absolute;left:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;color:var(--ink2);font:600 15px Overpass,sans-serif;padding:10px 14px;cursor:pointer;min-height:44px}
+.seg button.on{background:var(--ink);color:var(--land)}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
+input[type=number],input[type=search],select{font:16px Overpass,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:11em;min-height:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;display:block}
+.card:hover{border-color:var(--ink2)}
+.card .nm{font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1.15}
+.card .sc{font:800 34px/1 Overpass,sans-serif;color:var(--mag);margin:8px 0 6px}
+.card .kv{font-size:14px;color:var(--ink2);line-height:1.6}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.best ol{margin:0;padding:0;list-style:none}
+.best li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.best li a{text-decoration:none;font-weight:600}.best li span{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 18px}
+.dir a{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600}
+.dir a span{color:var(--mag);font-weight:800;font-variant-numeric:tabular-nums}
+.prio{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 18px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.prio .ph{grid-column:1/-1;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prio .ph span{color:var(--ink2);font-weight:400}
+.sl{display:grid;gap:2px;font-size:14px}
+.sl div{display:flex;justify-content:space-between}.sl b{font-weight:600}.sl i{font-style:normal;color:var(--ink2);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--mag);height:28px;margin:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding-block:22px 12px}
+.toolbar h1{font-size:clamp(28px,3.4vw,40px);margin-right:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding-block:14px 10px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font:15px Overpass,sans-serif;cursor:pointer;min-height:38px}
+.chip.on{background:var(--ink);color:var(--land);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px}
+.mapbox{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--sea);min-height:640px}
+#map{position:absolute;inset:0;background:var(--sea)}
+#legend{position:absolute;left:10px;bottom:10px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;max-width:260px}
+#legend .lt{font-weight:600;margin-bottom:4px}
+.ramp{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.ramp span{height:10px;border-radius:2px}
+.rl{display:flex;justify-content:space-between;color:var(--ink2);font-size:13px;margin-top:2px;gap:8px}
+.lg{display:flex;align-items:center;gap:6px}.sw{width:12px;height:12px;border-radius:2px;flex:none}
+.find{position:absolute;top:10px;left:10px;z-index:500}.find input{width:min(260px,60vw)}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;overflow-y:auto;max-height:740px}
+.pn{font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.score{display:flex;align-items:center;gap:12px;margin:10px 0 6px}
+.score b{font:800 40px/1 Overpass,sans-serif;color:var(--mag)}
+.score span{color:var(--ink2);font-size:14px;line-height:1.3}
+.btn{border:1px solid var(--ink);background:none;color:var(--ink);font:600 14px Overpass,sans-serif;border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.on{background:var(--mag);border-color:var(--mag);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.h3{font-weight:800;font-size:17px;margin:20px 0 6px;letter-spacing:-.01em}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.st .v{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.st .n{grid-column:1/-1;color:var(--ink2);font-size:13px}
+.track{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--line);margin:3px 0}
+.track i{position:absolute;top:-3px;width:4px;height:14px;border-radius:2px;background:var(--mag)}
+.track u{position:absolute;top:-2px;width:1px;height:12px;background:var(--ink2)}
+.hbar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--s3)}
+.up{color:var(--up)}.down{color:var(--down)}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;border:2px solid}
+.it{font-weight:600;font-size:15px}.ds{font-size:14px;margin:2px 0 4px;color:var(--ink2)}
+.src a{font-size:13px;color:var(--ink2);margin-right:10px}
+.hint{color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2);background:color-mix(in srgb,var(--sea) 40%,var(--panel));border-radius:8px;padding:10px 12px;margin:10px 0 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:right;font-weight:600;font-size:13px;color:var(--ink2);padding:10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;background:var(--panel)}
+th:first-child,td:first-child{text-align:left}th.on{color:var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover td{background:color-mix(in srgb,var(--sea) 35%,transparent)}
+tr.sel td{background:color-mix(in srgb,var(--mag) 10%,transparent)}tr.over td{color:var(--ink2)}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--m4);vertical-align:middle;margin-right:8px}
+.bhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-block:30px 8px}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.big{font:800 clamp(48px,6vw,72px)/1 Overpass,sans-serif;color:var(--mag);text-align:right}
+.big small{display:block;font:600 14px Overpass,sans-serif;color:var(--ink2);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .l{font-size:13px;color:var(--ink2)}.tile .v{font:800 24px/1.15 Overpass,sans-serif;letter-spacing:-.01em;margin:2px 0}.tile .c{font-size:13px;color:var(--ink2)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding-block:16px 0}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.blk h3{margin:0 0 6px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 18px}
+.pcs div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.pcs span{color:var(--ink2);font-variant-numeric:tabular-nums}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cc .st{font-size:14px}.cc .win{color:var(--mag)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--ink2)}
+.about li{margin:8px 0;max-width:80ch}
+footer{margin-top:40px;padding-block:24px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}aside{max-height:none}.mapbox{min-height:min(62svh,560px)}.hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.bhead{grid-template-columns:minmax(0,1fr)}.big{text-align:left}}
+@media (max-width:640px){table{font-size:13px}th,td{padding:7px 6px}.prio{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=number]{width:9em}nav .wrap{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:2px;padding-block:8px 4px}nav .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-8px}nav .links a{padding:6px 8px;font-size:14px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<nav><div class="wrap">
+ <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="3"/><rect x="0" y="10.5" width="26" height="5" rx="1" fill="#d6127e"/></svg>London Borough Guide</a>
+ <div class="links"><a href="#" data-r="home">Home</a><a href="#explore" data-r="explore">Explore map</a><a href="#boroughs" data-r="boroughs">Boroughs</a><a href="#compare" data-r="compare">Compare</a><a href="#about" data-r="about">About the data</a></div>
+</div></nav>
+
+<main>
+<div class="view" id="v-home"><div class="wrap">
+ <div class="hero">
+  <div>
+   <h1>Find the part of London that fits your life</h1>
+   <p class="lede">All 33 boroughs scored on rent, house prices, commute, crime, air quality, parks, schools and council tax, with what residents actually complain about.</p>
+   <div class="qs">
+    <div class="row"><div class="seg" role="group" aria-label="Renting or buying"><button data-mode="rent">Renting</button><button data-mode="buy">Buying</button></div>
+    <label class="f" for="hBudget"><span class="bLab">Max rent, £ a month</span><input id="hBudget" class="budget" type="number" inputmode="numeric" placeholder="No limit" min="0"></label></div>
+    <div class="row"><a class="go" href="#explore">Set priorities and explore</a><a class="btn" href="#boroughs">Browse all boroughs</a></div>
+   </div>
+  </div>
+  <div class="mini" id="mini"><p class="hint" style="padding:16px">Loading the map…</p></div>
+ </div>
+ <section><h2>Your top matches</h2><p class="sub" id="topSub"></p><div class="cards" id="top"></div></section>
+ <section><h2>Best boroughs for…</h2><p class="sub">Top five on each measure. Tap a name for the full profile.</p><div class="best" id="best"></div></section>
+</div></div>
+
+<div class="view" id="v-explore" hidden><div class="wrap">
+ <div class="toolbar"><h1>Explore the map</h1>
+  <div class="seg" role="group" aria-label="Renting or buying"><button data-mode="rent">Renting</button><button data-mode="buy">Buying</button></div>
+  <label class="f" for="eBudget"><span class="bLab">Max rent, £ a month</span><input id="eBudget" class="budget" type="number" inputmode="numeric" placeholder="No limit" min="0"></label>
+ </div>
+ <div class="prio" id="prio"></div>
+ <div class="chips" id="chips"></div>
+ <div class="stage">
+  <div class="mapbox"><div id="map"></div><div class="find"><input id="search" type="search" list="names" placeholder="Find a borough or postcode" autocomplete="off"><datalist id="names"></datalist></div><div id="legend"></div></div>
+  <aside id="panel"><p class="hint">Loading…</p></aside>
+ </div>
+ <section><h2>All boroughs, ranked for you</h2><p class="sub">Tap a column to sort, tap a row to see it on the map. Greyed rows are over your budget.</p><div class="scroll"><table id="rank"></table></div></section>
+</div></div>
+
+<div class="view" id="v-boroughs" hidden><div class="wrap">
+ <section><h1>All 33 boroughs</h1><p class="lede" style="margin-bottom:20px">A to Z, with each borough's match score for your current priorities.</p><div class="dir" id="dir"></div></section>
+</div></div>
+
+<div class="view" id="v-borough" hidden><div class="wrap" id="bpage"></div></div>
+
+<div class="view" id="v-compare" hidden><div class="wrap">
+ <section><h1>Compare boroughs</h1><p class="lede" style="margin-bottom:18px">Pick up to three. The better figure in each row is marked in pink.</p>
+ <div class="btns" id="cmpPick" style="margin-bottom:16px"></div><div id="cmp" class="cmp"></div></section>
+</div></div>
+
+<div class="view" id="v-about" hidden><div class="wrap about">
+ <section><h1>About the data</h1><p class="lede">Every figure comes from a public source. Here is what each measure means, how old it is, and where it falls short.</p>
+ <ul>
+  <li><b>Rent:</b> ONS Price Index of Private Rents, average monthly rent across new and existing tenancies, October 2026, via the <a href="https://ftrlondon.co.uk/rent-index">FTR London rent index</a>. ONS has no City of London figure.</li>
+  <li><b>House prices:</b> UK House Price Index (HM Land Registry), all property types, August 2026 with 12-month change, via <a href="https://yourpropertycheck.co.uk/articles/london-borough-house-prices-ranked">YourPropertyCheck</a>.</li>
+  <li><b>Commute:</b> median modelled weekday-morning public transport time to Bank across the whole borough, door to door, timetables checked October 2026, from <a href="https://wheretogolondon.co.uk/blog/map-shows-london-commute-times/">Where to Go London</a>. The City is left out there because Bank is in it. Real journeys vary by street, so check your own route.</li>
+  <li><b>Air quality:</b> population-weighted annual mean NO₂ and PM2.5 for 2024, from Imperial College's <a href="https://files.localgov.co.uk/imperial.pdf">London health burden of air pollution</a> report (June 2026). The WHO guideline is 10 µg/m³ for NO₂ and 5 for PM2.5; every borough is above both. The score uses NO₂, which varies most between boroughs.</li>
+  <li><b>Flood risk:</b> not scored. The GLA's London Regional Flood Risk Assessment (March 2026) says 9% of London is at high risk of tidal, river or surface water flooding, that river and sea risk is highest in Thames-side boroughs, and that Kensington and Chelsea (25%), Hammersmith and Fulham (18%) and Barking and Dagenham (14%) have the most land at high surface water risk. Full borough tables weren't available in a readable form, and risk changes street by street, so check any address with the government's <a href="https://check-long-term-flood-risk.service.gov.uk/postcode">long term flood risk service</a>.</li>
+  <li><b>Crime:</b> police-recorded crimes per 1,000 residents, 12 months to July 2026, via <a href="https://opencrime.co.uk/">OpenCrime</a> (police.uk). Postcode figures are police.uk street-level data for one recent month, via HouseCheckup. The City and Westminster look extreme because of their huge daytime populations.</li>
+  <li><b>Parks:</b> publicly accessible parks as a share of borough area, GLA <a href="https://london.gov.uk/sites/default/files/11015viv_nca_by_borough.pdf">Natural capital accounts by borough</a> (2017). Private gardens are not counted.</li>
+  <li><b>Schools:</b> pupils getting grade 4+ in GCSE English and maths, state schools, 2024/25, DfE via <a href="https://trustforlondon.org.uk/data/gcse-attainment-borough/">Trust for London</a>. A borough-wide average, not catchment areas.</li>
+  <li><b>Council tax:</b> 2026/27 Band D full charge including the GLA precept, via <a href="https://www.foxtons.co.uk/discover/2026/05/fancy-moving-to-the-borough-with-the-lowest-council-tax-in-2026">Foxtons</a>, cross-checked with <a href="https://www.timeout.com/london/news/council-tax-is-going-up-in-33-london-boroughs-in-april-2026-heres-by-how-much-in-each-borough-021726">Time Out</a> (they differ for Merton and Newham).</li>
+  <li><b>Complaints:</b> top four issues per borough, researched December 2026 from local news, council papers, ombudsman decisions and official statistics. An editorial ranking, with sources on every item.</li>
+  <li><b>Tube:</b> "No Tube station" marks the six boroughs without an Underground station (Bexley, Bromley, Croydon, Kingston, Lewisham, Sutton); they rely on National Rail, Overground, DLR or trams.</li>
+  <li><b>Match score:</b> on each measure a borough gets 0 to 100 by where it ranks among the boroughs that have data, then those are averaged using your weights. A missing figure is left out of that borough's average rather than counted as bad.</li>
+ </ul></section>
+</div></div>
+</main>
+<footer><div class="wrap"><span>London Borough Guide · data as of December 2026</span><a href="#about">Sources and method</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+// name: [rent £/mo, rent yoy %, price £, price yoy %, Band D £, parks %, GCSE 4+ %, mins to Bank, NO2, PM2.5]
+const D={"Barking and Dagenham":[1704,2.2,369881,4.7,2198.50,18.0,68.0,49,14.69,7.46],"Barnet":[1959,2.6,592892,-4.4,2132.60,20.2,78.3,50,15.96,7.58],"Bexley":[1546,2.1,414833,1.9,2366.36,18.5,70.3,55,13.81,7.30],"Brent":[2022,5.0,555687,-0.3,2235.27,14.4,70.5,49,17.72,7.94],"Bromley":[1706,3.8,520253,-0.5,2140.04,17.2,72.0,58,13.24,7.21],"Camden":[2844,1.7,798486,-10.6,2207.12,20.0,63.1,30,22.01,8.39],"City of London":[null,null,726633,-14.6,null,5.1,null,null,24.77,9.17],"Croydon":[1594,3.7,396718,-1.5,2599.91,22.1,61.7,53,14.75,7.63],"Ealing":[2131,3.9,589875,1.8,2138.53,19.2,72.8,48,17.41,7.71],"Enfield":[1837,5.5,474855,0.8,2268.00,21.2,64.8,56,15.42,7.53],"Greenwich":[2003,6.1,462868,-2.2,2107.69,23.5,65.1,43,16.30,7.79],"Hackney":[2680,4.4,619408,-1.6,2060.30,26.6,69.8,31,19.44,8.22],"Hammersmith and Fulham":[2880,5.5,754825,-5.1,1519.51,12.3,77.8,38,19.23,8.30],"Haringey":[2238,1.6,633221,-1.4,2313.78,18.5,66.4,39,17.14,7.86],"Harrow":[1784,2.7,532173,-2.5,2511.07,20.4,69.8,58,14.74,7.36],"Havering":[1571,0.7,444572,1.1,2424.66,18.2,68.1,60,12.41,6.95],"Hillingdon":[1594,3.9,482137,0,2045.46,15.2,68.6,65,16.46,7.25],"Hounslow":[1970,4.0,528051,-1.5,2186.00,27.7,69.9,60,18.60,7.60],"Islington":[2894,6.9,654286,-8.6,2107.87,10.4,64.3,27,20.91,8.43],"Kensington and Chelsea":[3765,3.6,1204072,-13.8,1643.44,12.8,77.8,32,21.03,8.55],"Kingston upon Thames":[1832,0.1,597587,4.9,2608.12,13.7,82.5,55,15.39,7.46],"Lambeth":[2559,3.3,540198,-6.5,2047.11,14.6,62.5,32,19.12,8.26],"Lewisham":[1838,2.1,486416,-1.6,2237.33,14.6,63.1,36,16.77,7.90],"Merton":[2192,5.8,623791,0.1,2140.52,28.0,74.3,46,15.99,7.74],"Newham":[1940,3.1,388045,-4.7,1944.23,8.0,71.5,33,17.42,8.01],"Redbridge":[1744,2.4,484378,-2.8,2294.58,21.8,75.8,41,14.94,7.55],"Richmond upon Thames":[2367,6.4,813931,0,2486.10,40.4,80.7,57,16.47,7.55],"Southwark":[2538,8.3,569160,-2.1,1967.26,11.8,73.0,29,20.07,8.32],"Sutton":[1580,3.4,458954,1.5,2378.64,16.1,80.9,60,14.44,7.44],"Tower Hamlets":[2472,4.1,447950,-13.3,1837.78,12.0,67.4,20,20.82,8.41],"Waltham Forest":[1791,3.4,532212,0.7,2386.96,25.5,65.4,42,16.22,7.75],"Wandsworth":[2651,3.9,694210,-5.3,1020.35,19.5,73.5,37,17.78,8.04],"Westminster":[3217,-0.2,887206,-14.3,1047.85,19.5,74.2,26,21.99,8.66]};
+const NOTUBE=new Set(["Bexley","Bromley","Croydon","Kingston upon Thames","Sutton","Lewisham"]);
+const THAMES=new Set(["City of London","Westminster","Kensington and Chelsea","Hammersmith and Fulham","Wandsworth","Lambeth","Southwark","Tower Hamlets","Lewisham","Greenwich","Newham","Barking and Dagenham","Havering","Bexley","Hounslow","Richmond upon Thames","Kingston upon Thames"]);
+const SWLAND={"Kensington and Chelsea":25,"Hammersmith and Fulham":18,"Barking and Dagenham":14};
+const THEMES={housing:"Housing & homelessness",waste:"Bins, fly-tipping & dirt",money:"Council tax & cuts",roads:"Roads, traffic & parking",planning:"Development & green space",crime:"Crime & anti-social behaviour",other:"Services & accountability"};
+const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
+const gbp=n=>n==null?'n/a':'£'+Math.round(n).toLocaleString('en-GB');
+const kgbp=n=>n==null?'n/a':n>=1e6?'£'+(n/1e6).toFixed(2)+'m':'£'+Math.round(n/1000)+'k';
+const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-');
+const NAMES=Object.keys(D),AZ=NAMES.slice().sort(),BYSLUG=Object.fromEntries(NAMES.map(n=>[slug(n),n]));
+const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);};
+let st={buy:false,budget:null,W:{afford:3,commute:2,safety:2,air:1,green:1,schools:1,tax:1},cmp:[]};
+try{const s=JSON.parse(localStorage.getItem('lbg')||'null');if(s&&s.W)st={...st,...s,W:{...st.W,...s.W}};}catch(e){}
+const save=()=>{try{localStorage.setItem('lbg',JSON.stringify(st));}catch(e){}};
+let AREAS={},PC={},colourBy='match',sel=null,sortKey='score',sortDir=-1,level='b',pendingShow=null,view='home';
+const F=[
+ {k:'afford',l:()=>st.buy?'Average house price':'Average rent',g:n=>st.buy?D[n][2]:D[n][0],low:true,fmt:v=>v==null?'n/a':st.buy?kgbp(v):gbp(v)+'/mo',w:'Affordability'},
+ {k:'commute',l:()=>'Commute to Bank',g:n=>D[n][7],low:true,fmt:v=>v==null?'n/a':Math.round(v)+' min',w:'Short commute'},
+ {k:'safety',l:()=>'Crimes per 1,000',g:n=>AREAS[n]?.x?.r,low:true,fmt:v=>v==null?'n/a':v.toFixed(1),w:'Low crime'},
+ {k:'air',l:()=>'NO₂ air pollution',g:n=>D[n][8],low:true,fmt:v=>v==null?'n/a':v.toFixed(1)+' µg/m³',w:'Clean air'},
+ {k:'green',l:()=>'Parks, % of area',g:n=>D[n][5],low:false,fmt:v=>v==null?'n/a':v.toFixed(1)+'%',w:'Green space'},
+ {k:'schools',l:()=>'GCSE 4+ English & maths',g:n=>D[n][6],low:false,fmt:v=>v==null?'n/a':v.toFixed(1)+'%',w:'Schools'},
+ {k:'tax',l:()=>'Band D council tax',g:n=>D[n][4],low:true,fmt:v=>v==null?'n/a':gbp(v),w:'Low council tax'}];
+const FK=Object.fromEntries(F.map(f=>[f.k,f]));
+const vals=f=>NAMES.map(f.g).filter(x=>x!=null);
+function pct(f,n){const v=f.g(n);if(v==null)return null;const vs=vals(f);return vs.filter(x=>f.low?x>v:x<v).length/(vs.length-1);}
+function rankOf(f,n){const v=f.g(n);if(v==null)return null;return vals(f).filter(x=>f.low?x<v:x>v).length+1;}
+function score(n){let s=0,w=0;for(const f of F){const p=pct(f,n),wt=st.W[f.k];if(p==null||!wt)continue;s+=p*wt;w+=wt;}return w?Math.round(s/w*100):0;}
+function over(n){if(!st.budget)return false;const v=st.buy?D[n][2]:D[n][0];return v!=null&&v>st.budget;}
+function ranked(){return NAMES.map(n=>({n,s:score(n),o:over(n)})).sort((a,b)=>(a.o-b.o)||(b.s-a.s));}
+const avgOf=f=>{const v=vals(f);return v.reduce((a,b)=>a+b,0)/v.length;};
+
+/* shared controls */
+function syncControls(){$$('[data-mode]').forEach(b=>b.classList.toggle('on',(b.dataset.mode==='buy')===st.buy));$$('.bLab').forEach(e=>e.textContent=st.buy?'Max price, £':'Max rent, £ a month');$$('.budget').forEach(i=>{i.step=st.buy?10000:50;if(document.activeElement!==i)i.value=st.budget||'';});}
+document.addEventListener('input',e=>{if(e.target.classList.contains('budget')){const v=+e.target.value;st.budget=v>0?v:null;refresh();}});
+function renderPrio(){$('prio').innerHTML=`<div class="ph">What matters to you <span>0 = ignore, 3 = very important</span></div>`+F.map(f=>`<label class="sl" for="w-${f.k}"><div><b>${f.w}</b><i id="wv-${f.k}">${st.W[f.k]}</i></div><input id="w-${f.k}" type="range" min="0" max="3" step="1" value="${st.W[f.k]}"></label>`).join('');}
+renderPrio();
+$('prio').addEventListener('input',e=>{const k=e.target.id.slice(2);if(!(k in st.W))return;st.W[k]=+e.target.value;$('wv-'+k).textContent=st.W[k];refresh();});
+
+/* home */
+let MINI=null;
+function buildMini(GEO){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const k=Math.cos(51.5*Math.PI/180);const rings=f=>(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).map(p=>p[0]);
+ GEO.features.forEach(f=>rings(f).forEach(r=>r.forEach(([x,y])=>{x*=k;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);})));
+ const Wd=1000,s=Wd*0.92/(x1-x0),Hd=(y1-y0)*s/0.88,ox=Wd*0.04,oy=Hd*0.06;
+ const P=([x,y])=>((x*k-x0)*s+ox).toFixed(1)+','+((y1-y)*s+oy).toFixed(1);
+ MINI={w:Wd,h:Hd,paths:GEO.features.map(f=>({n:f.properties.name,d:rings(f).map(r=>'M'+r.map(P).join('L')+'Z').join('')}))};}
+function mcol(n){if(over(n))return 'var(--empty)';return `var(--m${Math.min(5,1+Math.floor(score(n)/20))})`;}
+function card(n){const a=AREAS[n];return `<a class="card" href="#${slug(n)}"><div class="nm">${esc(n)}</div><div class="sc">${score(n)}</div><div class="kv">${FK.afford.fmt(FK.afford.g(n))} · ${FK.commute.fmt(D[n][7])} to Bank<br>${FK.safety.fmt(a?.x?.r)} crimes per 1,000 · ${FK.green.fmt(D[n][5])} parks${a?`<br>Top gripe: ${esc(a.c[0].t)}`:''}</div></a>`;}
+function renderHome(){const r=ranked().filter(x=>!x.o);
+ if(MINI){$('mini').style.aspectRatio=(MINI.w/MINI.h).toFixed(3);$('mini').innerHTML=`<svg viewBox="0 0 ${MINI.w} ${MINI.h.toFixed(0)}" role="img" aria-label="Map of London boroughs coloured by how well each fits you">${MINI.paths.map(p=>`<a href="#${slug(p.n)}"><path d="${p.d}" style="fill:${mcol(p.n)}"><title>${esc(p.n)}: match ${score(p.n)}${over(p.n)?' (over budget)':''}</title></path></a>`).join('')}</svg><div class="cap"><b>How well each borough fits you</b><div class="ramp" style="margin-top:4px">${[1,2,3,4,5].map(i=>`<span style="background:var(--m${i})"></span>`).join('')}</div><div class="rl"><span>Poor</span><span>Great</span></div></div>`;}
+ $('topSub').textContent=`Based on your priorities${st.budget?' and a budget of '+(st.buy?kgbp(st.budget):gbp(st.budget)+' a month'):''}. Change the weights on the explore page.`;
+ $('top').innerHTML=r.length?r.slice(0,4).map(x=>card(x.n)).join(''):`<div class="empty">No borough's average is under that budget. Averages hide a wide range, so cheaper streets exist in most boroughs; try a higher figure.</div>`;
+ const T={afford:st.buy?'Cheapest to buy':'Cheapest to rent',commute:'Quickest commute',safety:'Lowest crime',air:'Cleanest air',green:'Most parkland',schools:'Best GCSE results',tax:'Lowest council tax'};
+ $('best').innerHTML=F.map(f=>{const L=NAMES.filter(n=>f.g(n)!=null).sort((a,b)=>f.low?f.g(a)-f.g(b):f.g(b)-f.g(a)).slice(0,5);
+  return `<div class="blk"><h3>${T[f.k]}</h3><ol>${L.map(n=>`<li><a href="#${slug(n)}">${esc(n)}</a><span>${f.fmt(f.g(n))}</span></li>`).join('')}</ol></div>`;}).join('')+(()=>{const j=st.buy?3:1,L=NAMES.filter(n=>D[n][j]!=null).sort((a,b)=>D[a][j]-D[b][j]).slice(0,5);return `<div class="blk"><h3>${st.buy?'Biggest price falls':'Smallest rent rises'}</h3><ol>${L.map(n=>`<li><a href="#${slug(n)}">${esc(n)}</a><span>${D[n][j]>0?'+':''}${D[n][j]}% in a year</span></li>`).join('')}</ol></div>`;})();}
+
+/* explorer */
+const MODES=[['match','Your match'],['afford',null],['commute','Commute'],['safety','Crime'],['air','Air pollution'],['green','Parks'],['schools','Schools'],['tax','Council tax'],['complaint','#1 complaint'],['postcode','Crime by postcode']];
+function renderChips(){$('chips').innerHTML=MODES.map(([k,l])=>`<button class="chip ${colourBy===k?'on':''}" data-k="${k}">${l||(st.buy?'House prices':'Rents')}</button>`).join('');}
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;colourBy=b.dataset.k;setLevel(colourBy==='postcode'?'p':'b');renderChips();restyle();};
+let map=null,gj,pcg,selPc=null;const layers={},pcLayers={};
+function quint(f){const v=vals(f).sort((a,b)=>a-b);return [.2,.4,.6,.8].map(q=>v[Math.floor(q*(v.length-1))]);}
+function colourFor(n){if(colourBy==='match'){if(over(n))return css('empty');return css('m'+Math.min(5,1+Math.floor(score(n)/20)));}
+ if(colourBy==='complaint'){const a=AREAS[n];return a?css(a.c[0].k):css('empty');}
+ const f=FK[colourBy]||FK.afford;const v=f.g(n);if(v==null)return css('empty');return css('s'+(1+quint(f).filter(t=>v>t).length));}
+function styleFor(n){const s=sel===n;return {fillColor:colourFor(n),fillOpacity:1,color:s?css('mag'):css('edge'),weight:s?3.5:1,dashArray:over(n)&&colourBy==='match'?'3 3':null};}
+const PB=[300,600,1000,1500];
+function pcStyle(p){const s=selPc===p.pc;return {weight:s?3:.5,color:s?css('mag'):css('edge'),fillOpacity:1,fillColor:p.x?css('s'+(1+PB.filter(t=>p.x.t>=t).length)):css('empty')};}
+function restyle(){if(gj){gj.eachLayer(l=>l.setStyle(styleFor(l.feature.properties.name)));if(sel&&layers[sel])layers[sel].bringToFront();}if(pcg)pcg.eachLayer(l=>l.setStyle(pcStyle(l.feature.properties)));renderLegend();}
+function tip(n){const a=AREAS[n];return `<b>${esc(n)}</b><br>Match ${score(n)}${over(n)?' · over budget':''}<br>${FK.afford.fmt(FK.afford.g(n))} · ${FK.commute.fmt(D[n][7])} to Bank${a?'<br>#1 complaint: '+esc(a.c[0].t):''}`;}
+function renderLegend(){const el=$('legend'),ramp=p=>`<div class="ramp">${[1,2,3,4,5].map(i=>`<span style="background:${css(p+i)}"></span>`).join('')}</div>`;
+ if(colourBy==='match'){el.innerHTML=`<div class="lt">How well it fits you</div>${ramp('m')}<div class="rl"><span>Poor fit</span><span>Great fit</span></div>${st.budget?`<div class="lg" style="margin-top:6px"><span class="sw" style="background:${css('empty')}"></span>Over your budget</div>`:''}`;return;}
+ if(colourBy==='complaint'){const c={};NAMES.forEach(n=>{const k=AREAS[n]?.c[0].k;if(k)c[k]=(c[k]||0)+1;});el.innerHTML=`<div class="lt">Most common complaint</div>`+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="lg"><span class="sw" style="background:${css(k)}"></span>${THEMES[k]} · ${v}</div>`).join('');return;}
+ if(colourBy==='postcode'){el.innerHTML=`<div class="lt">Crimes near each postcode, one month</div>${ramp('s')}<div class="rl"><span>Under 300</span><span>1,500+</span></div><div class="lg" style="margin-top:6px"><span class="sw" style="background:${css('empty')}"></span>Borough figures only</div>`;return;}
+ const f=FK[colourBy],v=vals(f);el.innerHTML=`<div class="lt">${f.l()}</div>${ramp('s')}<div class="rl"><span>${f.fmt(Math.min(...v))}</span><span>${f.fmt(Math.max(...v))}</span></div>`;}
+function setLevel(v){level=v;if(!gj)return;if(v==='p'){map.removeLayer(gj);pcg.addTo(map);}else{map.removeLayer(pcg);gj.addTo(map);}}
+function statRow(f,n){const v=f.g(n);if(v==null)return `<div class="st"><span>${f.l()}</span><span class="v">n/a</span></div>`;
+ const vs=vals(f),mn=Math.min(...vs),mx=Math.max(...vs),avg=avgOf(f),pos=x=>((x-mn)/(mx-mn)*100).toFixed(1),r=rankOf(f,n);
+ let chg='';if(f.k==='afford'){const c=st.buy?D[n][3]:D[n][1];if(c!=null)chg=` · <span class="${c>0?'up':c<0?'down':''}">${c>0?'+':''}${c}% in a year</span>`;}
+ return `<div class="st"><span>${f.l()}</span><span class="v">${f.fmt(v)}</span><div class="track"><u style="left:${pos(avg)}%"></u><i style="left:calc(${pos(v)}% - 2px)"></i></div><span class="n">${r===1?'Best':ordinal(r)+' best'} of ${vs.length} · London average ${f.fmt(avg)}${chg}</span></div>`;}
+function cmpBtn(n){const on=st.cmp.includes(n);return `<button class="btn ${on?'on':''}" data-cmp="${esc(n)}">${on?'In comparison':'Compare'}</button>`;}
+function profile(n){const pos=ranked().findIndex(x=>x.n===n)+1;
+ return `<h2 class="pn">${esc(n)}</h2><div class="score"><b>${score(n)}</b><span>match for your priorities<br>${over(n)?'over your budget':ordinal(pos)+' of 33'}${NOTUBE.has(n)?' · no Tube station':''}</span></div><div class="btns"><a class="btn" href="#${slug(n)}">Full profile</a>${cmpBtn(n)}</div><div class="h3">The numbers</div>`+F.map(f=>statRow(f,n)).join('')+(AREAS[n]?`<div class="h3">What residents complain about</div>`+AREAS[n].c.map((c,i)=>`<div class="item"><span class="rk" style="border-color:${css(c.k)}">${i+1}</span><div><div class="it">${esc(c.t)}</div></div></div>`).join(''):'');}
+function select(n,fly){if(!map)return;if(level==='p'){colourBy='match';renderChips();setLevel('b');restyle();}
+ const prev=sel;sel=n;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));if(layers[n]){layers[n].setStyle(styleFor(n));layers[n].bringToFront();}
+ $('panel').innerHTML=profile(n);$('panel').scrollTop=0;if(fly&&layers[n])map.flyToBounds(layers[n].getBounds(),{maxZoom:12,padding:[40,40],duration:.6});renderTable();}
+function selectPc(pc,fly){const p=PC[pc];if(!p||!map)return;if(level!=='p'){colourBy='postcode';renderChips();setLevel('p');restyle();}
+ const prev=selPc;selPc=pc;if(prev&&pcLayers[prev])pcLayers[prev].setStyle(pcStyle(PC[prev]));pcLayers[pc].setStyle(pcStyle(p));pcLayers[pc].bringToFront();
+ let h=`<h2 class="pn">${esc(pc)}</h2><p class="hint">In <a href="#${slug(p.b)}">${esc(p.b)}</a></p>`;
+ if(p.x){const m=p.x.top[0][1];h+=`<div class="h3">Top recorded crimes nearby · ${esc(p.x.m)}</div>`+p.x.top.map(c=>`<div class="st"><span>${esc(c[0])}</span><span class="v">${c[1]}</span><span class="hbar" style="width:${Math.max(4,c[1]/m*100)}%"></span></div>`).join('')+`<p class="hint" style="font-size:14px">${p.x.t.toLocaleString('en-GB')} incidents that month, ${p.x.a.toLocaleString('en-GB')} of them anti-social behaviour. Police.uk street-level data around the district's centre, so neighbours overlap.</p>`;}
+ else h+=`<p class="hint">No separate figures for this district; see the borough profile.</p>`;
+ h+=`<p><a class="btn" href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">Check flood risk for an address</a></p>`;
+ $('panel').innerHTML=h;if(fly)map.flyToBounds(pcLayers[pc].getBounds(),{maxZoom:13,padding:[40,40],duration:.6});}
+function intro(){const r=ranked().filter(x=>!x.o).slice(0,3);return `<h2 class="pn">Pick a borough</h2><p class="hint">Tap a borough on the map, or search for a postcode like SE15. Your best fits right now:</p>`+(r.length?r.map((x,i)=>`<div class="item" data-go="${esc(x.n)}" style="cursor:pointer"><span class="rk" style="border-color:var(--mag)">${i+1}</span><div><div class="it">${esc(x.n)} · ${x.s}</div><div class="ds">${FK.afford.fmt(FK.afford.g(x.n))} · ${FK.commute.fmt(D[x.n][7])} to Bank</div></div></div>`).join(''):`<p class="hint">No borough's average is under that budget.</p>`);}
+const COLS=[['n','Borough'],['score','Match'],['afford',null],['chg','1-yr'],['commute','Mins'],['safety','Crime'],['air','NO₂'],['green','Parks'],['schools','GCSE'],['tax','Band D']];
+function val(k,n){if(k==='n')return n;if(k==='score')return score(n);if(k==='chg')return st.buy?D[n][3]:D[n][1];return FK[k].g(n);}
+function cell(k,n){const v=FK[k].g(n);if(v==null)return 'n/a';return k==='afford'?FK.afford.fmt(v).replace('/mo',''):k==='commute'?v:k==='safety'||k==='air'?v.toFixed(1):k==='tax'?gbp(v):v.toFixed(1)+'%';}
+function renderTable(){const rows=[...NAMES].sort((a,b)=>{if(sortKey==='score'&&over(a)!==over(b))return over(a)-over(b);const x=val(sortKey,a),y=val(sortKey,b);if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*sortDir;});
+ $('rank').innerHTML=`<thead><tr>${COLS.map(([k,l])=>`<th data-k="${k}" class="${sortKey===k?'on':''}">${l||(st.buy?'Price':'Rent')}${sortKey===k?(sortDir>0?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>`+rows.map(n=>{const s=score(n),c=val('chg',n);return `<tr data-n="${esc(n)}" class="${sel===n?'sel':''} ${over(n)?'over':''}"><td><b>${esc(n)}</b></td><td><span class="bar" style="width:${Math.round(s*.4)}px"></span>${s}</td><td>${cell('afford',n)}</td><td>${c==null?'n/a':(c>0?'+':'')+c+'%'}</td>${['commute','safety','air','green','schools','tax'].map(k=>`<td>${cell(k,n)}</td>`).join('')}</tr>`;}).join('')+`</tbody>`;}
+$('rank').onclick=e=>{const th=e.target.closest('th');if(th){const k=th.dataset.k;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==='n'||k==='chg'||FK[k]?.low)?1:-1;}renderTable();return;}const tr=e.target.closest('tr[data-n]');if(tr){select(tr.dataset.n,true);$('map').scrollIntoView({behavior:'smooth',block:'center'});}};
+
+/* borough page */
+function renderBorough(n){const a=AREAS[n],d=D[n],pos=ranked().findIndex(x=>x.n===n)+1,i=AZ.indexOf(n),prev=AZ[(i+32)%33],next=AZ[(i+1)%33];
+ const tile=(l,v,c)=>`<div class="tile"><div class="l">${l}</div><div class="v">${v}</div><div class="c">${c}</div></div>`;
+ const rk=f=>{const r=rankOf(f,n);return r==null?'no data':(r===1?'best':ordinal(r))+' of '+vals(f).length;};
+ const chg=c=>c==null?'':`<span class="${c>0?'up':c<0?'down':''}">${c>0?'+':''}${c}%</span> in a year`;
+ const rng=j=>{const v=NAMES.map(x=>D[x][j]);return Math.min(...v).toFixed(1)+' to '+Math.max(...v).toFixed(1);};
+ let h=`<div class="bhead"><div><div class="crumb"><a href="#boroughs">All boroughs</a> · <a href="#${slug(prev)}">← ${esc(prev)}</a> · <a href="#${slug(next)}">${esc(next)} →</a></div><h1>${esc(n)}</h1><p class="lede">${THAMES.has(n)?'Thames-side borough. ':''}${NOTUBE.has(n)?'No Tube station: rail, Overground, DLR or tram instead. ':''}${a?'Top complaint: '+esc(a.c[0].t)+'.':''}</p><div class="btns" style="margin-top:14px">${cmpBtn(n)}<a class="btn" href="#explore" data-show="${esc(n)}">Show on the map</a></div></div><div class="big">${score(n)}<small>match · ${over(n)?'over your budget':ordinal(pos)+' of 33'}</small></div></div>`;
+ h+=`<div class="tiles">${tile('Average rent',d[0]==null?'n/a':gbp(d[0])+'/mo',d[0]==null?'ONS has no figure':chg(d[1]))}${tile('Average price',kgbp(d[2]),chg(d[3]))}${tile('Commute to Bank',FK.commute.fmt(d[7]),d[7]==null?'Bank is in the City':rk(FK.commute))}${tile('Crimes per 1,000',FK.safety.fmt(a?.x?.r),rk(FK.safety))}${tile('NO₂ / PM2.5',d[8].toFixed(1)+' / '+d[9].toFixed(1),'µg/m³ · '+rk(FK.air))}${tile('Parks',FK.green.fmt(d[5]),'of the land · '+rk(FK.green))}${tile('GCSE 4+ Eng & maths',FK.schools.fmt(d[6]),rk(FK.schools))}${tile('Band D council tax',FK.tax.fmt(d[4]),'2026/27 · '+rk(FK.tax))}</div>`;
+ h+=`<div class="cols"><div class="blk"><h3>How it compares</h3><p class="hint" style="margin:0 0 6px;font-size:14px">Pink mark: ${esc(n)}. Grey tick: London average. Each bar runs from the lowest to the highest borough.</p>${F.map(f=>statRow(f,n)).join('')}</div>`;
+ h+=`<div class="blk"><h3>What residents complain about</h3>${a?a.c.map((c,i)=>`<div class="item"><span class="rk" style="border-color:${css(c.k)}">${i+1}</span><div><div class="it">${esc(c.t)}</div><div class="ds">${esc(c.d)}</div><div class="src">${c.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('')}</div></div></div>`).join(''):'<p class="hint">Loading…</p>'}</div></div>`;
+ h+=`<div class="cols"><div class="blk"><h3>Crime</h3>${a?(()=>{const x=a.x,m=x.top[0].n;return `<p class="hint" style="margin:0 0 6px;font-size:14px">Most recorded crimes, 12 months to July 2026</p>`+x.top.map(c=>`<div class="st"><span>${esc(c.c)}</span><span class="v">${c.r} per 1,000</span><span class="hbar" style="width:${Math.max(4,c.n/m*100)}%"></span></div>`).join('')+`<p class="hint" style="font-size:14px">${x.t.toLocaleString('en-GB')} incidents in total, ${x.a.toLocaleString('en-GB')} of them anti-social behaviour. <a href="${esc(x.u)}" target="_blank" rel="noopener">OpenCrime</a></p>`;})():''}</div>`;
+ h+=`<div class="blk"><h3>Air, parks and flood risk</h3><div class="st"><span>NO₂, annual mean 2024</span><span class="v">${d[8].toFixed(1)} µg/m³</span><span class="n">WHO guideline 10 · London boroughs ${rng(8)}</span></div><div class="st"><span>PM2.5, annual mean 2024</span><span class="v">${d[9].toFixed(1)} µg/m³</span><span class="n">WHO guideline 5 · London boroughs ${rng(9)}</span></div><div class="st"><span>Public parks</span><span class="v">${d[5].toFixed(1)}% of land</span></div><div class="note">${SWLAND[n]?`<b>${SWLAND[n]}% of the borough's land is at high risk of surface water flooding</b>, one of the three highest shares in London (GLA, March 2026). `:''}${THAMES.has(n)?'As a Thames-side borough, parts lie in river or tidal flood zones; London\'s river and sea risk is concentrated along the Thames. ':'Away from the Thames, river risk is limited to local rivers, though surface water flooding can happen anywhere. '}Risk changes street by street, so check the exact address: <a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">long term flood risk (GOV.UK)</a>.</div></div></div>`;
+ const pcs=Object.values(PC).filter(p=>p.b===n&&p.x).sort((x,y)=>x.x.t-y.x.t);
+ if(pcs.length)h+=`<div class="cols" style="grid-template-columns:minmax(0,1fr)"><div class="blk"><h3>Postcode districts, quietest first</h3><p class="hint" style="margin:0 0 8px;font-size:14px">Recorded incidents near each district's centre in one recent month (police.uk). Useful for comparing areas inside ${esc(n)}.</p><div class="pcs">${pcs.map(p=>`<div><b>${esc(p.pc)}</b><span>${p.x.t.toLocaleString('en-GB')}</span></div>`).join('')}</div></div></div>`;
+ $('bpage').innerHTML=h;}
+
+/* directory + compare */
+function renderDir(){$('dir').innerHTML=AZ.map(n=>`<a href="#${slug(n)}">${esc(n)}<span>${score(n)}</span></a>`).join('');}
+function renderCmp(){$('cmpPick').innerHTML=[0,1,2].map(i=>`<label class="f" for="cp${i}">Borough ${i+1}<select id="cp${i}" data-slot="${i}"><option value="">Choose…</option>${AZ.map(n=>`<option ${st.cmp[i]===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('');
+ const C=st.cmp;if(!C.length){$('cmp').innerHTML=`<div class="empty">Choose boroughs above, or press Compare on any borough.</div>`;return;}
+ $('cmp').innerHTML=C.map(n=>`<div class="blk cc"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><a href="#${slug(n)}" class="pn" style="font-size:22px;text-decoration:none">${esc(n)}</a><button class="btn" data-cmp="${esc(n)}">Remove</button></div><div class="score" style="margin:6px 0"><b style="font-size:30px">${score(n)}</b><span>match</span></div>`+F.map(f=>{const v=f.g(n),vs=C.map(f.g).filter(x=>x!=null),win=C.length>1&&v!=null&&v===(f.low?Math.min(...vs):Math.max(...vs));return `<div class="st"><span>${f.l()}</span><span class="v ${win?'win':''}">${win?'● ':''}${f.fmt(v)}</span></div>`;}).join('')+`<div class="st"><span>PM2.5</span><span class="v">${D[n][9].toFixed(1)} µg/m³</span></div><div class="st"><span>On the Thames</span><span class="v">${THAMES.has(n)?'Yes':'No'}</span></div><div class="st"><span>Tube</span><span class="v">${NOTUBE.has(n)?'None':'Yes'}</span></div>`+(AREAS[n]?`<div class="st"><span>#1 complaint</span><span class="v" style="white-space:normal;max-width:60%;justify-self:end">${esc(AREAS[n].c[0].t)}</span></div>`:'')+`</div>`).join('');}
+$('cmpPick').addEventListener('change',e=>{const i=+e.target.dataset.slot;const c=[st.cmp[0],st.cmp[1],st.cmp[2]];c[i]=e.target.value||undefined;st.cmp=c.filter(Boolean).filter((x,j,a)=>a.indexOf(x)===j);refresh();});
+
+document.addEventListener('click',e=>{
+ const m=e.target.closest('[data-mode]');if(m){const b=m.dataset.mode==='buy';if(b!==st.buy){st.buy=b;st.budget=null;}refresh();return;}
+ const c=e.target.closest('[data-cmp]');if(c){const n=c.dataset.cmp,i=st.cmp.indexOf(n);if(i>=0)st.cmp.splice(i,1);else{if(st.cmp.length>=3)st.cmp.shift();st.cmp.push(n);}refresh();return;}
+ const g=e.target.closest('[data-go]');if(g){select(g.dataset.go,true);return;}
+ const s=e.target.closest('[data-show]');if(s)pendingShow=s.dataset.show;});
+
+/* routing */
+function route(){const h=location.hash.replace(/^#\/?/,'');const n=BYSLUG[h];view=n?'borough':['explore','boroughs','compare','about'].includes(h)?h:'home';
+ $$('.view').forEach(v=>v.hidden=v.id!=='v-'+view);$$('nav .links a').forEach(a=>a.classList.toggle('on',a.dataset.r===view||(view==='borough'&&a.dataset.r==='boroughs')));
+ if(n)renderBorough(n);
+ if(view==='explore'&&map)setTimeout(()=>{map.invalidateSize();if(pendingShow){select(pendingShow,true);pendingShow=null;}},60);
+ window.scrollTo(0,0);document.title=(n?n+' · ':'')+'London Borough Guide';}
+window.addEventListener('hashchange',route);
+
+function refresh(){save();syncControls();renderChips();renderHome();renderDir();renderCmp();renderTable();restyle();
+ if(gj)gj.eachLayer(l=>l.setTooltipContent(tip(l.feature.properties.name)));
+ if(map&&level==='b')$('panel').innerHTML=sel?profile(sel):intro();
+ if(view==='borough'){const n=BYSLUG[location.hash.replace(/^#\/?/,'')];if(n)renderBorough(n);}}
+
+const dl=$('names');AZ.forEach(n=>{const o=document.createElement('option');o.value=n;dl.appendChild(o);});
+$('search').addEventListener('change',e=>{const v=e.target.value.trim(),pk=v.toUpperCase().replace(/\s+/g,'');const pm=PC[pk]||PC[pk.slice(0,-3)];if(pm){selectPc(pm.pc,true);e.target.blur();return;}const hit=NAMES.find(n=>n.toLowerCase()===v.toLowerCase())||NAMES.find(n=>n.toLowerCase().includes(v.toLowerCase()));if(v&&hit){select(hit,true);e.target.blur();}});
+
+route();refresh();
+Promise.all(['boroughs.json','areas.json','postcodes.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([GEO,A,PCG])=>{
+ AREAS=A;PCG.features.forEach(f=>PC[f.properties.pc]=f.properties);buildMini(GEO);
+ map=L.map('map',{attributionControl:false,zoomSnap:.25,minZoom:8.5,maxZoom:14,zoomControl:false});L.control.zoom({position:'topright'}).addTo(map);
+ gj=L.geoJSON(GEO,{style:f=>styleFor(f.properties.name),onEachFeature:(f,l)=>{const n=f.properties.name;layers[n]=l;l.bindTooltip('',{sticky:true,direction:'top',offset:[0,-6]});l.on('click',()=>select(n));}}).addTo(map);
+ pcg=L.geoJSON(PCG,{style:f=>pcStyle(f.properties),onEachFeature:(f,l)=>{const p=f.properties;pcLayers[p.pc]=l;l.bindTooltip(`<b>${esc(p.pc)}</b> · ${esc(p.b)}<br>${p.x?p.x.t.toLocaleString('en-GB')+' incidents, '+esc(p.x.m):'Borough figures only'}`,{sticky:true,direction:'top',offset:[0,-6]});l.on('click',()=>selectPc(p.pc));}});
+ const b=gj.getBounds();map.fitBounds(b,{padding:[10,10]});map.setMaxBounds(b.pad(.5));
+ new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
+ refresh();if(view==='explore'||view==='borough')route();
+}).catch(()=>{$('mini').innerHTML='<p class="hint" style="padding:16px">Couldn\'t load the map data. Try reloading the page.</p>';$('panel').innerHTML='<p class="hint">Couldn\'t load the map data.</p>';});
+const re=()=>{restyle();renderTable();};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);
+new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</html>
