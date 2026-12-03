@@ -1,4 +1,4 @@
-# London Borough Guide
+# nook: find your part of London
 
 A static website that helps renters and buyers choose where to live in London. Every borough is scored on rent or house prices, commute time to Bank, crime, air quality, parks, schools and council tax, using weights the visitor sets. Each borough has its own page with its top resident complaints, crime breakdown, flood-risk notes and postcode-level crime.
 
