@@ -351,7 +351,9 @@ function restyle(){if(!gj)return;gj.eachLayer(l=>{const n=l.feature.properties.n
 function peek(n){const p=$('peek');p.href='#'+slug(n);p.innerHTML=`${ring(score(n))}<div><div class="disp" style="font-size:18px">${esc(n)}</div><div class="muted" style="font-size:14px">${FK.afford.fmt(FK.afford.g(n))} · ${D[n][7]==null?'In the City':D[n][7]+' min to the City'}</div><div style="font-size:14px;font-weight:700;color:var(--acc)">See the full picture →</div></div>`;p.classList.add('open');}
 $('list').addEventListener('mouseover',e=>{const c=e.target.closest('.bc');const n=c?.dataset.n||null;if(n!==hover){const prev=hover;hover=n;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));if(n&&layers[n]){layers[n].setStyle(styleFor(n));layers[n].bringToFront();}}});
 $('list').addEventListener('mouseleave',()=>{const prev=hover;hover=null;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));});
-let base=null,labels=null,tileMode='';
+let base=null,labels=null,tileMode='',fitted=false;
+/* the map is built while hidden, so fit London once it has a real size */
+function fitMap(){if(!map||!gj)return;map.invalidateSize();if(fitted||!map.getSize().x)return;map.fitBounds(gj.getBounds(),{padding:[16,16],animate:false});fitted=true;}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;};
 function setTiles(){if(!map)return;const m=isDark()?'dark':'light';if(m===tileMode)return;tileMode=m;if(base)base.remove();if(labels)labels.remove();
  const o={subdomains:'abcd',detectRetina:true,maxZoom:16,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'};
@@ -362,7 +364,7 @@ function initMap(GEO,PCG){map=L.map('map',{attributionControl:false,zoomSnap:.25
  L.control.attribution({position:'bottomright',prefix:false}).addTo(map);map.createPane('labels');setTiles();
  gj=L.geoJSON(GEO,{style:f=>styleFor(f.properties.name),onEachFeature:(f,l)=>{const n=f.properties.name;layers[n]=l;l.bindTooltip(n,{sticky:true,direction:'top',offset:[0,-8]});
   l.on('click',()=>{const prev=sel;sel=n;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));l.setStyle(styleFor(n));l.bringToFront();peek(n);map.flyToBounds(l.getBounds(),{maxZoom:12.5,padding:[50,50],duration:reduce?0:.5});const c=document.querySelector(`.bc[data-n="${CSS.escape(n)}"]`);if(c&&innerWidth>980)c.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});});}}).addTo(map);
- map.fitBounds(gj.getBounds(),{padding:[16,16]});map.setMaxBounds(gj.getBounds().pad(.5));new ResizeObserver(()=>map.invalidateSize()).observe($('map'));}
+ map.setView([51.49,-0.11],10);fitMap();map.setMaxBounds(gj.getBounds().pad(.5));new ResizeObserver(fitMap).observe($('map'));}
 document.addEventListener('change',e=>{if(e.target.id!=='search')return;const v=e.target.value.trim(),pk=v.toUpperCase().replace(/\s+/g,'');const pm=PC[pk]||PC[pk.slice(0,-3)];if(pm){location.hash=slug(pm.b);return;}const hit=NAMES.find(n=>n.toLowerCase()===v.toLowerCase())||NAMES.find(n=>n.toLowerCase().includes(v.toLowerCase()));if(v&&hit)location.hash=slug(hit);});
 
 /* hearts */
@@ -396,7 +398,7 @@ function renderShortlist(){const L=st.sl.filter(n=>D[n]);if(!L.length){$('slpage
 function route(){const h=location.hash.replace(/^#\/?/,''),n=BYSLUG[h];view=n?'borough':['results','shortlist','about'].includes(h)?h:'start';
  $$('.view').forEach(v=>v.hidden=v.id!=='v-'+view);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===view));closePop();
  if(view==='start'){renderQuiz();paintPreview();}
- if(view==='results'){renderFbar();renderList();restyle();if(map)setTimeout(()=>map.invalidateSize(),40);}
+ if(view==='results'){renderFbar();renderList();restyle();if(map)setTimeout(fitMap,40);}
  if(n)renderBorough(n);if(view==='shortlist')renderShortlist();
  window.scrollTo(0,0);document.title=(n?n+' · ':view==='results'?'Your matches · ':'')+'nook';}
 window.addEventListener('hashchange',route);
