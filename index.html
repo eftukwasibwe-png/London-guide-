@@ -29,7 +29,7 @@
 .leaflet-bar{border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 var(--line)}
 .leaflet-bar a{display:block;width:38px;height:38px;text-align:center;text-decoration:none;color:var(--ink);font:700 18px/38px Manrope,sans-serif;border-bottom:1px solid var(--line)}
 .leaflet-bar a:last-child{border-bottom:0}
-.leaflet-tile-pane{z-index:200}.leaflet-labels-pane{z-index:450;pointer-events:none}
+.leaflet-tile-pane{z-index:200}.leaflet-labels-pane{z-index:450;pointer-events:none}.leaflet-labels-pane *,.leaflet-tile-pane canvas{pointer-events:none!important}.leaflet-gl-layer{position:absolute}
 .leaflet-tile{user-select:none;-webkit-user-drag:none;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}
 .leaflet-container img.leaflet-tile{max-width:none!important;max-height:none!important;mix-blend-mode:plus-lighter}
 .leaflet-fade-anim .leaflet-tile{will-change:opacity}.leaflet-fade-anim .leaflet-map-pane .leaflet-tile{transition:opacity .2s linear}
@@ -355,11 +355,22 @@ let base=null,labels=null,tileMode='',fitted=false;
 /* the map is built while hidden, so fit London once it has a real size */
 function fitMap(){if(!map||!gj)return;map.invalidateSize();if(fitted||!map.getSize().x)return;map.fitBounds(gj.getBounds(),{padding:[16,16],animate:false});fitted=true;}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;};
-function setTiles(){if(!map)return;const m=isDark()?'dark':'light';if(m===tileMode)return;tileMode=m;if(base)base.remove();if(labels)labels.remove();
- const o={subdomains:'abcd',detectRetina:true,maxZoom:16,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'};
- base=L.tileLayer(`https://{s}.basemaps.cartocdn.com/${m}_nolabels/{z}/{x}/{y}{r}.png`,o).addTo(map);
- base.once('tileerror',()=>{if(noTiles)return;noTiles=true;base.remove();labels.remove();$('map').classList.add('notiles');restyle();});
- labels=L.tileLayer(`https://{s}.basemaps.cartocdn.com/${m}_only_labels/{z}/{x}/{y}{r}.png`,{...o,attribution:'',pane:'labels'}).addTo(map);}
+/* street map: OpenFreeMap vector tiles (OpenStreetMap data, no key), drawn by MapLibre inside Leaflet.
+   Roads and water sit under the borough colours; place names are drawn again on top so they stay readable. */
+const GLJS=['https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js','https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js'];
+const STYLES={};
+const loadJs=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
+function tilesFailed(){if(noTiles)return;noTiles=true;if(base)base.remove();if(labels)labels.remove();base=labels=null;$('map').classList.add('notiles');restyle();}
+async function setTiles(){if(!map||noTiles)return;const m=isDark()?'dark':'positron';if(m===tileMode)return;tileMode=m;
+ try{if(!window.L.maplibreGL){if(!document.querySelector('link[data-gl]'))document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" data-gl href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">');for(const u of GLJS)await loadJs(u);}
+  const st=STYLES[m]||(STYLES[m]=await fetch('https://tiles.openfreemap.org/styles/'+m).then(r=>{if(!r.ok)throw 0;return r.json();}));
+  if(tileMode!==m)return;if(base)base.remove();if(labels)labels.remove();
+  const att='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+  const part=keep=>({...st,layers:st.layers.filter(l=>keep(l.type==='symbol'))});
+  base=L.maplibreGL({style:part(s=>!s),interactive:false,attributionControl:false,fadeDuration:0,attribution:att}).addTo(map);
+  labels=L.maplibreGL({style:part(s=>s),interactive:false,attributionControl:false,fadeDuration:0,pane:'labels'}).addTo(map);
+  base.getMaplibreMap().on('error',e=>{if(e&&e.error&&/WebGL/i.test(e.error.message||''))tilesFailed();});
+ }catch(e){tilesFailed();}}
 function initMap(GEO,PCG){map=L.map('map',{attributionControl:false,zoomSnap:.25,minZoom:8.5,maxZoom:16,zoomControl:false,fadeAnimation:!reduce,zoomAnimation:!reduce});L.control.zoom({position:'topright'}).addTo(map);
  L.control.attribution({position:'bottomright',prefix:false}).addTo(map);map.createPane('labels');setTiles();
  gj=L.geoJSON(GEO,{style:f=>styleFor(f.properties.name),onEachFeature:(f,l)=>{const n=f.properties.name;layers[n]=l;l.bindTooltip(n,{sticky:true,direction:'top',offset:[0,-8]});
