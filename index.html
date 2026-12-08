@@ -170,6 +170,34 @@ input[type=search]{font:16px Manrope,sans-serif;border:0;border-radius:999px;pad
 .about li{margin:8px 0;max-width:78ch}
 footer{padding-block:28px 44px;font-size:14px;color:var(--ink2)}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1.5px solid var(--line);padding-top:20px}
+/* true cost, heading, checklist */
+.stack{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin:14px 0 6px}
+.stack i{display:block;min-width:4px}
+.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:0}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px}
+.total b{font:800 clamp(28px,3vw,36px)/1 Syne,sans-serif}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ctl .chip{min-height:36px;padding:6px 12px;font-size:14px}
+.spark{display:block;width:100%;height:64px;margin:8px 0 2px;overflow:visible}
+.spark polyline{fill:none;stroke:var(--m4);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.spark circle{fill:var(--acc)}
+.spark text{font:600 12px Manrope,sans-serif;fill:var(--ink2)}
+.proj{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 12px;padding:11px 0;border-top:1.5px solid var(--line)}
+.proj>i{width:12px;height:12px;border-radius:50%;margin-top:5px}
+.proj>i.s1{background:var(--good)}.proj>i.s2{background:var(--m3)}.proj>i.s3{background:var(--empty);box-shadow:inset 0 0 0 2px var(--ink2)}
+.proj span{font-size:14px;color:var(--ink2)}.proj a{color:inherit}
+.check{list-style:none;margin:6px 0 0;padding:0}
+.check li{border-top:1.5px solid var(--line)}
+.check label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:11px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc)}
+.check b{display:block}.check span{font-size:14px;color:var(--ink2)}
+.check a{color:inherit}
+.check input:checked+div b{text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+select{font:600 15px Manrope,sans-serif;border:0;border-radius:12px;padding:10px 12px;background:var(--soft);color:var(--ink);min-height:44px;width:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pair label{font-size:14px;font-weight:600;display:grid;gap:4px;align-content:end}
+.hubs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}
+.hubs span{padding:7px 0;border-top:1.5px solid var(--line)}.hubs span:nth-child(even){text-align:right;font-weight:700}
 @media (max-width:980px){.start{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.mapcol{position:relative;top:0;height:46svh;min-height:300px;order:-1}.secs{grid-template-columns:minmax(0,1fr)}.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.why3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.nav a{padding:7px 9px;font-size:14px}.nav .hide{display:none}.hero{grid-template-columns:minmax(0,1fr)}.hero .ring{width:84px;height:84px;font-size:26px}.big{grid-template-columns:minmax(0,1fr)}.count{margin-left:0;width:100%}.ctab{font-size:13px}.ctab th,.ctab td{padding:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -191,9 +219,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
   <div class="preview" id="preview" aria-label="London boroughs coloured by how well they match"><p class="muted" style="padding:20px">Loading London…</p></div>
  </div>
  <div class="why3">
-  <div class="card"><h3>Real numbers</h3><p>Rents, prices, commute times, crime, air, parks, schools and council tax, from official sources, updated December 2026.</p></div>
+  <div class="card"><h3>Real numbers</h3><p>What you'd really pay each month, both of your commutes, the trip home at 1:30am, crime, noise and schools, from official sources, December 2026.</p></div>
   <div class="card"><h3>What locals say</h3><p>The four things residents complain about most in every borough, from local news, councils and ombudsmen.</p></div>
-  <div class="card"><h3>Down to the street</h3><p>Compare postcode districts inside a borough, and check flood risk for any address.</p></div>
+  <div class="card"><h3>Before you view</h3><p>Where each area is heading, which flight paths cross it, and a checklist of what to look for at a viewing there.</p></div>
  </div>
 </div></section>
 
@@ -223,7 +251,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
   <li><b>Schools:</b> pupils getting grade 4+ in GCSE English and maths, state schools, 2024/25, DfE via <a href="https://trustforlondon.org.uk/data/gcse-attainment-borough/">Trust for London</a>.</li>
   <li><b>Council tax:</b> 2026/27 Band D including the GLA precept, via <a href="https://www.foxtons.co.uk/discover/2026/05/fancy-moving-to-the-borough-with-the-lowest-council-tax-in-2026">Foxtons</a>, checked against <a href="https://www.timeout.com/london/news/council-tax-is-going-up-in-33-london-boroughs-in-april-2026-heres-by-how-much-in-each-borough-021726">Time Out</a> (they differ for Merton and Newham).</li>
   <li><b>Flood risk:</b> not part of the match. The GLA's March 2026 flood risk assessment says river and sea risk is concentrated along the Thames, and that Kensington and Chelsea (25%), Hammersmith and Fulham (18%) and Barking and Dagenham (14%) have the most land at high surface water risk. Check any address on <a href="https://check-long-term-flood-risk.service.gov.uk/postcode">GOV.UK</a>.</li>
-  <li><b>What locals say:</b> four issues per borough, researched December 2026 from local news, council papers, ombudsman decisions and official statistics, with sources on each.</li>
+  <li><b>All-in monthly cost:</b> rent by home size from the ONS Price Index of Private Rents (October 2026); council tax for the borough's middle band from the <a href="https://www.gov.uk/government/statistics/council-tax-stock-of-properties-2026">VOA stock of properties 2026</a>; 2026 monthly Travelcards for zones 1 to the zone of the borough's main station (<a href="https://www.toptiplondon.com/transport/tickets/underground-tickets-travelcards">£171.70 to £313.40</a>); energy at the <a href="https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027">Ofgem price cap for January to March 2027</a> (£2,166 a year for a typical home); Thames Water's 2026/27 <a href="https://water.org.uk/news-views-publications/news/record-investment-average-household-water-bills-rise-ps33-year-april">average bill</a> (£658); the <a href="https://www.gov.uk/government/news/cost-of-tv-licence-fee-set-for-202627">£180 TV licence</a>. Buyers see a 90% mortgage over 25 years at 5.6%, the Bank of England's October 2026 quoted 2-year fixed rate. Broadband, phone and insurance aren't included.</li>
+ <li><b>Two commutes, nights and weekends:</b> fastest public transport journeys from each borough's main station, from the <a href="https://api.tfl.gov.uk/">TfL Journey Planner</a>: Thursday 10 December 2026 at 8:15am to 16 workplaces, Saturday 12 December at 1:30am home from Leicester Square (arrival time including waits), and Sunday 13 December at 11am to Oxford Circus. Homes far from the station will take longer.</li>
+ <li><b>Where it's heading:</b> rents from the <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> (5-year change uses the index, October 2021 to October 2026); prices from the <a href="https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-august-2026">UK House Price Index</a>; planned homes and jobs from <a href="https://www.london.gov.uk/programmes-strategies/planning/london-plan/london-plan-2021/chapter-2-spatial-development-patterns">London Plan Table 2.1</a>; transport schemes from TfL, HS2, council and news updates linked on each borough page. Projects marked uncertain have no confirmed funding.</li>
+ <li><b>Noise and flight paths:</b> share of residents exposed to road, rail and air noise of 65 dB or more by day and 55 dB or more at night, from Defra's 2021 strategic noise mapping via <a href="https://fingertips.phe.org.uk/">OHID Fingertips</a>. Flight paths show where the straight-in approach lines to Heathrow (westerly days, about <a href="https://www.heathrow.com/company/local-community/noise/operations/wind-direction">70% of the year</a>) and London City cross each borough. Heights are our estimate from a 3° and a 5.5° approach angle. Planes joining the approach fly higher over much of east and south-east London (<a href="https://hacan.org.uk/?p=78732">HACAN</a>).</li>
+ <li><b>Viewing checklist:</b> built from the share of homes by age (VOA 2026), flood, noise and flight-path data, and each borough's top local complaint.</li>
+ <li><b>What locals say:</b> four issues per borough, researched December 2026 from local news, council papers, ombudsman decisions and official statistics, with sources on each.</li>
  </ul>
  <p><button class="btn ghost" id="restart">Start the questions again</button></p>
 </div></section>
@@ -247,32 +280,61 @@ const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-');
 const NAMES=Object.keys(D),AZ=NAMES.slice().sort(),BYSLUG=Object.fromEntries(NAMES.map(n=>[slug(n),n]));
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-let st={done:false,buy:false,budget:null,commute:2,must:['safety','green'],custom:null,sl:[]};
+let st={done:false,buy:false,budget:null,commute:2,must:['safety','green'],custom:null,sl:[],work:[null,null],maxc:null,allin:false,beds:'avg',solo:false,tcard:true,chk:{}};
 try{const s=JSON.parse(localStorage.getItem('nook')||'null');if(s)st={...st,...s};}catch(e){}
 const save=()=>{try{localStorage.setItem('nook',JSON.stringify(st));}catch(e){}};
-let AREAS={},PC={},view='start',step=0,hover=null;
+let AREAS={},PC={},X={hubs:[],b:{}},view='start',step=0,hover=null;
+const XB=n=>X.b[n]||{};
+
+/* true monthly cost. Fares: 2026 monthly Travelcards (zones 1 to n). Bills: Ofgem cap Jan–Mar 2027, Thames Water 2026/27 average, TV licence 2026/27 */
+const TCARD={2:171.70,3:201.60,4:246.60,5:293.40,6:313.40};
+const BILLS={energy:2166/12,water:658/12,tv:180/12};
+const BANDR={A:6/9,B:7/9,C:8/9,D:1,E:11/9,F:13/9,G:15/9,H:18/9};
+const MORT=0.056;/* BoE quoted 2-year fixed, 90% LTV, Oct 2026 */
+const PARTS=[['home','var(--m5)'],['ct','var(--m4)'],['travel','var(--acc)'],['energy','var(--m3)'],['water','var(--m2)'],['tv','var(--line)']];
+function homeCost(n){const d=D[n],x=XB(n);if(st.buy){if(d[2]==null)return null;const P=d[2]*.9,r=MORT/12;return P*r/(1-Math.pow(1+r,-300));}
+ if(st.beds!=='avg'&&x.r)return x.r.b[+st.beds-1];return d[0];}
+function cost(n){const h=homeCost(n),d=D[n],x=XB(n);if(h==null||d[4]==null)return null;
+ const ct=d[4]*(BANDR[x.band]||1)/12*(st.solo?.75:1),travel=st.tcard&&x.z?TCARD[Math.max(2,Math.min(6,x.z))]:0;
+ const c={home:h,ct,travel,energy:BILLS.energy,water:BILLS.water,tv:BILLS.tv};c.total=Object.values(c).reduce((a,b)=>a+b,0);return c;}
+const allin=n=>{const c=cost(n);return c?c.total:null;};
+
+/* commutes: TfL Journey Planner, weekday 8:15am from each borough's main station */
+const hubName=k=>(X.hubs.find(h=>h[0]===k)||[k,k])[1];
+const hubIdx=k=>X.hubs.findIndex(h=>h[0]===k);
+const myWork=()=>st.work.filter(Boolean);
+function commuteTo(n,k){const i=hubIdx(k);return i<0?null:XB(n).w?.[i]??null;}
+function commute(n){const w=myWork();if(!w.length)return D[n][7];const t=w.map(k=>commuteTo(n,k));return t.some(v=>v==null)?null:Math.max(...t);}
+const tooFar=n=>{if(!st.maxc||!myWork().length)return false;const c=commute(n);return c!=null&&c>st.maxc;};
+const modeWords=(l,night)=>{if(!l)return 'on foot';const m=new Set();l.split('>').forEach(s=>{const [md,nm]=s.split(':');if(md==='tube')m.add(night?'Night Tube':'Tube');else if(md==='bus')m.add(/^N\d/.test(nm||'')?'night bus':'bus');else if(md==='overground')m.add(night?'Night Overground':'Overground');else if(md==='dlr')m.add('DLR');else if(md==='elizabeth-line')m.add('Elizabeth line');else if(md==='tram')m.add('tram');else if(md==='national-rail')m.add('train');});return [...m].join(' + ');};
+const lineWords=l=>l?[...new Set(l.split('>').map(s=>s.split(':')[1]).filter(Boolean))].slice(0,3).join(', '):'';
 
 const F=[
- {k:'afford',w:'Lower prices',l:()=>st.buy?'Average price':'Average rent',g:n=>st.buy?D[n][2]:D[n][0],low:true,fmt:v=>v==null?'n/a':st.buy?kgbp(v):gbp(v)+'/mo'},
- {k:'commute',w:'Short commute',l:()=>'Commute to Bank',g:n=>D[n][7],low:true,fmt:v=>v==null?'n/a':Math.round(v)+' min'},
+ {k:'afford',w:'Lower prices',l:()=>st.allin&&!st.buy?'All-in monthly cost':st.buy?'Average price':'Average rent',g:n=>st.buy?D[n][2]:st.allin?allin(n):D[n][0],low:true,fmt:v=>v==null?'n/a':st.buy?kgbp(v):gbp(v)+'/mo'},
+ {k:'commute',w:'Short commute',l:()=>{const w=myWork();return !w.length?'Commute to Bank':w.length>1?'Longer of your two commutes':'Commute to '+hubName(w[0]);},g:commute,low:true,fmt:v=>v==null?'n/a':Math.round(v)+' min'},
+ {k:'night',w:'Easy late nights',l:()=>'Home from the West End at 1:30am',g:n=>XB(n).n?.[0],low:true,fmt:v=>v==null?'n/a':Math.round(v)+' min'},
+ {k:'quiet',w:'Quiet nights',l:()=>'Loud transport noise at night',g:n=>XB(n).nz?.[1],low:true,fmt:v=>v==null?'n/a':v.toFixed(0)+'% of people'},
  {k:'safety',w:'Low crime',l:()=>'Crimes per 1,000 people',g:n=>AREAS[n]?.x?.r,low:true,fmt:v=>v==null?'n/a':v.toFixed(0)},
  {k:'air',w:'Clean air',l:()=>'NO₂ pollution',g:n=>D[n][8],low:true,fmt:v=>v==null?'n/a':v.toFixed(1)+' µg/m³'},
  {k:'green',w:'Green space',l:()=>'Parks',g:n=>D[n][5],low:false,fmt:v=>v==null?'n/a':v.toFixed(0)+'% of land'},
  {k:'schools',w:'Good schools',l:()=>'GCSE 4+ English & maths',g:n=>D[n][6],low:false,fmt:v=>v==null?'n/a':v.toFixed(0)+'%'},
  {k:'tax',w:'Low council tax',l:()=>'Band D council tax',g:n=>D[n][4],low:true,fmt:v=>v==null?'n/a':gbp(v)}];
 const FK=Object.fromEntries(F.map(f=>[f.k,f]));
-const MUSTS=['safety','green','schools','air','tax','afford'];
+const MUSTS=['safety','green','schools','air','tax','afford','night','quiet'];
 const vals=f=>NAMES.map(f.g).filter(x=>x!=null);
 function pct(f,n){const v=f.g(n);if(v==null)return null;const vs=vals(f);return vs.filter(x=>f.low?x>v:x<v).length/(vs.length-1);}
-function W(){if(st.custom)return st.custom;const w={};F.forEach(f=>w[f.k]=st.must.includes(f.k)?3:1);w.afford=st.must.includes('afford')?3:2;w.commute=st.commute;return w;}
+function W(){if(st.custom)return st.custom;const w={};F.forEach(f=>w[f.k]=st.must.includes(f.k)?3:['night','quiet'].includes(f.k)?0:1);w.afford=st.must.includes('afford')?3:2;w.commute=st.commute;return w;}
 function score(n){const w=W();let s=0,t=0;for(const f of F){const p=pct(f,n);if(p==null||!w[f.k])continue;s+=p*w[f.k];t+=w[f.k];}return t?Math.round(s/t*100):0;}
-function over(n){if(!st.budget)return false;const v=FK.afford.g(n);return v!=null&&v>st.budget;}
+function over(n){if(tooFar(n))return true;if(!st.budget)return false;const v=FK.afford.g(n);return v!=null&&v>st.budget;}
+const overWhy=n=>tooFar(n)?'Commute over '+st.maxc+' min':'Over your budget';
 function ranked(){return NAMES.map(n=>({n,s:score(n),o:over(n)})).sort((a,b)=>(a.o-b.o)||(b.s-a.s));}
 const fitWord=s=>s>=70?'Great fit':s>=55?'Good fit':s>=40?'Worth a look':'Not a great fit';
 function reasons(n){const w=W(),out=[],cons=[];
  for(const f of F){const p=pct(f,n),v=f.g(n);if(p==null)continue;const P=Math.round(p*100);let t=null,c=null;
   if(f.k==='afford'){if(st.budget&&v<=st.budget)t=(st.buy?kgbp(st.budget-v):gbp(st.budget-v))+' under budget';else if(p>=.6)t=`Cheaper than ${P}% of London`;if(p<=.25)c='Pricier than most';}
-  if(f.k==='commute'){if(p>=.6)t=`${v} min to the City`;if(p<=.3)c=`${v} min to the City`;}
+  if(f.k==='commute'){const w=myWork(),to=!w.length?'to the City':w.length>1?'longest commute':'to '+hubName(w[0]);if(p>=.6)t=`${v} min ${to}`;if(p<=.3)c=`${v} min ${to}`;}
+  if(f.k==='night'&&w.night){if(p>=.6)t='Easy to get home late';if(p<=.25)c='Long way home at night';}
+  if(f.k==='quiet'&&w.quiet){if(p>=.6)t='Quieter at night';if(p<=.25)c='Noisy at night';}
   if(f.k==='safety'){if(p>=.6)t=`Safer than ${P}% of boroughs`;if(p<=.3)c='Higher crime';}
   if(f.k==='air'){if(p>=.6)t='Cleaner air than most';if(p<=.25)c='More traffic pollution';}
   if(f.k==='green'){if(p>=.6)t=`${Math.round(v)}% parkland`;if(p<=.25)c='Few big parks';}
@@ -287,27 +349,35 @@ const heartBtn=n=>`<button class="heart ${st.sl.includes(n)?'on':''}" data-h="${
 
 /* quiz */
 const RENTS=vals({g:n=>D[n][0]}),PRICES=vals({g:n=>D[n][2]});
-function histo(){const arr=st.buy?PRICES:RENTS,mn=Math.min(...arr),mx=Math.max(...arr),N=16,b=Array(N).fill(0);arr.forEach(v=>b[Math.min(N-1,Math.floor((v-mn)/(mx-mn)*N))]++);const m=Math.max(...b);
+function histo(){const arr=st.buy?PRICES:st.allin?vals({g:allin}):RENTS,mn=Math.min(...arr),mx=Math.max(...arr),N=16,b=Array(N).fill(0);arr.forEach(v=>b[Math.min(N-1,Math.floor((v-mn)/(mx-mn)*N))]++);const m=Math.max(...b);
  return `<div class="hist">${b.map((c,i)=>`<i class="${!st.budget||mn+(i+.5)*(mx-mn)/N<=st.budget?'in':''}" style="height:${Math.max(6,c/m*100)}%"></i>`).join('')}</div><div class="hl"><span>${st.buy?kgbp(mn):gbp(mn)}</span><span>${st.buy?kgbp(mx):gbp(mx)}</span></div>`;}
-function budgetCtl(id){const mn=st.buy?350000:1500,mx=st.buy?1250000:3800,stp=st.buy?10000:50,v=st.budget||mx;
- return `<div class="money"><span id="${id}v">${st.budget?(st.buy?kgbp(st.budget):gbp(st.budget)):'Any budget'}</span><span class="muted" style="font:600 15px Manrope">${st.buy?'':'a month'}</span></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${stp}" value="${v}" aria-label="Budget">${histo()}<p class="muted" style="font-size:14px;margin:6px 0 0">${inBudget()} of 33 boroughs have an average ${st.buy?'price':'rent'} in budget.</p>`;}
+function budgetCtl(id){const mn=st.buy?350000:st.allin?2000:1500,mx=st.buy?1250000:st.allin?5000:3800,stp=st.buy?10000:50,v=st.budget||mx;
+ return `${st.buy?'':`<div class="opts" style="margin-bottom:12px"><button class="chip ${st.allin?'':'on'}" data-allin="0">Rent only</button><button class="chip ${st.allin?'on':''}" data-allin="1">Everything: rent, bills, travel</button></div>`}<div class="money"><span id="${id}v">${st.budget?(st.buy?kgbp(st.budget):gbp(st.budget)):'Any budget'}</span><span class="muted" style="font:600 15px Manrope">${st.buy?'':'a month'}</span></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${stp}" value="${v}" aria-label="Budget">${histo()}<p class="muted" style="font-size:14px;margin:6px 0 0">${budgetNote()}</p>`;}
+const budgetNote=()=>`${inBudget()} of 33 boroughs have an average ${st.buy?'price':st.allin?'all-in monthly cost':'rent'} in budget.`;
 const inBudget=()=>NAMES.filter(n=>{const v=FK.afford.g(n);return v!=null&&(!st.budget||v<=st.budget);}).length;
+function workCtl(){const opt=v=>`<option value="">${v}</option>`+X.hubs.map(h=>`<option value="${h[0]}">${esc(h[1])}</option>`).join('');
+ const sel=(i,lab,none)=>`<label>${lab}<select data-work="${i}">${opt(none).replace(`value="${st.work[i]||'#'}"`,`value="${st.work[i]}" selected`)}</select></label>`;
+ return `<div class="pair">${sel(0,'Where do you work?','Central London (Bank)')}${sel(1,'And a partner or housemate?','Nobody else')}</div>${myWork().length?`<label style="display:grid;font-size:14px;font-weight:600;margin-top:14px"><div style="display:flex;justify-content:space-between"><span>Longest commute either of you will do</span><span id="mcv">${st.maxc?st.maxc+' min':'No limit'}</span></div><input type="range" min="20" max="95" step="5" value="${st.maxc||95}" data-maxc aria-label="Longest commute"></label>`:''}<p class="muted" style="font-size:13px;margin:8px 0 0">Weekday 8:15am journey times from each borough's main station, TfL Journey Planner.</p>`;}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.work==null)return;st.work[+t.dataset.work]=t.value||null;if(!myWork().length)st.maxc=null;save();
+ if(view==='start'){renderQuiz();paintPreview();}else{renderFbar();renderList();restyle();bumpCount();const a=document.querySelector('[data-pop="work"]');if(a)openPop('work',a);}});
 function renderQuiz(){const Q=[
  ()=>`<div class="q">Are you renting or buying?</div><div class="big"><button data-buy="0" class="${!st.buy?'on':''}">Renting<span>Monthly rent</span></button><button data-buy="1" class="${st.buy?'on':''}">Buying<span>Average sale price</span></button></div>`,
  ()=>`<div class="q">What's your ${st.buy?'maximum price':'monthly budget'}?</div>${budgetCtl('qb')}`,
- ()=>`<div class="q">How often will you travel into central London?</div><div class="big">${[[3,'Most days','Commute matters a lot'],[2,'A few times a week','It matters a bit'],[1,'Now and then','Nice to have'],[0,'Rarely','Ignore it']].map(([v,a,b])=>`<button data-cm="${v}" class="${st.commute===v?'on':''}">${a}<span>${b}</span></button>`).join('')}</div>`,
+ ()=>`<div class="q">How often will you travel into central London?</div><div class="big">${[[3,'Most days','Commute matters a lot'],[2,'A few times a week','It matters a bit'],[1,'Now and then','Nice to have'],[0,'Rarely','Ignore it']].map(([v,a,b])=>`<button data-cm="${v}" class="${st.commute===v?'on':''}">${a}<span>${b}</span></button>`).join('')}</div>${workCtl()}`,
  ()=>`<div class="q">Pick up to three must-haves</div><div class="opts">${MUSTS.map(k=>`<button class="chip ${st.must.includes(k)?'on':''}" data-must="${k}">${FK[k].w}</button>`).join('')}</div>`];
  $('quiz').innerHTML=`<div class="steps">${Q.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>${Q[step]()}<div class="qnav"><button class="btn ghost sm" id="qBack" ${step?'':'style="visibility:hidden"'}>Back</button>${step<3?`<button class="btn sm" id="qNext">Next</button>`:`<button class="btn acc" id="qGo">Show my matches</button>`}</div>`;}
 $('quiz').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.buy!=null){const b=t.dataset.buy==='1';if(b!==st.buy){st.buy=b;st.budget=null;}step=1;}
- else if(t.dataset.cm!=null){st.commute=+t.dataset.cm;step=3;}
+ else if(t.dataset.cm!=null){st.commute=+t.dataset.cm;}
+ else if(t.dataset.allin!=null){st.allin=t.dataset.allin==='1';st.budget=null;}
  else if(t.dataset.must){const k=t.dataset.must,i=st.must.indexOf(k);if(i>=0)st.must.splice(i,1);else{if(st.must.length>=3)st.must.shift();st.must.push(k);}}
  else if(t.id==='qBack')step=Math.max(0,step-1);else if(t.id==='qNext')step=Math.min(3,step+1);
  else if(t.id==='qGo'){st.done=true;st.custom=null;save();location.hash='results';return;}
  st.custom=null;save();renderQuiz();paintPreview();});
 document.addEventListener('input',e=>{if(e.target.id==='qb'||e.target.id==='pb'){const mx=+e.target.max,v=+e.target.value;st.budget=v>=mx?null:v;save();const lab=$(e.target.id+'v');if(lab)lab.textContent=st.budget?(st.buy?kgbp(st.budget):gbp(st.budget)):'Any budget';
-  const h=e.target.parentNode.querySelector('.hist');if(h)h.outerHTML=histo().split('</div>')[0]+'</div>';const p=e.target.parentNode.querySelector('p.muted');if(p)p.textContent=`${inBudget()} of 33 boroughs have an average ${st.buy?'price':'rent'} in budget.`;
+  const h=e.target.parentNode.querySelector('.hist');if(h)h.outerHTML=histo().split('</div>')[0]+'</div>';const p=e.target.parentNode.querySelector('p.muted');if(p)p.textContent=budgetNote();
   paintPreview();if(view==='results'){renderList();restyle();bumpCount();}}
+ if(e.target.dataset.maxc!=null){const v=+e.target.value;st.maxc=v>=95?null:v;save();const l=$('mcv');if(l)l.textContent=st.maxc?st.maxc+' min':'No limit';paintPreview();if(view==='results'){renderList();restyle();bumpCount();}}
  if(e.target.dataset.w){st.custom={...W(),[e.target.dataset.w]:+e.target.value};e.target.previousElementSibling.lastElementChild.textContent=e.target.value;save();renderList();restyle();bumpCount();}});
 
 /* preview map on start */
@@ -323,11 +393,12 @@ function paintPreview(){if(!MINI)return;const pv=$('preview');if(!pv.querySelect
 
 /* results */
 let map=null,gj=null,pcg=null,layers={},sel=null,noTiles=false;
-function renderFbar(){const w=W();$('fbar').innerHTML=`<button class="chip on" data-pop="mode">${st.buy?'Buying':'Renting'}</button><button class="chip ${st.budget?'on':''}" data-pop="budget">${st.budget?(st.buy?'Up to '+kgbp(st.budget):'Up to '+gbp(st.budget)):'Any budget'}</button><button class="chip ${st.must.length?'on':''}" data-pop="must">Must-haves${st.must.length?' · '+st.must.length:''}</button><button class="chip" data-pop="tune">Fine-tune</button><div style="flex:1 1 200px;max-width:300px"><input type="search" id="search" list="names" placeholder="Borough or postcode" autocomplete="off"><datalist id="names">${AZ.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div><span class="count" id="count">${inBudget()} in budget · best: ${esc(ranked()[0].n)}</span>`;}
+function renderFbar(){const w=W();$('fbar').innerHTML=`<button class="chip on" data-pop="mode">${st.buy?'Buying':'Renting'}</button><button class="chip ${st.budget?'on':''}" data-pop="budget">${st.budget?(st.buy?'Up to '+kgbp(st.budget):'Up to '+gbp(st.budget)):'Any budget'}</button><button class="chip ${myWork().length?'on':''}" data-pop="work">${myWork().length?'Work: '+myWork().map(k=>esc(hubName(k))).join(' + '):'Where you work'}</button><button class="chip ${st.must.length?'on':''}" data-pop="must">Must-haves${st.must.length?' · '+st.must.length:''}</button><button class="chip" data-pop="tune">Fine-tune</button><div style="flex:1 1 200px;max-width:300px"><input type="search" id="search" list="names" placeholder="Borough or postcode" autocomplete="off"><datalist id="names">${AZ.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div><span class="count" id="count">${inBudget()} in budget · best: ${esc(ranked()[0].n)}</span>`;}
 function bumpCount(){const c=$('count');if(!c)return;c.classList.add('dim');setTimeout(()=>{c.textContent=`${inBudget()} in budget · best: ${ranked()[0].n}`;c.classList.remove('dim');},reduce?0:150);}
 function openPop(kind,anchor){const p=$('pop'),r=anchor.getBoundingClientRect();
  if(kind==='mode')p.innerHTML=`<div class="q" style="font-size:18px">Renting or buying?</div><div class="big"><button data-pbuy="0" class="${!st.buy?'on':''}">Renting</button><button data-pbuy="1" class="${st.buy?'on':''}">Buying</button></div>`;
  if(kind==='budget')p.innerHTML=`<div class="q" style="font-size:18px">Budget</div>${budgetCtl('pb')}`;
+ if(kind==='work')p.innerHTML=`<div class="q" style="font-size:18px">Two commutes, one home</div><p class="muted" style="font-size:14px;margin:-8px 0 0">Pick both workplaces and we'll rank boroughs by the longer of the two journeys.</p>${workCtl()}`;
  if(kind==='must')p.innerHTML=`<div class="q" style="font-size:18px">Must-haves <span class="muted" style="font:500 14px Manrope">up to three</span></div><div class="opts">${MUSTS.map(k=>`<button class="chip ${st.must.includes(k)?'on':''}" data-pmust="${k}">${FK[k].w}</button>`).join('')}</div><div class="q" style="font-size:18px;margin-top:18px">Travel into central London</div><div class="opts">${[[3,'Most days'],[2,'Few times a week'],[1,'Now and then'],[0,'Rarely']].map(([v,l])=>`<button class="chip ${st.commute===v?'on':''}" data-pcm="${v}">${l}</button>`).join('')}</div>`;
  if(kind==='tune'){const w=W();p.innerHTML=`<div class="q" style="font-size:18px">How much each thing counts</div><div class="tune">${F.map(f=>`<label><div><span>${f.w}</span><span>${w[f.k]}</span></div><input type="range" min="0" max="3" step="1" value="${w[f.k]}" data-w="${f.k}" aria-label="${f.w}"></label>`).join('')}</div><button class="btn ghost sm" style="margin-top:12px" data-reset>Reset to my answers</button>`;}
  const x=Math.min(r.left+scrollX,scrollX+innerWidth-Math.min(360,innerWidth-32)-16);p.style.left=Math.max(16,x)+'px';p.style.top=(r.bottom+scrollY+8)+'px';p.dataset.kind=kind;p.classList.add('open');}
@@ -338,17 +409,19 @@ document.addEventListener('click',e=>{const pop=$('pop');
   if(t.dataset.pbuy!=null){const b=t.dataset.pbuy==='1';if(b!==st.buy){st.buy=b;st.budget=null;}}
   if(t.dataset.pmust){const k=t.dataset.pmust,i=st.must.indexOf(k);if(i>=0)st.must.splice(i,1);else{if(st.must.length>=3)st.must.shift();st.must.push(k);}st.custom=null;}
   if(t.dataset.pcm!=null){st.commute=+t.dataset.pcm;st.custom=null;}
+  if(t.dataset.allin!=null){st.allin=t.dataset.allin==='1';st.budget=null;}
   if(t.hasAttribute('data-reset'))st.custom=null;
-  save();const k=pop.dataset.kind;renderFbar();renderList();restyle();bumpCount();const a=document.querySelector(`[data-pop="${k}"]`);if(a&&k!=='budget')openPop(k,a);return;}
+  save();const k=pop.dataset.kind;renderFbar();renderList();restyle();bumpCount();const a=document.querySelector(`[data-pop="${k}"]`);if(a&&(k!=='budget'||t.dataset.allin!=null))openPop(k,a);return;}
  if(pop.classList.contains('open'))closePop();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
-function card(x,i){const n=x.n,d=D[n],r=reasons(n);return `<a class="card bc ${hover===n?'hl':''}" href="#${slug(n)}" data-n="${esc(n)}"><div class="t"><div style="margin-right:auto"><div class="nm">${esc(n)}</div><div class="muted" style="font-size:14px;font-weight:600">${x.o?'Over your budget':fitWord(x.s)}</div></div>${heartBtn(n)}${ring(x.s)}</div><div class="kv"><span><b>${FK.afford.fmt(FK.afford.g(n))}</b></span><span><b>${d[7]==null?'Walk':d[7]+' min'}</b> to the City</span>${NOTUBE.has(n)?'<span class="muted">No Tube</span>':''}</div><div class="tags">${r.pros.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${r.con?`<span class="tag bad">${esc(r.con)}</span>`:''}</div></a>`;}
+function commuteKv(n){const w=myWork();if(!w.length)return `<span><b>${D[n][7]==null?'Walk':D[n][7]+' min'}</b> to the City</span>`;return w.map(k=>{const v=commuteTo(n,k);return `<span><b>${v==null?'n/a':v+' min'}</b> to ${esc(hubName(k))}</span>`;}).join('');}
+function card(x,i){const n=x.n,d=D[n],r=reasons(n),c=allin(n);return `<a class="card bc ${hover===n?'hl':''}" href="#${slug(n)}" data-n="${esc(n)}"><div class="t"><div style="margin-right:auto"><div class="nm">${esc(n)}</div><div class="muted" style="font-size:14px;font-weight:600">${x.o?overWhy(n):fitWord(x.s)}</div></div>${heartBtn(n)}${ring(x.s)}</div><div class="kv"><span><b>${st.buy?kgbp(d[2]):d[0]==null?'n/a':gbp(d[0])+'/mo'}</b>${st.buy?'':' rent'}</span>${c?`<span><b>${gbp(c)}</b> a month all-in</span>`:''}${commuteKv(n)}${NOTUBE.has(n)?'<span class="muted">No Tube</span>':''}</div><div class="tags">${r.pros.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${r.con?`<span class="tag bad">${esc(r.con)}</span>`:''}</div></a>`;}
 function renderList(){const R=ranked();$('list').innerHTML=R.map(card).join('');}
 function colourFor(n){return over(n)?css('empty'):css('m'+Math.min(5,1+Math.floor(score(n)/20)));}
 function styleFor(n){const h=hover===n||sel===n;return {fillColor:colourFor(n),fillOpacity:noTiles?1:over(n)?.35:.62,color:h?css('acc'):css('edge'),weight:h?3.5:1.5};}
 function restyle(){if(!gj)return;gj.eachLayer(l=>{const n=l.feature.properties.name;l.setStyle(styleFor(n));l.setTooltipContent(`${n} · ${score(n)}`);});if(hover&&layers[hover])layers[hover].bringToFront();
- $('legend').innerHTML=`Match<div class="ramp">${[1,2,3,4,5].map(i=>`<i style="background:var(--m${i})"></i>`).join('')}</div>${st.budget?`<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:3px;background:var(--empty)"></i>Over budget</div>`:''}${noTiles?`<a href="https://eftukwasibwe-png.github.io/London-guide-/" target="_blank" rel="noopener" style="display:block;margin-top:6px;font-weight:600;color:var(--acc)">Street map on the full site</a>`:''}`;}
-function peek(n){const p=$('peek');p.href='#'+slug(n);p.innerHTML=`${ring(score(n))}<div><div class="disp" style="font-size:18px">${esc(n)}</div><div class="muted" style="font-size:14px">${FK.afford.fmt(FK.afford.g(n))} · ${D[n][7]==null?'In the City':D[n][7]+' min to the City'}</div><div style="font-size:14px;font-weight:700;color:var(--acc)">See the full picture →</div></div>`;p.classList.add('open');}
+ $('legend').innerHTML=`Match<div class="ramp">${[1,2,3,4,5].map(i=>`<i style="background:var(--m${i})"></i>`).join('')}</div>${st.budget||st.maxc?`<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:3px;background:var(--empty)"></i>${st.budget&&st.maxc?'Over budget or too far':st.budget?'Over budget':'Too far'}</div>`:''}${noTiles?`<a href="https://eftukwasibwe-png.github.io/London-guide-/" target="_blank" rel="noopener" style="display:block;margin-top:6px;font-weight:600;color:var(--acc)">Street map on the full site</a>`:''}`;}
+function peek(n){const p=$('peek');p.href='#'+slug(n);p.innerHTML=`${ring(score(n))}<div><div class="disp" style="font-size:18px">${esc(n)}</div><div class="muted" style="font-size:14px">${FK.afford.fmt(FK.afford.g(n))} · ${commute(n)==null&&!myWork().length?'In the City':FK.commute.fmt(commute(n))+(myWork().length?' commute':' to the City')}</div><div style="font-size:14px;font-weight:700;color:var(--acc)">See the full picture →</div></div>`;p.classList.add('open');}
 $('list').addEventListener('mouseover',e=>{const c=e.target.closest('.bc');const n=c?.dataset.n||null;if(n!==hover){const prev=hover;hover=n;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));if(n&&layers[n]){layers[n].setStyle(styleFor(n));layers[n].bringToFront();}}});
 $('list').addEventListener('mouseleave',()=>{const prev=hover;hover=null;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));});
 let base=null,labels=null,attc=null,tileMode='',fitted=false;const ATT='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
@@ -387,22 +460,68 @@ document.addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(!h
 function meterRow(f,n){const v=f.g(n);if(v==null)return `<div class="row"><span>${f.l()}</span><span class="v">n/a</span></div>`;const vs=vals(f),mn=Math.min(...vs),mx=Math.max(...vs),avg=vs.reduce((a,b)=>a+b,0)/vs.length,pos=x=>((x-mn)/(mx-mn)*100).toFixed(1),P=Math.round(pct(f,n)*100);
  const say=P>=67?`Better than ${P}% of London`:P<=33?`Worse than ${100-P}% of London`:'About average for London';
  return `<div class="row"><span>${f.l()}</span><span class="v">${f.fmt(v)}</span><div class="meter"><u style="left:${pos(avg)}%"></u><i style="left:${pos(v)}%"></i></div><span class="n">${say} · London average ${f.fmt(avg)}</span></div>`;}
+const pctTxt=(v,suf='')=>`<span style="color:${v>0?'var(--bad)':'var(--good)'};font-weight:700">${v>0?'+':''}${v.toFixed(0)}%</span>${suf}`;
+function spark(ys,y0,fmt){const v=ys.map((y,i)=>[i,y]).filter(p=>p[1]!=null);if(v.length<2)return '';const mn=Math.min(...v.map(p=>p[1])),mx=Math.max(...v.map(p=>p[1])),W=300,H=48,X0=4,X1=W-4,sx=i=>X0+i/(ys.length-1)*(X1-X0),sy=y=>4+(1-(y-mn)/((mx-mn)||1))*(H-8);
+ const pts=v.map(([i,y])=>sx(i).toFixed(1)+','+sy(y).toFixed(1)).join(' '),last=v[v.length-1];
+ return `<svg class="spark" viewBox="0 0 ${W} ${H+18}" role="img" aria-label="${fmt(v[0][1])} in ${y0} to ${fmt(last[1])} in ${+y0+ys.length-1}"><polyline points="${pts}"/><circle cx="${sx(last[0])}" cy="${sy(last[1])}" r="4.5"/><text x="${X0}" y="${H+16}">${y0}</text><text x="${X1}" y="${H+16}" text-anchor="end">${+y0+ys.length-1}</text></svg>`;}
+function costSection(n){const c=cost(n),x=XB(n),d=D[n];
+ const ctl=`<div class="ctl">${st.buy?'':[['avg','Average home'],['1','1 bed'],['2','2 beds'],['3','3 beds']].map(([k,l])=>`<button class="chip ${st.beds===k?'on':''}" data-beds="${k}">${l}</button>`).join('')}<button class="chip ${st.solo?'on':''}" data-solo aria-pressed="${st.solo}">Living alone</button><button class="chip ${st.tcard?'on':''}" data-tcard aria-pressed="${st.tcard}">Monthly Travelcard</button></div>`;
+ if(!c)return `<div class="card sec"><h2>What it really costs</h2><p class="muted">There's no official ${st.buy?'council tax':'rent'} figure for the City of London, so we can't add up a monthly total here.</p>${meterRow(FK.afford,n)}<p class="src">ONS private rents Oct 2026 · UK HPI Aug 2026</p></div>`;
+ const bedL={avg:'average home','1':'1 bed','2':'2 beds','3':'3 beds'}[st.beds];
+ const L={home:st.buy?'Mortgage payment':`Rent, ${bedL}`,ct:`Council tax, Band ${x.band}${st.solo?', 25% off':''}`,travel:x.z?`Zones 1–${Math.max(2,x.z)} Travelcard`:'Travel',energy:'Gas and electricity',water:'Water and sewerage',tv:'TV licence'};
+ const N={home:st.buy?`A 90% mortgage on the average ${kgbp(d[2])} over 25 years at 5.6%, the Bank of England's October 2026 average 2-year fix. Your deposit and rate will change this a lot.`:st.beds==='avg'?'Average across all home sizes':'ONS average for this size of home',ct:`Band ${x.band} is the middle band for homes here. Check the exact band of a home on GOV.UK`,travel:x.z?`${esc(x.tc)} is in zone ${x.z}`:'',energy:'Ofgem price cap for a typical home, Jan–Mar 2027',water:'Thames Water average bill, 2026/27',tv:'£180 a year'};
+ return `<div class="card sec"><h2>What it really costs</h2><p class="muted" style="margin:0">Everything you'd pay each month to live here, not just ${st.buy?'the mortgage':'the rent'}.</p><div class="total"><span class="muted" style="font-weight:600">A month, all-in</span><b>${gbp(c.total)}</b></div><div class="stack" aria-hidden="true">${PARTS.filter(([k])=>c[k]>0).map(([k,col])=>`<i style="flex:${c[k].toFixed(1)};background:${col}"></i>`).join('')}</div>${PARTS.filter(([k])=>c[k]>0).map(([k,col])=>`<div class="row"><span><i class="key" style="background:${col}"></i>${L[k]}</span><span class="v">${gbp(c[k])}</span><span class="n">${N[k]}</span></div>`).join('')}${ctl}<div class="note">Not included: broadband, phone, contents insurance and food. Most London homes pay less for energy than the cap's typical home if they're small flats.</div>${meterRow(FK.tax,n)}<p class="src">ONS private rents Oct 2026 · UK HPI Aug 2026 · VOA council tax bands 2026 · Band D 2026/27 · TfL 2026 fares · Ofgem · Water UK · BoE quoted rates</p></div>`;}
+function moveSection(n){const x=XB(n),wk=myWork(),i3=hubIdx('oxc');
+ let h=`<div class="card sec"><h2>Getting around</h2>${meterRow(FK.commute,n)}`;
+ if(x.w&&x.w.some(v=>v!=null)){const L=X.hubs.map((hb,i)=>[hb,x.w[i],x.wl[i]]).filter(r=>r[1]!=null).sort((a,b)=>a[1]-b[1]);const pick=[...L.filter(r=>wk.includes(r[0][0])),...L.filter(r=>!wk.includes(r[0][0])).slice(0,wk.length?3:5)];
+  h+=`<h3 style="margin-top:16px">From ${esc(x.tc)}, 8:15am on a weekday</h3><div class="hubs" style="margin-top:6px">${pick.map(([hb,m,l])=>`<span>${wk.includes(hb[0])?'<b>':''}${esc(hb[1])}${wk.includes(hb[0])?'</b>':''} <small class="muted" style="font-size:13px">${esc(l||'walk')}</small></span><span>${m} min</span>`).join('')}</div><p class="muted" style="font-size:14px;margin:8px 0 0"><a href="#results" data-pop-go>Pick your workplaces</a> to rank every borough by both of your commutes.</p>`;}
+ h+=`<h3 style="margin-top:18px">Nights and weekends</h3>${meterRow(FK.night,n)}`;
+ if(x.n)h+=`<div class="row"><span>How you'd get home</span><span class="v">${esc(modeWords(x.n[1],true))}</span><span class="n">Leaving Leicester Square at 1:30am on a Saturday, arriving ${x.n[0]} min later including waits${x.n[0]>90?'. That is a long night out':''}.</span></div>`;
+ if(x.s!=null&&x.w&&x.w[i3]!=null){const df=x.s-x.w[i3];h+=`<div class="row"><span>Sunday 11am to Oxford Circus</span><span class="v">${x.s} min</span><span class="n">${Math.abs(df)<3?'About the same as a weekday morning':df>0?`${df} min slower than a weekday morning`:`${-df} min quicker than a weekday morning`}. Weekend engineering works can change this.</span></div>`;}
+ h+=`<div class="row"><span>Tube</span><span class="v">${NOTUBE.has(n)?'No stations':'Yes'}</span>${NOTUBE.has(n)?'<span class="n">Relies on National Rail, Overground, DLR or trams</span>':''}</div><p class="src">TfL Journey Planner from ${esc(x.tc||'the main station')}: Thu 10, Sat 12 and Sun 13 December 2026 timetables · Bank median: Where to Go London, Oct 2026</p></div>`;return h;}
+function noiseRows(n){const x=XB(n);if(!x.nz)return '';let h=meterRow(FK.quiet,n)+`<div class="row"><span>Loud transport noise by day</span><span class="v">${x.nz[0].toFixed(0)}% of people</span><span class="n">65 dB or more from roads, rail and planes. Night figure is 55 dB or more.</span></div>`;
+ h+=x.fly?x.fly.map(f=>`<div class="row"><span>${f[0]} flight path</span><span class="v">${f[2]<100?'Airport here':`${f[2].toLocaleString('en-GB')}–${f[3].toLocaleString('en-GB')} ft`}</span><span class="n">${esc(f[1])}${f[2]>=100?' Heights are approximate, worked out from the runway line and a standard approach angle.':''}</span></div>`).join(''):`<div class="row"><span>Flight paths</span><span class="v">Not on a final approach</span><span class="n">Planes can still pass higher up while lining up for Heathrow or City Airport.</span></div>`;return h;}
+function headingSection(n){const x=XB(n),r=x.r,p=x.p;let h=`<div class="card sec"><h2>Where it's heading</h2>`;
+ const rentB=r?`<div class="row" style="border-top:0;padding-top:0"><span>Average rent, every October</span><span class="v">${pctTxt(r.c5,' in 5 years')}</span><div style="grid-column:1/-1">${spark(r.y,2015,gbp)}</div><span class="n">London as a whole: ${pctTxt(X.london?.rc5??0)} in 5 years.</span></div>`:`<p class="muted">No official rent series for the City of London.</p>`;
+ const priceB=p?`<div class="row"${st.buy?' style="border-top:0;padding-top:0"':''}><span>Average price, every August</span><span class="v">${pctTxt(p.c5,' in 5 years')}</span><div style="grid-column:1/-1">${spark(p.y,2015,kgbp)}</div></div>`:'';
+ h+=st.buy?priceB+(r?`<div class="row"><span>Rent, 5 years</span><span class="v">${pctTxt(r.c5)}</span></div>`:''):rentB+(p?`<div class="row"><span>House prices, 5 years</span><span class="v">${pctTxt(p.c5)}</span></div>`:'');
+ h+=`<h3 style="margin-top:16px">Planned growth</h3>`+(x.oa&&x.oa.length?x.oa.map(o=>`<div class="row"><span>${esc(o[0])}</span><span class="v">${typeof o[1]==='number'?o[1].toLocaleString('en-GB'):esc(o[1])} homes</span><span class="n">${typeof o[2]==='number'?o[2].toLocaleString('en-GB'):esc(o[2])} jobs planned in this Opportunity Area, ${esc(o[3])}</span></div>`).join(''):`<p class="muted" style="font-size:15px;margin:6px 0">No London Plan Opportunity Area here, so expect less large-scale building.</p>`);
+ if(x.tr&&x.tr.length)h+=`<h3 style="margin-top:16px">Transport</h3>`+x.tr.map(t=>`<div class="proj"><i class="s${t[2]}" title="${['','Open','Under way','Uncertain'][t[2]]}"></i><div><a href="${esc(t[3])}" target="_blank" rel="noopener">${esc(t[0])}</a><br><span>${esc(t[1])}</span></div></div>`).join('');
+ return h+`<p class="src">ONS Price Index of Private Rents to Oct 2026 · HM Land Registry UK HPI to Aug 2026 · London Plan 2021 Table 2.1 · TfL, HS2 and council updates, 2026</p></div>`;}
+function checkItems(n){const x=XB(n),a=AREAS[n],out=[],ag=x.age||[];
+ const add=(id,t,why)=>out.push({id,t,why});
+ add('epc','Ask for the EPC rating',`Check it on the <a href="https://find-energy-certificate.service.gov.uk/" target="_blank" rel="noopener">GOV.UK register</a>. A low rating means higher bills than our estimate.`);
+ if(ag[0]>=30)add('old','Look for damp, mould and draughts',`${ag[0]}% of homes here were built before 1919. Check corners, window frames and behind furniture, and ask how the home is heated.`);
+ if(ag[2]>=25)add('postwar','Ask about the block and its service charge',`${ag[2]}% of homes date from 1945 to 1972, many in council-built blocks. Ask about lifts, fire doors and any major works planned.`);
+ if(ag[4]>=20)add('clad','Ask about cladding and fire safety',`${ag[4]}% of homes were built since 2000, many in tall blocks. Ask whether any cladding or fire-safety works are outstanding. If you're buying, your lender may ask for an EWS1 form.`);
+ if(SWLAND[n]||THAMES.has(n))add('flood','Check flood risk for the exact address',`${SWLAND[n]?SWLAND[n]+'% of the land here is at high surface water risk. ':''}${THAMES.has(n)?'Parts by the Thames are in flood zones. ':''}<a href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">Check on GOV.UK</a>.`);
+ if(x.fly)add('fly','Listen for planes',`The ${x.fly.map(f=>f[0]).join(' and ')} flight path crosses the borough. View with the windows shut, ideally on a day planes are landing over it.`);
+ if(x.nz&&x.nz[1]>=20)add('noise','Visit in the evening',`${x.nz[1].toFixed(0)}% of people here live with loud transport noise at night. Check which way the bedroom faces and whether the windows are double glazed.`);
+ if(x.n&&x.n[0]>=80)add('night','Find the night bus stop',`Getting home from the West End at 1:30am takes about ${x.n[0]} min. Check how far the nearest night route is from the door.`);
+ if(a)add('gripe','Ask about '+a.c[0].t.charAt(0).toLowerCase()+a.c[0].t.slice(1),`It's what locals complain about most here. Ask the agent or a neighbour how it affects this street.`);
+ add('band','Check the council tax band',`Most homes here are Band ${x.band||'D'}. Look up the exact band on <a href="https://www.gov.uk/council-tax-bands" target="_blank" rel="noopener">GOV.UK</a> before you agree a price or rent.`);
+ if(!st.buy)add('rent','Check the deposit and licence',`Your deposit must go into a government-backed protection scheme. Many London councils also license rented homes, so ask if this one needs a licence.`);
+ return out;}
+function checkSection(n){const done=st.chk[n]||[],L=checkItems(n);return `<div class="card sec"><h2>At a viewing here</h2><p class="muted" style="margin:0">What to check in ${esc(n)} in particular. Ticks are saved on this device.</p><ul class="check">${L.map(c=>`<li><label><input type="checkbox" data-chk="${c.id}" ${done.includes(c.id)?'checked':''}><div><b>${esc(c.t)}</b><span>${c.why}</span></div></label></li>`).join('')}</ul><p class="src">Housing age: VOA council tax stock of properties 2026 · noise and flight paths as above</p></div>`;}
+document.addEventListener('change',e=>{const c=e.target.dataset?.chk;if(!c||view!=='borough')return;const n=BYSLUG[location.hash.replace(/^#\/?/,'')];const a=st.chk[n]=st.chk[n]||[];const i=a.indexOf(c);if(e.target.checked&&i<0)a.push(c);if(!e.target.checked&&i>=0)a.splice(i,1);save();});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-beds],[data-solo],[data-tcard]');if(!t||view!=='borough')return;if(t.dataset.beds)st.beds=t.dataset.beds;if(t.hasAttribute('data-solo'))st.solo=!st.solo;if(t.hasAttribute('data-tcard'))st.tcard=!st.tcard;save();const n=BYSLUG[location.hash.replace(/^#\/?/,'')];if(n)renderBorough(n);});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-pop-go]'))return;e.preventDefault();location.hash='results';setTimeout(()=>{const a=document.querySelector('[data-pop="work"]');if(a)openPop('work',a);},60);});
 function renderBorough(n){const a=AREAS[n],d=D[n],s=score(n),i=AZ.indexOf(n),prev=AZ[(i+32)%33],next=AZ[(i+1)%33];
  const chg=c=>c==null?'':`<span style="color:${c>0?'var(--bad)':'var(--good)'};font-weight:700">${c>0?'+':''}${c}%</span> in a year`;
  const g=(l,v,c)=>`<div class="card"><div class="l">${l}</div><div class="v">${v}</div><div class="c">${c}</div></div>`;
  const P=k=>{const p=pct(FK[k],n);return p==null?'':p>=.67?'Better than most':p<=.33?'Worse than most':'Around average';};
  let h=`<div class="hero"><div><div class="crumb"><a href="#results">← All matches</a><a href="#${slug(prev)}">${esc(prev)}</a><a href="#${slug(next)}">${esc(next)} →</a></div><h1>${esc(n)}</h1><p class="verdict">${esc(verdict(n))}</p><div class="acts">${heartBtn(n)}<a class="btn ghost sm" href="https://check-long-term-flood-risk.service.gov.uk/postcode" target="_blank" rel="noopener">Check flood risk for an address</a></div></div>${ring(s,'')}</div>`;
- h+=`<div class="glance">${g(st.buy?'Average price':'Average rent',st.buy?kgbp(d[2]):d[0]==null?'n/a':gbp(d[0])+'/mo',chg(st.buy?d[3]:d[1]))}${g('To the City',d[7]==null?'In it':d[7]+' min',d[7]==null?'Bank is here':P('commute'))}${g('Crime',a?a.x.r.toFixed(0)+' per 1,000':'…',a?P('safety'):'')}${g('Air (NO₂)',d[8].toFixed(1),P('air')+' · µg/m³')}</div>`;
- h+=`<div class="secs"><div class="card sec"><h2>Costs</h2>${meterRow(FK.afford,n)}<div class="row"><span>${st.buy?'Average rent':'Average price'}</span><span class="v">${st.buy?(d[0]==null?'n/a':gbp(d[0])+'/mo'):kgbp(d[2])}</span><span class="n">${chg(st.buy?d[1]:d[3])}</span></div>${meterRow(FK.tax,n)}<p class="src">ONS private rents Oct 2026 · UK HPI Aug 2026 · Band D 2026/27</p></div>`;
- h+=`<div class="card sec"><h2>Getting around</h2>${meterRow(FK.commute,n)}<div class="row"><span>Tube</span><span class="v">${NOTUBE.has(n)?'No stations':'Yes'}</span>${NOTUBE.has(n)?'<span class="n">Relies on National Rail, Overground, DLR or trams</span>':''}</div><div class="row"><span>On the Thames</span><span class="v">${THAMES.has(n)?'Yes':'No'}</span></div><p class="src">Median modelled weekday-morning time to Bank, Oct 2026</p></div>`;
+ const cw=commute(n),wk=myWork();
+ h+=`<div class="glance">${g(st.buy?'Average price':'Average rent',st.buy?kgbp(d[2]):d[0]==null?'n/a':gbp(d[0])+'/mo',chg(st.buy?d[3]:d[1]))}${g('All-in a month',allin(n)?gbp(allin(n)):'n/a',allin(n)?(st.buy?'Mortgage, bills, tax, travel':'Rent, bills, tax, travel'):'No official figure')}${g(wk.length?(wk.length>1?'Longer commute':'To '+esc(hubName(wk[0]))):'To the City',cw==null?(wk.length?'n/a':'In it'):cw+' min',cw==null&&!wk.length?'Bank is here':P('commute'))}${g('Crime',a?a.x.r.toFixed(0)+' per 1,000':'…',a?P('safety'):'')}</div>`;
+ h+=`<div class="secs">${costSection(n)}${moveSection(n)}`;
  h+=`<div class="card sec"><h2>Safety</h2>${meterRow(FK.safety,n)}${a?`<div class="bars">${a.x.top.map(c=>`<div class="row"><span>${esc(c.c)}</span><span class="v">${c.r} per 1,000</span><span class="b" style="width:${Math.max(4,c.n/a.x.top[0].n*100)}%"></span></div>`).join('')}</div>`:''}${(()=>{const pcs=Object.values(PC).filter(p=>p.b===n&&p.x).sort((x,y)=>x.x.t-y.x.t);return pcs.length?`<h3 style="margin-top:16px">Quietest postcodes first</h3><p class="muted" style="font-size:14px;margin:4px 0 6px">Incidents near each district's centre, one recent month</p><div class="pcs">${pcs.map(p=>`<div><b>${esc(p.pc)}</b><span class="muted">${p.x.t}</span></div>`).join('')}</div>`:'';})()}<p class="src">police.uk via OpenCrime, 12 months to July 2026</p></div>`;
- h+=`<div class="card sec"><h2>Living there</h2>${meterRow(FK.green,n)}${meterRow(FK.air,n)}<div class="row"><span>PM2.5</span><span class="v">${d[9].toFixed(1)} µg/m³</span><span class="n">WHO guideline is 5</span></div>${meterRow(FK.schools,n)}<div class="note">${SWLAND[n]?`<b>${SWLAND[n]}% of the borough's land</b> is at high risk of surface water flooding, one of the highest shares in London. `:''}${THAMES.has(n)?'Parts by the Thames are in river or tidal flood zones. ':''}Flood risk changes street by street, so check the exact address before you sign.</div><p class="src">GLA parks 2017 · Imperial College air 2024 · DfE GCSEs 2024/25 · GLA flood assessment 2026</p></div>`;
+ h+=`<div class="card sec"><h2>Living there</h2>${meterRow(FK.green,n)}${meterRow(FK.air,n)}<div class="row"><span>PM2.5</span><span class="v">${d[9].toFixed(1)} µg/m³</span><span class="n">WHO guideline is 5</span></div>${meterRow(FK.schools,n)}${noiseRows(n)}<div class="note">${SWLAND[n]?`<b>${SWLAND[n]}% of the borough's land</b> is at high risk of surface water flooding, one of the highest shares in London. `:''}${THAMES.has(n)?'Parts by the Thames are in river or tidal flood zones. ':''}Flood risk changes street by street, so check the exact address before you sign.</div><p class="src">GLA parks 2017 · Imperial College air 2024 · DfE GCSEs 2024/25 · GLA flood assessment 2026 · noise: Defra 2021 strategic noise maps via OHID</p></div>${headingSection(n)}${checkSection(n)}`;
  h+=`<div class="card sec" style="grid-column:1/-1"><h2>What locals say</h2><p class="muted" style="margin:0 0 6px">The four issues residents raise most, from local news, councils and ombudsmen, December 2026.</p>${a?`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 24px">${a.c.map((c,i)=>`<div class="cmpl"><span class="k">${i+1}</span><div><b>${esc(c.t)}</b><p>${esc(c.d)}</p>${c.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('')}</div></div>`).join('')}</div>`:'<p class="muted">Loading…</p>'}</div></div>`;
  $('bpage').innerHTML=h;}
 
 /* shortlist */
 function renderShortlist(){const L=st.sl.filter(n=>D[n]);if(!L.length){$('slpage').innerHTML=`<h1 style="font-size:clamp(30px,4vw,44px)">Your shortlist</h1><div class="card empty" style="margin-top:18px"><p style="font-size:18px;margin:0 0 14px">Nothing saved yet. Tap the heart on any borough to compare it here.</p><a class="btn acc" href="#results">See your matches</a></div>`;return;}
- const rows=[['Match',n=>score(n),false,v=>v],...F.map(f=>[f.l(),f.g,f.low,f.fmt]),['Top complaint',n=>AREAS[n]?.c[0].t,null,v=>esc(v||'')]];
+ const rows=[['Match',n=>score(n),false,v=>v],...F.map(f=>[f.l(),f.g,f.low,f.fmt]),['All-in a month',allin,true,gbp],['Rent, 5-year change',n=>XB(n).r?.c5,true,v=>(v>0?'+':'')+v.toFixed(0)+'%'],['Price, 5-year change',n=>XB(n).p?.c5,null,v=>(v>0?'+':'')+v.toFixed(0)+'%'],['Flight path',n=>XB(n).fly?XB(n).fly.map(f=>f[0]).join(', '):'None overhead',null,v=>esc(v)],['Top complaint',n=>AREAS[n]?.c[0].t,null,v=>esc(v||'')]];
  $('slpage').innerHTML=`<h1 style="font-size:clamp(30px,4vw,44px)">Your shortlist</h1><p class="muted" style="font-size:17px">The better figure in each row is highlighted.</p><div class="scroll"><table class="ctab"><thead><tr><th></th>${L.map(n=>`<th><a href="#${slug(n)}" style="text-decoration:none">${esc(n)}</a><div style="margin-top:8px">${heartBtn(n)}</div></th>`).join('')}</tr></thead><tbody>${rows.map(([l,g,low,fmt])=>{const vs=L.map(g),nums=vs.filter(v=>typeof v==='number'),best=low==null||!nums.length?null:low?Math.min(...nums):Math.max(...nums);return `<tr><th>${l}</th>${vs.map(v=>`<td class="${L.length>1&&v===best?'win':''}">${v==null?'n/a':fmt(v)}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div>`;}
 
 /* routing */
@@ -416,8 +535,8 @@ window.addEventListener('hashchange',route);
 $('restart').onclick=()=>{st.done=false;step=0;save();location.hash='';route();};
 $('slN').textContent=st.sl.length;
 route();
-Promise.all(['boroughs.json','areas.json','postcodes.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([GEO,A,PCG])=>{
- AREAS=A;PCG.features.forEach(f=>PC[f.properties.pc]=f.properties);buildMini(GEO);initMap(GEO,PCG);
+Promise.all(['boroughs.json','areas.json','postcodes.json','extra.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([GEO,A,PCG,EX])=>{
+ AREAS=A;X=EX;PCG.features.forEach(f=>PC[f.properties.pc]=f.properties);buildMini(GEO);initMap(GEO,PCG);
  if(!location.hash&&st.done){location.hash='results';}else route();
 }).catch(()=>{$('preview').innerHTML='<p class="muted" style="padding:20px">Couldn\'t load the map. Try reloading.</p>';});
 const re=()=>{setTiles();if(view==='results')restyle();if(view==='start')paintPreview();};
