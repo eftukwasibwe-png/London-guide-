@@ -351,7 +351,7 @@ function restyle(){if(!gj)return;gj.eachLayer(l=>{const n=l.feature.properties.n
 function peek(n){const p=$('peek');p.href='#'+slug(n);p.innerHTML=`${ring(score(n))}<div><div class="disp" style="font-size:18px">${esc(n)}</div><div class="muted" style="font-size:14px">${FK.afford.fmt(FK.afford.g(n))} · ${D[n][7]==null?'In the City':D[n][7]+' min to the City'}</div><div style="font-size:14px;font-weight:700;color:var(--acc)">See the full picture →</div></div>`;p.classList.add('open');}
 $('list').addEventListener('mouseover',e=>{const c=e.target.closest('.bc');const n=c?.dataset.n||null;if(n!==hover){const prev=hover;hover=n;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));if(n&&layers[n]){layers[n].setStyle(styleFor(n));layers[n].bringToFront();}}});
 $('list').addEventListener('mouseleave',()=>{const prev=hover;hover=null;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));});
-let base=null,labels=null,tileMode='',fitted=false;
+let base=null,labels=null,attc=null,tileMode='',fitted=false;const ATT='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 /* the map is built while hidden, so fit London once it has a real size */
 function fitMap(){if(!map||!gj)return;map.invalidateSize();if(fitted||!map.getSize().x)return;map.fitBounds(gj.getBounds(),{padding:[16,16],animate:false});fitted=true;}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;};
@@ -360,19 +360,19 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='d
 const GLJS=['https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js','https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js'];
 const STYLES={};
 const loadJs=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
-function tilesFailed(){if(noTiles)return;noTiles=true;if(base)base.remove();if(labels)labels.remove();base=labels=null;$('map').classList.add('notiles');restyle();}
+function tilesFailed(){if(noTiles)return;noTiles=true;attc&&attc.removeAttribution(ATT);if(base)base.remove();if(labels)labels.remove();base=labels=null;$('map').classList.add('notiles');restyle();}
 async function setTiles(){if(!map||noTiles)return;const m=isDark()?'dark':'positron';if(m===tileMode)return;tileMode=m;
  try{if(!window.L.maplibreGL){if(!document.querySelector('link[data-gl]'))document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" data-gl href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">');for(const u of GLJS)await loadJs(u);}
   const st=STYLES[m]||(STYLES[m]=await fetch('https://tiles.openfreemap.org/styles/'+m).then(r=>{if(!r.ok)throw 0;return r.json();}));
   if(tileMode!==m)return;if(base)base.remove();if(labels)labels.remove();
-  const att='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+  attc.addAttribution(ATT);
   const part=keep=>({...st,layers:st.layers.filter(l=>keep(l.type==='symbol'))});
-  base=L.maplibreGL({style:part(s=>!s),interactive:false,attributionControl:false,fadeDuration:0,attribution:att}).addTo(map);
+  base=L.maplibreGL({style:part(s=>!s),interactive:false,attributionControl:false,fadeDuration:0}).addTo(map);
   labels=L.maplibreGL({style:part(s=>s),interactive:false,attributionControl:false,fadeDuration:0,pane:'labels'}).addTo(map);
   base.getMaplibreMap().on('error',e=>{if(e&&e.error&&/WebGL/i.test(e.error.message||''))tilesFailed();});
  }catch(e){tilesFailed();}}
 function initMap(GEO,PCG){map=L.map('map',{attributionControl:false,zoomSnap:.25,minZoom:8.5,maxZoom:16,zoomControl:false,fadeAnimation:!reduce,zoomAnimation:!reduce});L.control.zoom({position:'topright'}).addTo(map);
- L.control.attribution({position:'bottomright',prefix:false}).addTo(map);map.createPane('labels');setTiles();
+ attc=L.control.attribution({position:'bottomright',prefix:false}).addTo(map);map.createPane('labels');setTiles();
  gj=L.geoJSON(GEO,{style:f=>styleFor(f.properties.name),onEachFeature:(f,l)=>{const n=f.properties.name;layers[n]=l;l.bindTooltip(n,{sticky:true,direction:'top',offset:[0,-8]});
   l.on('click',()=>{const prev=sel;sel=n;if(prev&&layers[prev])layers[prev].setStyle(styleFor(prev));l.setStyle(styleFor(n));l.bringToFront();peek(n);map.flyToBounds(l.getBounds(),{maxZoom:12.5,padding:[50,50],duration:reduce?0:.5});const c=document.querySelector(`.bc[data-n="${CSS.escape(n)}"]`);if(c&&innerWidth>980)c.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});});}}).addTo(map);
  map.setView([51.49,-0.11],10);fitMap();map.setMaxBounds(gj.getBounds().pad(.5));new ResizeObserver(fitMap).observe($('map'));}
