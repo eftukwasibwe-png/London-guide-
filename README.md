@@ -18,3 +18,7 @@ To preview locally: `python3 -m http.server` in this folder, then open http://lo
 ## Data sources
 
 All sources and dates are listed on the site's "About the data" page (December 2026).
+
+## Android app
+
+The `app/` folder holds nook for Android, a Capacitor app that opens this site with bottom navigation. GitHub Actions builds the APK and publishes it under Releases. See `app/README.md`.

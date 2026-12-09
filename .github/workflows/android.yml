@@ -1,0 +1,86 @@
+name: Android app
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["app/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      NOOK_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor
+        run: npm ci
+
+      - name: Sync web shell into the Android project
+        run: npx cap sync android
+
+      - name: Unpack signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.NOOK_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/nook.jks"
+            echo "NOOK_KEYSTORE_PATH=$RUNNER_TEMP/nook.jks" >> "$GITHUB_ENV"
+          else
+            echo "No signing secret set; the APK will be signed with a throwaway debug key."
+          fi
+
+      - name: Build APK and Play Store bundle
+        working-directory: app/android
+        env:
+          NOOK_KEYSTORE_PASSWORD: ${{ secrets.NOOK_KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease bundleRelease
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/app-release.apk ../dist/nook.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../dist/nook.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nook-android
+          path: app/dist/
+
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-v1.0.${NOOK_VERSION_CODE}"
+          gh release create "$TAG" dist/nook.apk dist/nook.aab \
+            --target "$GITHUB_SHA" \
+            --title "nook for Android 1.0.${NOOK_VERSION_CODE}" \
+            --latest \
+            --notes "Download **nook.apk** on your Android phone and open it to install. The app loads the live nook site, so new site features appear without reinstalling. nook.aab is the bundle for the Google Play Console."

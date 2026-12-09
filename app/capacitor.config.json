@@ -1,0 +1,18 @@
+{
+  "appId": "uk.nook.app",
+  "appName": "nook",
+  "webDir": "www",
+  "backgroundColor": "#f3f0ff",
+  "appendUserAgent": "nookApp/1",
+  "server": {
+    "url": "https://eftukwasibwe-png.github.io/London-guide-/",
+    "errorPath": "offline.html",
+    "allowNavigation": ["eftukwasibwe-png.github.io"]
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "style": "DEFAULT" }
+  }
+}
