@@ -5,6 +5,8 @@
 <meta name="claude:search" content="nook is a London borough finder for renters and buyers. You answer a few questions about budget, commute and must-haves, then see every borough ranked and coloured by match on an interactive street map, with a page per borough. Soft lilac and tomato styling with rounded cards.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#f3f0ff">
+<script>if(/nookApp\//.test(navigator.userAgent))document.documentElement.classList.add('app')</script>
 <meta name="description" content="nook helps renters and buyers choose where to live in London: every borough matched to your budget, commute and must-haves.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap">
@@ -220,11 +222,32 @@ select{font:600 15px Manrope,sans-serif;border:0;border-radius:12px;padding:10px
 @media (max-width:980px){.start{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.mapcol{position:relative;top:0;height:46svh;min-height:300px;order:-1}.secs{grid-template-columns:minmax(0,1fr)}.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.why3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.pc3{grid-template-columns:minmax(0,1fr)}.lcard{grid-template-columns:minmax(0,1fr)}.nav a{padding:7px 9px;font-size:14px}.nav .hide{display:none}.hero{grid-template-columns:minmax(0,1fr)}.hero .ring{width:84px;height:84px;font-size:26px}.big{grid-template-columns:minmax(0,1fr)}.count{margin-left:0;width:100%}.ctab{font-size:13px}.ctab th,.ctab td{padding:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Android app (the nook app adds "nookApp/" to its user agent): bottom navigation instead of the top links */
+.bnav{display:none}
+.app .nav{display:none}
+.app .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:2100;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);font:600 12px/1.2 Manrope,sans-serif;min-height:48px}
+.bnav a span{position:relative;width:56px;height:32px;border-radius:16px;display:grid;place-items:center}
+.bnav a.on{font-weight:800}
+.bnav a.on span{background:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bnav b{position:absolute;top:-3px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.bnav b.z{display:none}
+.app footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+.app:not(.mapmode) #v-results .mapcol{display:none}
+.app.mapmode #v-results .list,.app.mapmode footer{display:none}
+.app.mapmode #v-results .res{padding-bottom:0}
+.app .fbar .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.app .fbar .wrap::-webkit-scrollbar{display:none}
+.app .fbar .wrap>*{flex-shrink:0}
+.app .fbar .wrap>div{min-width:220px}
+.app .fbar .count{width:auto;margin-left:4px;white-space:nowrap}
+.app.mapmode #v-results .mapcol{display:block;position:relative;top:0;order:0;height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 236px);min-height:320px;margin-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </style>
 
 <header class="top"><div class="wrap">
  <a class="logo" href="#"><i></i>nook</a>
- <nav class="nav"><a href="#results" data-r="results">Matches</a><a href="#pc" data-r="pc">Postcodes</a><a href="#shortlist" class="sl" data-r="shortlist">Shortlist<b id="slN">0</b></a><a href="#about" data-r="about" class="hide">How it works</a></nav>
+ <nav class="nav"><a href="#results" data-r="results">Matches</a><a href="#pc" data-r="pc">Postcodes</a><a href="#shortlist" class="sl" data-r="shortlist">Shortlist<b id="slN" class="slN">0</b></a><a href="#about" data-r="about" class="hide">How it works</a></nav>
 </div></header>
 
 <main>
@@ -287,6 +310,7 @@ select{font:600 15px Manrope,sans-serif;border:0;border-radius:12px;padding:10px
  <p><button class="btn ghost" id="restart">Start the questions again</button></p>
 </div></section>
 </main>
+<nav class="bnav" aria-label="Main"><a href="#results" data-r="results"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Matches</a><a href="#map" data-r="map"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>Map</a><a href="#pc" data-r="pc"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Postcodes</a><a href="#shortlist" data-r="shortlist"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b class="slN z">0</b></span>Shortlist</a><a href="#start" data-r="start"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg></span>Answers</a></nav>
 <footer><div class="wrap"><span>nook · London borough data as of December 2026</span><a href="#about">Sources</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -488,7 +512,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='search')return;const v=
 /* hearts */
 document.addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(!h)return;e.preventDefault();e.stopPropagation();const n=h.dataset.h,i=st.sl.indexOf(n);if(i>=0)st.sl.splice(i,1);else st.sl.push(n);save();
  $$(`[data-h="${CSS.escape(n)}"]`).forEach(b=>{const on=st.sl.includes(n);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(on&&!reduce)b.animate?.([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:160,easing:'ease-out'});});
- $('slN').textContent=st.sl.length;if(view==='shortlist')renderShortlist();},true);
+ $$('.slN').forEach(b=>{b.textContent=st.sl.length;b.classList.toggle('z',!st.sl.length);});if(view==='shortlist')renderShortlist();},true);
 
 /* borough page */
 function meterRow(f,n){const v=f.g(n);if(v==null)return `<div class="row"><span>${f.l()}</span><span class="v">n/a</span></div>`;const vs=vals(f),mn=Math.min(...vs),mx=Math.max(...vs),avg=vs.reduce((a,b)=>a+b,0)/vs.length,pos=x=>((x-mn)/(mx-mn)*100).toFixed(1),P=Math.round(pct(f,n)*100);
@@ -764,8 +788,8 @@ document.addEventListener('submit',e=>{const f=e.target.closest('[data-pcform]')
 function alertIn(f,msg){let p=f.querySelector('.err');if(!p){f.insertAdjacentHTML('beforeend','<p class="err"></p>');p=f.querySelector('.err');}p.hidden=false;p.textContent=msg;}
 
 /* routing */
-function route(){const h=location.hash.replace(/^#\/?/,''),n=BYSLUG[h],seg=h.split('/');view=n?'borough':['results','shortlist','about'].includes(h)?h:['pc','compare','listing'].includes(seg[0])?'pc':'start';
- $$('.view').forEach(v=>v.hidden=v.id!=='v-'+view);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===view));closePop();
+function route(){const h=location.hash.replace(/^#\/?/,''),n=BYSLUG[h],seg=h.split('/');view=n?'borough':['results','shortlist','about'].includes(h)?h:h==='map'?'results':['pc','compare','listing'].includes(seg[0])?'pc':'start';
+ $$('.view').forEach(v=>v.hidden=v.id!=='v-'+view);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===view));const tab=h==='map'?'map':view==='borough'?'results':view;$$('.bnav a').forEach(a=>{const on=a.dataset.r===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});document.documentElement.classList.toggle('mapmode',h==='map');closePop();
  if(view==='start'){renderQuiz();paintPreview();}
  if(view==='results'){renderFbar();renderList();restyle();if(map)setTimeout(fitMap,40);}
  if(n)renderBorough(n);if(view==='shortlist')renderShortlist();
@@ -773,7 +797,7 @@ function route(){const h=location.hash.replace(/^#\/?/,''),n=BYSLUG[h],seg=h.spl
  window.scrollTo(0,0);if(!(view==='pc'&&seg[1]))document.title=(n?n+' · ':view==='results'?'Your matches · ':view==='pc'?'Postcodes · ':'')+'nook';}
 window.addEventListener('hashchange',route);
 $('restart').onclick=()=>{st.done=false;step=0;save();location.hash='';route();};
-$('slN').textContent=st.sl.length;
+$$('.slN').forEach(b=>{b.textContent=st.sl.length;b.classList.toggle('z',!st.sl.length);});
 route();
 Promise.all(['boroughs.json','areas.json','postcodes.json','extra.json','districts.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([GEO,A,PCG,EX,DS])=>{
  AREAS=A;X=EX;DIST=DS.d;DMETA=DS.meta||{};DCACHE=null;PCG.features.forEach(f=>PC[f.properties.pc]=f.properties);buildMini(GEO);initMap(GEO,PCG);
