@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#f3f0ff">
-<script>if(/nookApp\//.test(navigator.userAgent))document.documentElement.classList.add('app')</script>
+<script>if(/nookApp\//.test(navigator.userAgent)){document.documentElement.classList.add('app');document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">');}</script>
 <meta name="description" content="nook helps renters and buyers choose where to live in London: every borough matched to your budget, commute and must-haves.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap">
@@ -29,17 +29,17 @@
 .leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}
 .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{touch-action:none}
 .leaflet-bar{border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 var(--line)}
-.leaflet-bar a{display:block;width:38px;height:38px;text-align:center;text-decoration:none;color:var(--ink);font:700 18px/38px Manrope,sans-serif;border-bottom:1px solid var(--line)}
+.leaflet-bar a{display:block;width:38px;height:38px;text-align:center;text-decoration:none;color:var(--ink);font:700 18px/38px var(--ft);border-bottom:1px solid var(--line)}
 .leaflet-bar a:last-child{border-bottom:0}
 .leaflet-tile-pane{z-index:200}.leaflet-labels-pane{z-index:450;pointer-events:none}.leaflet-labels-pane *,.leaflet-tile-pane canvas{pointer-events:none!important}.leaflet-gl-layer{position:absolute}
 .leaflet-tile{user-select:none;-webkit-user-drag:none;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}
 .leaflet-container img.leaflet-tile{max-width:none!important;max-height:none!important;mix-blend-mode:plus-lighter}
 .leaflet-fade-anim .leaflet-tile{will-change:opacity}.leaflet-fade-anim .leaflet-map-pane .leaflet-tile{transition:opacity .2s linear}
-.leaflet-control-attribution{margin:0!important;padding:3px 10px;border-radius:12px 0 0 0;background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--ink2);font:500 12px/1.4 Manrope,sans-serif}
+.leaflet-control-attribution{margin:0!important;padding:3px 10px;border-radius:12px 0 0 0;background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--ink2);font:500 12px/1.4 var(--ft)}
 .leaflet-control-attribution a{color:var(--ink2)}
-.leaflet-tooltip{position:absolute;pointer-events:none;white-space:nowrap;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font:600 13px/1.35 Manrope,sans-serif}
+.leaflet-tooltip{position:absolute;pointer-events:none;white-space:nowrap;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font:600 13px/1.35 var(--ft)}
 
-:root{--bg:#f3f0ff;--ink:#17132b;--ink2:#5d5878;--card:#ffffff;--line:#e2dcfa;--soft:#ebe5ff;--acc:#ff5a36;--acc-ink:#ffffff;--good:#1d8a5b;--bad:#c63d22;--empty:#dcd7ee;
+:root{--fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--bg:#f3f0ff;--ink:#17132b;--ink2:#5d5878;--card:#ffffff;--line:#e2dcfa;--soft:#ebe5ff;--acc:#ff5a36;--acc-ink:#ffffff;--good:#1d8a5b;--bad:#c63d22;--empty:#dcd7ee;
 --m1:#ebe5ff;--m2:#c9b8ff;--m3:#9d84f5;--m4:#6a4fd6;--m5:#3b2a8c;--map:#e6e0fb;--edge:#f3f0ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15121f;--ink:#f1eeff;--ink2:#a9a3c4;--card:#1f1a2e;--line:#2f2844;--soft:#2a2340;--acc:#ff6b4a;--acc-ink:#15121f;--good:#5fd39b;--bad:#ff8a70;--empty:#2b2540;
 --m1:#2a2340;--m2:#3d2f73;--m3:#5a43b8;--m4:#8f78f0;--m5:#cfc2ff;--map:#1b1729;--edge:#15121f}}
@@ -47,11 +47,11 @@
 --m1:#2a2340;--m2:#3d2f73;--m3:#5a43b8;--m4:#8f78f0;--m5:#cfc2ff;--map:#1b1729;--edge:#15121f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{font:16px/1.55 var(--ft);overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-h1,h2,h3,.disp{font-family:Syne,Manrope,sans-serif;letter-spacing:-.015em;line-height:1.05;margin:0}
+h1,h2,h3,.disp{font-family:var(--fd);letter-spacing:-.015em;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,5vw,56px);font-weight:800}
 h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:6px}
 h3{font-size:19px;font-weight:700}
@@ -59,7 +59,7 @@ h3{font-size:19px;font-weight:700}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:1999}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:2000;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
 header.top .wrap{display:flex;align-items:center;gap:8px 18px;min-height:64px}
-.logo{font:800 26px/1 Syne,sans-serif;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo{font:800 26px/1 var(--fd);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
 .logo i{width:22px;height:22px;border-radius:7px 7px 7px 2px;background:var(--acc);display:inline-block}
 .nav{display:flex;gap:2px}
 .nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
@@ -81,16 +81,16 @@ header.top .wrap{display:flex;align-items:center;gap:8px 18px;min-height:64px}
 .start .lede{font-size:18px;color:var(--ink2);max-width:46ch;margin:14px 0 0}
 .quiz{padding:26px;margin-top:26px}
 .steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .2s}.steps i.on{background:var(--acc)}
-.q{font:700 22px/1.2 Syne,sans-serif;margin-bottom:16px}
+.q{font:700 22px/1.2 var(--fd);margin-bottom:16px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .big button{border:0;border-radius:16px;background:var(--soft);padding:18px;text-align:left;cursor:pointer;font-weight:700;font-size:17px;min-height:90px}
 .big button span{display:block;font-weight:500;font-size:14px;color:var(--ink2);margin-top:4px}
 .big button.on{background:var(--ink);color:var(--bg)}.big button.on span{color:color-mix(in srgb,var(--bg) 75%,transparent)}
 .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.money{display:flex;align-items:center;gap:10px;font:800 34px Syne,sans-serif}
+.money{display:flex;align-items:center;gap:10px;font:800 34px var(--fd)}
 input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:0}
-input[type=search]{font:16px Manrope,sans-serif;border:0;border-radius:999px;padding:11px 16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);min-height:44px;width:100%}
+input[type=search]{font:16px var(--ft);border:0;border-radius:999px;padding:11px 16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);min-height:44px;width:100%}
 .hist{display:flex;align-items:flex-end;gap:3px;height:56px;margin-top:10px}
 .hist i{flex:1;border-radius:4px 4px 0 0;background:var(--line);transition:background .15s}.hist i.in{background:var(--acc)}
 .hl{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-top:4px}
@@ -99,7 +99,7 @@ input[type=search]{font:16px Manrope,sans-serif;border:0;border-radius:999px;pad
 .preview path{stroke:var(--edge);stroke-width:1.4;transition:fill .2s}
 .pv-note{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end}
 .pv-note .card{padding:12px 16px;font-size:14px}
-.pv-note b{font:700 18px Syne,sans-serif;display:block}
+.pv-note b{font:700 18px var(--fd);display:block}
 .why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:8px 48px}
 .why3 .card{padding:20px}.why3 p{margin:6px 0 0;color:var(--ink2);font-size:15px}
 /* results */
@@ -114,8 +114,8 @@ input[type=search]{font:16px Manrope,sans-serif;border:0;border-radius:999px;pad
 .bc{padding:16px 18px;display:grid;gap:8px;cursor:pointer;text-decoration:none;transition:transform .12s ease-out,box-shadow .12s ease-out;outline-offset:3px}
 .bc:hover,.bc.hl{transform:translateY(-2px);box-shadow:0 4px 0 var(--m2)}
 .bc .t{display:flex;align-items:start;gap:12px}
-.bc .nm{font:700 21px/1.15 Syne,sans-serif;margin-right:auto}
-.ring{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 17px Syne,sans-serif;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--soft) 0);position:relative}
+.bc .nm{font:700 21px/1.15 var(--fd);margin-right:auto}
+.ring{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 17px var(--fd);background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--soft) 0);position:relative}
 .ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
 .ring span{position:relative}
 .bc .kv{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
@@ -143,7 +143,7 @@ input[type=search]{font:16px Manrope,sans-serif;border:0;border-radius:999px;pad
 .hero .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
 .glance .card{padding:16px 18px}
-.glance .l{font-size:14px;color:var(--ink2);font-weight:600}.glance .v{font:800 clamp(24px,2.6vw,30px)/1.1 Syne,sans-serif;margin:4px 0}.glance .c{font-size:14px}
+.glance .l{font-size:14px;color:var(--ink2);font-weight:600}.glance .v{font:800 clamp(24px,2.6vw,30px)/1.1 var(--fd);margin:4px 0}.glance .c{font-size:14px}
 .secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;padding-bottom:40px}
 .sec{padding:22px 24px}
 .sec h2{font-size:24px}
@@ -157,7 +157,7 @@ details.more summary{cursor:pointer;font-weight:700;padding:11px 0;border-top:1.
 .meter u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink2);opacity:.5}
 .bars .b{height:8px;border-radius:4px;background:var(--m3);grid-column:1/-1}
 .cmpl{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1.5px solid var(--line)}
-.cmpl .k{width:30px;height:30px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font:800 15px Syne,sans-serif}
+.cmpl .k{width:30px;height:30px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font:800 15px var(--fd)}
 .cmpl b{display:block}.cmpl p{margin:2px 0 4px;font-size:15px;color:var(--ink2)}
 .cmpl a{font-size:13px;color:var(--ink2);margin-right:10px}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0 16px}
@@ -167,7 +167,7 @@ details.more summary{cursor:pointer;font-weight:700;padding:11px 0;border-top:1.
 .scroll{overflow-x:auto}
 .ctab{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin-top:16px}
 .ctab th,.ctab td{padding:12px 14px;text-align:left;border-bottom:1.5px solid var(--line);vertical-align:top}
-.ctab thead th{font:700 19px Syne,sans-serif;vertical-align:bottom}
+.ctab thead th{font:700 19px var(--fd);vertical-align:bottom}
 .ctab td.win{color:var(--acc);font-weight:700}
 .ctab tbody th{font-weight:600;color:var(--ink2);white-space:nowrap}
 .about li{margin:8px 0;max-width:78ch}
@@ -178,13 +178,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
 .stack i{display:block;min-width:4px}
 .key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:0}
 .total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px}
-.total b{font:800 clamp(28px,3vw,36px)/1 Syne,sans-serif}
+.total b{font:800 clamp(28px,3vw,36px)/1 var(--fd)}
 .ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .ctl .chip{min-height:36px;padding:6px 12px;font-size:14px}
 .spark{display:block;width:100%;height:64px;margin:8px 0 2px;overflow:visible}
 .spark polyline{fill:none;stroke:var(--m4);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .spark circle{fill:var(--acc)}
-.spark text{font:600 12px Manrope,sans-serif;fill:var(--ink2)}
+.spark text{font:600 12px var(--ft);fill:var(--ink2)}
 .proj{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 12px;padding:11px 0;border-top:1.5px solid var(--line)}
 .proj>i{width:12px;height:12px;border-radius:50%;margin-top:5px}
 .proj>i.s1{background:var(--good)}.proj>i.s2{background:var(--m3)}.proj>i.s3{background:var(--empty);box-shadow:inset 0 0 0 2px var(--ink2)}
@@ -196,20 +196,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
 .check b{display:block}.check span{font-size:14px;color:var(--ink2)}
 .check a{color:inherit}
 .check input:checked+div b{text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px}
-select{font:600 15px Manrope,sans-serif;border:0;border-radius:12px;padding:10px 12px;background:var(--soft);color:var(--ink);min-height:44px;width:100%}
+select{font:600 15px var(--ft);border:0;border-radius:12px;padding:10px 12px;background:var(--soft);color:var(--ink);min-height:44px;width:100%}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .pair label{font-size:14px;font-weight:600;display:grid;gap:4px;align-content:end}
 .hubs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}
 .hubs span{padding:7px 0;border-top:1.5px solid var(--line)}.hubs span:nth-child(even){text-align:right;font-weight:700}
 .pcf label{font-weight:700;display:block;margin-bottom:6px}
-.pcf input:not([type]),.pcf textarea{font:16px Manrope,sans-serif;border:0;border-radius:14px;padding:12px 16px;background:var(--soft);color:var(--ink);min-height:48px;width:100%}
+.pcf input:not([type]),.pcf textarea{font:16px var(--ft);border:0;border-radius:14px;padding:12px 16px;background:var(--soft);color:var(--ink);min-height:48px;width:100%}
 .pcf textarea{resize:vertical;line-height:1.45}
 .pcf .muted{font-size:14px;margin:8px 0 0}
 .pcrow{display:flex;gap:8px;flex-wrap:wrap}.pcrow input{flex:1 1 220px}
 .pc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .err{color:var(--bad);font-weight:600;font-size:14px;margin:10px 0 0}
 .lcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;padding:18px 22px;margin-top:12px;align-items:start;border:2px solid var(--acc)}
-.lcard .l{font-size:14px;color:var(--ink2);font-weight:600}.lcard .v{font:800 clamp(24px,2.6vw,30px)/1.1 Syne,sans-serif;margin:4px 0}.lcard .c{font-size:14px;max-width:60ch}
+.lcard .l{font-size:14px;color:var(--ink2);font-weight:600}.lcard .v{font:800 clamp(24px,2.6vw,30px)/1.1 var(--fd);margin:4px 0}.lcard .c{font-size:14px;max-width:60ch}
 .row .v.good{color:var(--good)}.row .v.bad{color:var(--bad)}.row .v{white-space:normal}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 20px}
 .drow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line);text-decoration:none}
@@ -225,8 +225,8 @@ select{font:600 15px Manrope,sans-serif;border:0;border-radius:12px;padding:10px
 /* Android app (the nook app adds "nookApp/" to its user agent): bottom navigation instead of the top links */
 .bnav{display:none}
 .app .nav{display:none}
-.app .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:2100;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
-.bnav a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);font:600 12px/1.2 Manrope,sans-serif;min-height:48px}
+.app .bnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:2100;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);font:600 12px/1.2 var(--ft);min-height:48px}
 .bnav a span{position:relative;width:56px;height:32px;border-radius:16px;display:grid;place-items:center}
 .bnav a.on{font-weight:800}
 .bnav a.on span{background:color-mix(in srgb,var(--acc) 28%,var(--card))}
@@ -243,17 +243,78 @@ select{font:600 15px Manrope,sans-serif;border:0;border-radius:12px;padding:10px
 .app .fbar .wrap>div{min-width:220px}
 .app .fbar .count{width:auto;margin-left:4px;white-space:nowrap}
 .app.mapmode #v-results .mapcol{display:block;position:relative;top:0;order:0;height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 236px);min-height:320px;margin-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* app redesign (Dec 2026): Bricolage Grotesque + Figtree, tinted shadows, highlights that overhang, buttons that never wrap */
+.app{--fd:'Bricolage Grotesque',Figtree,sans-serif;--ft:Figtree,system-ui,sans-serif;--tint:59,42,140;--hlbg:#ffd3c6}
+.app h1,.app h2,.app h3,.app .disp{letter-spacing:-.025em}
+.app .card{box-shadow:0 1px 2px rgba(var(--tint),.08),0 10px 22px -12px rgba(var(--tint),.34)}
+.app .btn{white-space:nowrap;flex:none}
+.app .btn.acc{box-shadow:0 1px 2px rgba(122,26,4,.22),0 12px 22px -12px rgba(122,26,4,.6)}
+.app .chip{white-space:nowrap}
+.hlt{background:var(--hlbg,#ffd3c6);color:#17132b;border-radius:.32em;padding:.02em .26em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-color-scheme:dark){.app:not([data-theme=light]){--tint:0,0,0}}
+.app[data-theme=dark]{--tint:0,0,0}
+.appbar{display:none}
+.app .appbar{display:flex;gap:6px;align-items:center}
+.appbar a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;text-decoration:none;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.appbar svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.appbar b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.appbar b.z{display:none}
+.apponly{display:none}
+.app .apponly{display:revert}
+.app #v-start .preview,.app #v-start .why3{display:none}
+.app #v-start .start{padding-block:8px 40px}
+.app #v-start h1{font-size:34px}
+/* home */
+.home{padding-block:12px 40px;display:grid;gap:18px}
+.home h1{font-size:clamp(34px,9vw,48px);line-height:1.02}
+.home h1 .hlt{white-space:nowrap}
+.home h1{text-wrap:balance}
+.home .lede{font-size:17px;color:var(--ink2);margin:0}
+.tmapc{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:14px;align-items:end}
+.tgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.tgrid i{aspect-ratio:1;border-radius:5px;display:block}
+.tcap b{display:block;font:700 17px/1.2 var(--fd)}.tcap span{font-size:13px;color:var(--ink2);display:block;margin-top:4px}
+.ramp5{display:flex;gap:3px;margin-top:8px}.ramp5 i{width:16px;height:8px;border-radius:4px}
+.feat{display:flex;flex-wrap:wrap;gap:6px}
+.cta{display:grid;gap:10px}.cta .btn{width:100%;min-height:54px;font-size:17px}
+.pick{background:var(--acc);color:#17132b;border-radius:24px;padding:18px;display:grid;gap:12px;box-shadow:0 1px 2px rgba(122,26,4,.22),0 16px 30px -14px rgba(122,26,4,.6)}
+.pick .ring{background:conic-gradient(#17132b calc(var(--p)*1%),rgba(255,255,255,.45) 0)}.pick .ring::before{background:var(--acc)}
+.pick .row1{display:flex;gap:12px;align-items:center}
+.pick .nm{font:800 26px/1.05 var(--fd)}
+.pick .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pick .btn{background:#17132b;color:#fff;min-height:44px;padding:8px 16px;font-size:15px}
+.pick .btn.lt{background:rgba(255,255,255,.7);color:#17132b}
+.hsec{display:grid;gap:10px}.hsec .hh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.hsec h2{font-size:22px;margin:0}
+.hsec .hh a{font-weight:700;font-size:15px;white-space:nowrap}
+.news{padding:4px 16px}.news .row:first-child{border-top:0}
+.sltiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sltiles a{padding:14px;text-decoration:none;display:grid;gap:8px}.sltiles b{font:700 17px/1.15 var(--fd)}.sltiles span{font-size:14px;color:var(--ink2)}
+/* squares map tab */
+#tmap{display:none}
+.app.mapmode #v-results .mapcol{display:none}
+.app.mapmode #tmap{display:grid;gap:14px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+#tmap .tgrid{gap:4px}
+#tmap .tgrid button{aspect-ratio:1;border:0;border-radius:8px;padding:0;display:grid;place-items:center;font:800 11px/1 var(--ft);letter-spacing:.02em;cursor:pointer;color:#17132b}
+#tmap .tgrid button.dk{color:#fff}
+#tmap .tgrid button.sel{outline:3px solid var(--acc);outline-offset:1px}
+#tmap .tsheet{padding:16px;display:flex;gap:12px;align-items:center;text-decoration:none}
+/* postcode street map */
+.pcmap{height:260px;border-radius:22px;overflow:hidden;margin-top:12px;background:var(--map);position:relative}
+.pcmap .leaflet-tooltip{font-size:12px;padding:4px 8px}
 </style>
 
 <header class="top"><div class="wrap">
  <a class="logo" href="#"><i></i>nook</a>
  <nav class="nav"><a href="#results" data-r="results">Matches</a><a href="#pc" data-r="pc">Postcodes</a><a href="#shortlist" class="sl" data-r="shortlist">Shortlist<b id="slN" class="slN">0</b></a><a href="#about" data-r="about" class="hide">How it works</a></nav>
+ <div class="appbar"><a href="#shortlist" aria-label="Your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b class="slN z">0</b></a><a href="#start" aria-label="Change your answers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg></a></div>
 </div></header>
 
 <main>
 <section class="view" id="v-start"><div class="wrap">
  <div class="start">
   <div>
+   <p class="apponly" style="margin:0 0 10px;font-weight:700"><a href="#home" style="text-decoration:none">← Home</a></p>
    <h1>Find your part of London.</h1>
    <p class="lede">Answer four quick questions. We'll match all 33 boroughs to your budget, commute and must-haves, and tell you why in plain words.</p>
    <div class="card quiz" id="quiz"></div>
@@ -268,12 +329,15 @@ select{font:600 15px Manrope,sans-serif;border:0;border-radius:12px;padding:10px
  </div>
 </div></section>
 
+<section class="view" id="v-home" hidden><div class="wrap home" id="homepage"></div></section>
+
 <section class="view" id="v-results" hidden>
  <div class="fbar"><div class="wrap" id="fbar"></div></div>
  <div class="wrap res">
   <div class="list" id="list"></div>
   <div class="mapcol"><div id="map"></div><div class="card legend" id="legend"></div><a class="card peek" id="peek" href="#"></a></div>
  </div>
+ <div class="wrap" id="tmap"></div>
  <div class="card pop" id="pop"></div>
 </section>
 
@@ -310,7 +374,7 @@ select{font:600 15px Manrope,sans-serif;border:0;border-radius:12px;padding:10px
  <p><button class="btn ghost" id="restart">Start the questions again</button></p>
 </div></section>
 </main>
-<nav class="bnav" aria-label="Main"><a href="#results" data-r="results"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Matches</a><a href="#map" data-r="map"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>Map</a><a href="#pc" data-r="pc"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Postcodes</a><a href="#shortlist" data-r="shortlist"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b class="slN z">0</b></span>Shortlist</a><a href="#start" data-r="start"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg></span>Answers</a></nav>
+<nav class="bnav" aria-label="Main"><a href="#home" data-r="home"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg></span>Home</a><a href="#results" data-r="results"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Matches</a><a href="#map" data-r="map"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>Map</a><a href="#pc" data-r="pc"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Postcodes</a></nav>
 <footer><div class="wrap"><span>nook · London borough data as of December 2026</span><a href="#about">Sources</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -329,6 +393,7 @@ const kgbp=n=>n==null?'n/a':n>=1e6?'£'+(n/1e6).toFixed(2)+'m':'£'+Math.round(n
 const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-');
 const NAMES=Object.keys(D),AZ=NAMES.slice().sort(),BYSLUG=Object.fromEntries(NAMES.map(n=>[slug(n),n]));
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const APP=document.documentElement.classList.contains('app');
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 let st={done:false,buy:false,budget:null,commute:2,must:['safety','green'],custom:null,sl:[],work:[null,null],maxc:null,allin:false,beds:'avg',solo:false,tcard:true,chk:{},cmp:[],area:'b'};
 try{const s=JSON.parse(localStorage.getItem('nook')||'null');if(s)st={...st,...s};}catch(e){}
@@ -402,7 +467,7 @@ const RENTS=vals({g:n=>D[n][0]}),PRICES=vals({g:n=>D[n][2]});
 function histo(){const arr=st.buy?PRICES:st.allin?vals({g:allin}):RENTS,mn=Math.min(...arr),mx=Math.max(...arr),N=16,b=Array(N).fill(0);arr.forEach(v=>b[Math.min(N-1,Math.floor((v-mn)/(mx-mn)*N))]++);const m=Math.max(...b);
  return `<div class="hist">${b.map((c,i)=>`<i class="${!st.budget||mn+(i+.5)*(mx-mn)/N<=st.budget?'in':''}" style="height:${Math.max(6,c/m*100)}%"></i>`).join('')}</div><div class="hl"><span>${st.buy?kgbp(mn):gbp(mn)}</span><span>${st.buy?kgbp(mx):gbp(mx)}</span></div>`;}
 function budgetCtl(id){const mn=st.buy?350000:st.allin?2000:1500,mx=st.buy?1250000:st.allin?5000:3800,stp=st.buy?10000:50,v=st.budget||mx;
- return `${st.buy?'':`<div class="opts" style="margin-bottom:12px"><button class="chip ${st.allin?'':'on'}" data-allin="0">Rent only</button><button class="chip ${st.allin?'on':''}" data-allin="1">Everything: rent, bills, travel</button></div>`}<div class="money"><span id="${id}v">${st.budget?(st.buy?kgbp(st.budget):gbp(st.budget)):'Any budget'}</span><span class="muted" style="font:600 15px Manrope,sans-serif">${st.buy?'':'a month'}</span></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${stp}" value="${v}" aria-label="Budget">${histo()}<p class="muted" style="font-size:14px;margin:6px 0 0">${budgetNote()}</p>`;}
+ return `${st.buy?'':`<div class="opts" style="margin-bottom:12px"><button class="chip ${st.allin?'':'on'}" data-allin="0">Rent only</button><button class="chip ${st.allin?'on':''}" data-allin="1">Everything: rent, bills, travel</button></div>`}<div class="money"><span id="${id}v">${st.budget?(st.buy?kgbp(st.budget):gbp(st.budget)):'Any budget'}</span><span class="muted" style="font:600 15px var(--ft)">${st.buy?'':'a month'}</span></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${stp}" value="${v}" aria-label="Budget">${histo()}<p class="muted" style="font-size:14px;margin:6px 0 0">${budgetNote()}</p>`;}
 const budgetNote=()=>`${inBudget()} of 33 boroughs have an average ${st.buy?'price':st.allin?'all-in monthly cost':'rent'} in budget.`;
 const inBudget=()=>NAMES.filter(n=>{const v=FK.afford.g(n);return v!=null&&(!st.budget||v<=st.budget);}).length;
 function workCtl(){const opt=v=>`<option value="">${v}</option>`+X.hubs.map(h=>`<option value="${h[0]}">${esc(h[1])}</option>`).join('');
@@ -410,18 +475,21 @@ function workCtl(){const opt=v=>`<option value="">${v}</option>`+X.hubs.map(h=>`
  return `<div class="pair">${sel(0,'Where do you work?','Central London (Bank)')}${sel(1,'And a partner or housemate?','Nobody else')}</div>${myWork().length?`<label style="display:grid;font-size:14px;font-weight:600;margin-top:14px"><div style="display:flex;justify-content:space-between"><span>Longest commute either of you will do</span><span id="mcv">${st.maxc?st.maxc+' min':'No limit'}</span></div><input type="range" min="20" max="95" step="5" value="${st.maxc||95}" data-maxc aria-label="Longest commute"></label>`:''}<p class="muted" style="font-size:13px;margin:8px 0 0">Weekday 8:15am journey times from each borough's main station, TfL Journey Planner.</p>`;}
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.work==null)return;st.work[+t.dataset.work]=t.value||null;if(!myWork().length)st.maxc=null;save();
  if(view==='start'){renderQuiz();paintPreview();}else{renderFbar();renderList();restyle();bumpCount();const a=document.querySelector('[data-pop="work"]');if(a)openPop('work',a);}});
-function renderQuiz(){const Q=[
+function earlyQ(){const t=ranked()[0],n=t.n,d=D[n];return `<div class="q">Meet your <span class="hlt">first match</span></div><a class="card bc" href="#${slug(n)}" style="box-shadow:inset 0 0 0 2px var(--acc)"><div class="t"><div style="margin-right:auto"><div class="nm">${esc(n)}</div><div class="muted" style="font-size:14px">${t.o?esc(overWhy(n)):fitWord(t.s)}</div></div>${ring(t.s)}</div><div class="kv"><span><b>${st.buy?kgbp(d[2]):gbp(d[0])}</b> ${st.buy?'average price':'a month'}</span>${commuteKv(n)}</div></a><p class="muted" style="margin:12px 0 0;font-size:15px">From your budget alone. Two more questions make it sharper.</p>`;}
+function renderQuiz(){const Q0=[
  ()=>`<div class="q">Are you renting or buying?</div><div class="big"><button data-buy="0" class="${!st.buy?'on':''}">Renting<span>Monthly rent</span></button><button data-buy="1" class="${st.buy?'on':''}">Buying<span>Average sale price</span></button></div>`,
  ()=>`<div class="q">What's your ${st.buy?'maximum price':'monthly budget'}?</div>${budgetCtl('qb')}`,
  ()=>`<div class="q">How often will you travel into central London?</div><div class="big">${[[3,'Most days','Commute matters a lot'],[2,'A few times a week','It matters a bit'],[1,'Now and then','Nice to have'],[0,'Rarely','Ignore it']].map(([v,a,b])=>`<button data-cm="${v}" class="${st.commute===v?'on':''}">${a}<span>${b}</span></button>`).join('')}</div>${workCtl()}`,
  ()=>`<div class="q">Pick up to three must-haves</div><div class="opts">${MUSTS.map(k=>`<button class="chip ${st.must.includes(k)?'on':''}" data-must="${k}">${FK[k].w}</button>`).join('')}</div>`];
- $('quiz').innerHTML=`<div class="steps">${Q.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>${Q[step]()}<div class="qnav"><button class="btn ghost sm" id="qBack" ${step?'':'style="visibility:hidden"'}>Back</button>${step<3?`<button class="btn sm" id="qNext">Next</button>`:`<button class="btn acc" id="qGo">Show my matches</button>`}</div>`;}
+ const Q=APP?[Q0[0],Q0[1],earlyQ,Q0[2],Q0[3]]:Q0,last=Q.length-1,isE=Q[step]===earlyQ,dots=Q.filter(f=>f!==earlyQ),di=dots.indexOf(isE?Q[step-1]:Q[step]);QLEN=Q.length;if(step>last)step=last;
+ $('quiz').innerHTML=`<div class="steps">${dots.map((_,i)=>`<i class="${i<=di?'on':''}"></i>`).join('')}</div>${Q[step]()}<div class="qnav"><button class="btn ghost sm" id="qBack" ${step?'':'style="visibility:hidden"'}>Back</button>${isE?`<span style="display:flex;gap:8px"><button class="btn ghost sm" id="qGo">See all</button><button class="btn sm" id="qNext">Keep going</button></span>`:step<last?`<button class="btn sm" id="qNext">Next</button>`:`<button class="btn acc" id="qGo">Show my matches</button>`}</div>`;}
+let QLEN=4;
 $('quiz').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.buy!=null){const b=t.dataset.buy==='1';if(b!==st.buy){st.buy=b;st.budget=null;}step=1;}
  else if(t.dataset.cm!=null){st.commute=+t.dataset.cm;}
  else if(t.dataset.allin!=null){st.allin=t.dataset.allin==='1';st.budget=null;}
  else if(t.dataset.must){const k=t.dataset.must,i=st.must.indexOf(k);if(i>=0)st.must.splice(i,1);else{if(st.must.length>=3)st.must.shift();st.must.push(k);}}
- else if(t.id==='qBack')step=Math.max(0,step-1);else if(t.id==='qNext')step=Math.min(3,step+1);
+ else if(t.id==='qBack')step=Math.max(0,step-1);else if(t.id==='qNext')step=Math.min(QLEN-1,step+1);
  else if(t.id==='qGo'){st.done=true;st.custom=null;save();location.hash='results';return;}
  st.custom=null;save();renderQuiz();paintPreview();});
 document.addEventListener('input',e=>{if(e.target.id==='qb'||e.target.id==='pb'){const mx=+e.target.max,v=+e.target.value;st.budget=v>=mx?null:v;save();const lab=$(e.target.id+'v');if(lab)lab.textContent=st.budget?(st.buy?kgbp(st.budget):gbp(st.budget)):'Any budget';
@@ -451,7 +519,7 @@ function openPop(kind,anchor){const p=$('pop'),r=anchor.getBoundingClientRect();
  if(kind==='mode')p.innerHTML=`<div class="q" style="font-size:18px">Renting or buying?</div><div class="big"><button data-pbuy="0" class="${!st.buy?'on':''}">Renting</button><button data-pbuy="1" class="${st.buy?'on':''}">Buying</button></div>`;
  if(kind==='budget')p.innerHTML=`<div class="q" style="font-size:18px">Budget</div>${budgetCtl('pb')}`;
  if(kind==='work')p.innerHTML=`<div class="q" style="font-size:18px">Two commutes, one home</div><p class="muted" style="font-size:14px;margin:-8px 0 0">Pick both workplaces and we'll rank boroughs by the longer of the two journeys.</p>${workCtl()}`;
- if(kind==='must')p.innerHTML=`<div class="q" style="font-size:18px">Must-haves <span class="muted" style="font:500 14px Manrope,sans-serif">up to three</span></div><div class="opts">${MUSTS.map(k=>`<button class="chip ${st.must.includes(k)?'on':''}" data-pmust="${k}">${FK[k].w}</button>`).join('')}</div><div class="q" style="font-size:18px;margin-top:18px">Travel into central London</div><div class="opts">${[[3,'Most days'],[2,'Few times a week'],[1,'Now and then'],[0,'Rarely']].map(([v,l])=>`<button class="chip ${st.commute===v?'on':''}" data-pcm="${v}">${l}</button>`).join('')}</div>`;
+ if(kind==='must')p.innerHTML=`<div class="q" style="font-size:18px">Must-haves <span class="muted" style="font:500 14px var(--ft)">up to three</span></div><div class="opts">${MUSTS.map(k=>`<button class="chip ${st.must.includes(k)?'on':''}" data-pmust="${k}">${FK[k].w}</button>`).join('')}</div><div class="q" style="font-size:18px;margin-top:18px">Travel into central London</div><div class="opts">${[[3,'Most days'],[2,'Few times a week'],[1,'Now and then'],[0,'Rarely']].map(([v,l])=>`<button class="chip ${st.commute===v?'on':''}" data-pcm="${v}">${l}</button>`).join('')}</div>`;
  if(kind==='tune'){const w=W();p.innerHTML=`<div class="q" style="font-size:18px">How much each thing counts</div><div class="tune">${F.map(f=>`<label><div><span>${f.w}</span><span>${w[f.k]}</span></div><input type="range" min="0" max="3" step="1" value="${w[f.k]}" data-w="${f.k}" aria-label="${f.w}"></label>`).join('')}</div><button class="btn ghost sm" style="margin-top:12px" data-reset>Reset to my answers</button>`;}
  const x=Math.min(r.left+scrollX,scrollX+innerWidth-Math.min(360,innerWidth-32)-16);p.style.left=Math.max(16,x)+'px';p.style.top=(r.bottom+scrollY+8)+'px';p.dataset.kind=kind;p.classList.add('open');}
 function closePop(){$('pop').classList.remove('open');}
@@ -476,7 +544,7 @@ const LY=()=>dMode()?dlayers:layers,SF=n=>dMode()?dStyle(n):styleFor(n);
 function restyle(){if(!gj)return;if(pgj){if(dMode()){if(map.hasLayer(gj))gj.remove();if(!map.hasLayer(pgj))pgj.addTo(map);pgj.eachLayer(l=>{const p=l.feature.properties.pc;if(!DIST[p]){l.setStyle({fillOpacity:0,opacity:0});return;}l.setStyle(dStyle(p));l.setTooltipContent(`${p} · ${dScore(p)}`);});}else{if(map.hasLayer(pgj))pgj.remove();if(!map.hasLayer(gj))gj.addTo(map);}}
  if(!dMode())gj.eachLayer(l=>{const n=l.feature.properties.name;l.setStyle(styleFor(n));l.setTooltipContent(`${n} · ${score(n)}`);});if(hover&&LY()[hover])LY()[hover].bringToFront();
  $('legend').innerHTML=`Match<div class="ramp">${[1,2,3,4,5].map(i=>`<i style="background:var(--m${i})"></i>`).join('')}</div>${st.budget||st.maxc?`<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:3px;background:var(--empty)"></i>${st.budget&&st.maxc?'Over budget or too far':st.budget?'Over budget':'Too far'}</div>`:''}${noTiles?`<a href="https://eftukwasibwe-png.github.io/London-guide-/" target="_blank" rel="noopener" style="display:block;margin-top:6px;font-weight:600;color:var(--acc)">Street map on the full site</a>`:''}`;}
-function peekD(p){const d=DIST[p],c=dCommute(d),el=$('peek');el.href='#pc/'+p;el.innerHTML=`${ring(dScore(p))}<div><div class="disp" style="font-size:18px">${esc(p)} <span class="muted" style="font:600 14px Manrope,sans-serif">${esc(d.b)}</span></div><div class="muted" style="font-size:14px">${st.buy&&d.pr&&d.pr[1]>=15?kgbp(d.pr[0])+' typical sale · ':''}${c==null?'':c+' min '+(myWork().length?'commute':'to Bank')}</div><div style="font-size:14px;font-weight:700;color:var(--acc)">See the postcode report →</div></div>`;el.classList.add('open');}
+function peekD(p){const d=DIST[p],c=dCommute(d),el=$('peek');el.href='#pc/'+p;el.innerHTML=`${ring(dScore(p))}<div><div class="disp" style="font-size:18px">${esc(p)} <span class="muted" style="font:600 14px var(--ft)">${esc(d.b)}</span></div><div class="muted" style="font-size:14px">${st.buy&&d.pr&&d.pr[1]>=15?kgbp(d.pr[0])+' typical sale · ':''}${c==null?'':c+' min '+(myWork().length?'commute':'to Bank')}</div><div style="font-size:14px;font-weight:700;color:var(--acc)">See the postcode report →</div></div>`;el.classList.add('open');}
 function peek(n){const p=$('peek');p.href='#'+slug(n);p.innerHTML=`${ring(score(n))}<div><div class="disp" style="font-size:18px">${esc(n)}</div><div class="muted" style="font-size:14px">${FK.afford.fmt(FK.afford.g(n))} · ${commute(n)==null&&!myWork().length?'In the City':FK.commute.fmt(commute(n))+(myWork().length?' commute':' to the City')}</div><div style="font-size:14px;font-weight:700;color:var(--acc)">See the full picture →</div></div>`;p.classList.add('open');}
 $('list').addEventListener('mouseover',e=>{const c=e.target.closest('.bc');const n=c?.dataset.n||null;if(n!==hover){const prev=hover,Y=LY();hover=n;if(prev&&Y[prev])Y[prev].setStyle(SF(prev));if(n&&Y[n]){Y[n].setStyle(SF(n));Y[n].bringToFront();}}});
 $('list').addEventListener('mouseleave',()=>{const prev=hover,Y=LY();hover=null;if(prev&&Y[prev])Y[prev].setStyle(SF(prev));});
@@ -644,7 +712,7 @@ function dReasons(pc){const out=[],cons=[],w=W();
   if(k==='schools'){if(p>=.6)out.push({t:`${d.sc[0]} good schools within 1 km`,s:p*w[k]});if(p<=.2)cons.push({t:'Few good schools close by',s:(1-p)*w[k]});}}
  return {pros:out.sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.t),con:cons.sort((a,b)=>b.s-a.s)[0]?.t};}
 function dCard(x){const d=DIST[x.p],r=dReasons(x.p),c=dCommute(d);
- return `<a class="card bc ${hover===x.p?'hl':''}" href="#pc/${x.p}" data-n="${esc(x.p)}"><div class="t"><div style="margin-right:auto"><div class="nm">${esc(x.p)}${d.nm?` <span class="muted" style="font:600 16px Manrope,sans-serif">${esc(d.nm)}</span>`:''}</div><div class="muted" style="font-size:14px;font-weight:600">${esc(d.b)} · ${x.o?(dOver(x.p)&&st.maxc&&c>st.maxc?'Commute over '+st.maxc+' min':'Over your budget'):fitWord(x.s)}</div></div>${ring(x.s)}</div><div class="kv">${st.buy?`<span><b>${d.pr&&d.pr[1]>=15?kgbp(d.pr[0]):'n/a'}</b> typical sale</span>`:`<span><b>${D[d.b][0]==null?'n/a':gbp(D[d.b][0])+'/mo'}</b> rent in ${esc(d.b)}</span>`}<span><b>${c==null?'n/a':c+' min'}</b> ${myWork().length?'commute'+(myWork().length>1?', longer of two':''):'to Bank'}</span>${d.st?`<span><b>${walkMin(d.st[1])} min</b> walk to ${esc(d.st[0])}</span>`:''}</div><div class="tags">${r.pros.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${r.con?`<span class="tag bad">${esc(r.con)}</span>`:''}</div></a>`;}
+ return `<a class="card bc ${hover===x.p?'hl':''}" href="#pc/${x.p}" data-n="${esc(x.p)}"><div class="t"><div style="margin-right:auto"><div class="nm">${esc(x.p)}${d.nm?` <span class="muted" style="font:600 16px var(--ft)">${esc(d.nm)}</span>`:''}</div><div class="muted" style="font-size:14px;font-weight:600">${esc(d.b)} · ${x.o?(dOver(x.p)&&st.maxc&&c>st.maxc?'Commute over '+st.maxc+' min':'Over your budget'):fitWord(x.s)}</div></div>${ring(x.s)}</div><div class="kv">${st.buy?`<span><b>${d.pr&&d.pr[1]>=15?kgbp(d.pr[0]):'n/a'}</b> typical sale</span>`:`<span><b>${D[d.b][0]==null?'n/a':gbp(D[d.b][0])+'/mo'}</b> rent in ${esc(d.b)}</span>`}<span><b>${c==null?'n/a':c+' min'}</b> ${myWork().length?'commute'+(myWork().length>1?', longer of two':''):'to Bank'}</span>${d.st?`<span><b>${walkMin(d.st[1])} min</b> walk to ${esc(d.st[0])}</span>`:''}</div><div class="tags">${r.pros.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${r.con?`<span class="tag bad">${esc(r.con)}</span>`:''}</div></a>`;}
 function insideSection(n){const L=dInBorough(n);if(!L.length)return '';
  return `<div class="card sec" style="grid-column:1/-1"><h2>Inside ${esc(n)}</h2><p class="muted" style="margin:0 0 6px">Every postcode district in the borough, matched to you on its own commute, crime, schools${st.buy?' and sale prices':''}. Tap one for its full report.</p><div class="dgrid">${L.map(x=>{const d=DIST[x.p],c=dCommute(d);return `<a class="drow" href="#pc/${x.p}">${ring(x.s,'sm')}<div><b>${esc(x.p)}</b>${d.nm?` <span class="muted">${esc(d.nm)}</span>`:''}<span>${c==null?'':c+' min '+(myWork().length?'commute':'to Bank')+' · '}${d.cr?d.cr[0]+' crimes a month nearby':''}${st.buy&&d.pr&&d.pr[1]>=15?' · '+kgbp(d.pr[0]):''}</span></div></a>`;}).join('')}</div><p class="src">Commute: TfL Journey Planner from each district's centre, weekday 8:15am${myWork().length?', adjusted to your workplaces from the borough figures':''} · crime: police.uk, within a mile of the centre, Aug to Oct 2026 · schools: Ofsted, Oct 2026 · prices: HM Land Registry, Nov 2025 to Oct 2026. Districts that cross a boundary are listed under the borough they mostly sit in. Rent isn't published below borough level.</p></div>`;}
 
@@ -723,6 +791,7 @@ async function renderReport(q,listing){const el=$('pcpage');el.innerHTML='<p cla
  const g=(l,v,c,id)=>`<div class="card"${id?` id="${id}"`:''}><div class="l">${l}</div><div class="v">${v}</div><div class="c">${c}</div></div>`;
  const s0=X0.st3[0];
  let h=`<div class="hero"><div><div class="crumb"><a href="#pc">← Postcodes</a>${inL?`<a href="#${slug(b)}">${esc(b)}</a>`:''}${d?`<a href="#pc/${P.district}">District ${esc(P.district)}</a>`:''}</div><h1>${esc(P.pc)}</h1><p class="verdict">${P.exact?esc((P.ward?P.ward+' ward, ':'')+b)+'.':`The ${esc(P.district)} district${P.area?' ('+esc(P.area)+')':''} in ${esc(b)}, measured from its centre.`}${d?` ${esc(P.district)} matches you at ${ds} out of 100: ${fitWord(ds).toLowerCase()}, and ${ord(di+1)} of ${dl.length} districts in ${esc(d.b)}.`:''}${P.offline?' We couldn\'t reach the postcode service, so this uses the district centre.'+FULL(P):''}</p><div class="acts"><button class="btn ${inCmp?'':'ghost'} sm" data-addcmp="${esc(P.pc)}" aria-pressed="${inCmp}">${inCmp?'In your compare list':'Add to compare'}</button>${cmp.length>1||(cmp.length&&!inCmp)?`<a class="btn ghost sm" href="#compare/${[...new Set([...cmp,normPc(P.pc)])].slice(0,3).map(encodeURIComponent).join(',')}">Compare ${Math.min(3,new Set([...cmp,normPc(P.pc)]).size)}</a>`:''}${inL?`<a class="btn ghost sm" href="#${slug(b)}">About ${esc(b)}</a>`:''}</div></div>${d?ring(ds):''}</div>`;
+ if(APP&&P.la!=null)h+=`<div class="pcmap card" id="pcmapbox" role="img" aria-label="Street map of ${esc(P.pc)} with the closest stations"></div>`;
  if(listing)h+=listingCard(listing,b);
  h+=`<div class="glance">${g('Nearest station',esc(s0[1][0]),`About ${walkMin(s0[0])} min walk · ${esc(modesTxt(s0[1][3]))}`)}${g(X0.work.length>1?'Longer commute':'To '+esc(hubName(X0.work[0])),'…','Checking TfL…','gl-trip')}${g('Crime within a mile','…','Checking police.uk…','gl-crime')}${g('Flood zone','…','Checking the Environment Agency…','gl-flood')}</div>`;
  h+=`<div class="secs"><div class="card sec"><h2>Getting there</h2><h3 style="margin-top:6px">Closest stations</h3><div class="hubs" style="margin-top:6px">${X0.st3.map(([m,s])=>`<span>${esc(s[0])} <small class="muted" style="font-size:13px">${esc(s[4]||modesTxt(s[3]))}</small></span><span>${walkMin(m)} min walk</span>`).join('')}</div><p class="muted" style="font-size:14px;margin:8px 0 0">Walks are estimated from straight-line distance, plus 30% for streets.</p><h3 style="margin-top:16px">Weekday 8:15am</h3><div id="trips"><p class="muted">Asking the TfL Journey Planner…</p></div>${myWork().length?'':`<p class="muted" style="font-size:14px;margin:8px 0 0"><a href="#results" data-pop-go>Pick your workplaces</a> to see your own commutes here.</p>`}${inL&&x.n?`<div class="row"><span>Home from the West End at 1:30am</span><span class="v">${x.n[0]} min</span><span class="n">From ${esc(x.tc)}, the borough's main station, on a Saturday night. Add your walk from there.</span></div>`:''}<p class="src">TfL Journey Planner, live · stations: TfL and OpenStreetMap</p></div>`;
@@ -732,7 +801,7 @@ async function renderReport(q,listing){const el=$('pcpage');el.innerHTML='<p cla
  h+=`<div class="card sec"><h2>Nearby developments</h2><div id="devs"><p class="muted">Loading planning records…</p></div><p class="src">GLA Planning London Datahub, checked 9 December 2026: schemes of 10 or more homes, or 2,500 m² or more of other space. Boroughs keep these records, so a scheme marked as being built may already be finished. Smaller schemes and big transport projects aren't in it. Tap a name for the council's planning page, where there is one.</p></div>`;
  h+=`<div class="card sec"><h2>What homes cost here</h2>${d&&d.pr?`<div class="row"><span>Typical sale price in ${esc(P.district)}</span><span class="v">${d.pr[1]>=15?kgbp(d.pr[0]):'Too few sales'}</span><span class="n">Median of ${d.pr[1]} sales${d.pr[3]>=10?`. Flats ${kgbp(d.pr[2])}`:''}${d.pr[5]>=10?`, houses ${kgbp(d.pr[4])}`:''}. HM Land Registry, November 2025 to October 2026.</span></div>`:''}${inL&&x.r?[1,2,3].map(i=>`<div class="row"><span>Average rent, ${i===3?'3+ beds':i+' bed'+(i>1?'s':'')}, ${esc(b)}</span><span class="v">${gbp(x.r.b[i-1])}/mo</span></div>`).join('')+'<p class="muted" style="font-size:14px;margin:8px 0 0">Rent is only published for whole boroughs. It averages new and existing tenancies, so new lets usually cost more.</p>':''}${inL?`<div class="row"><span>Council tax, Band D, ${esc(b)}</span><span class="v">${gbp(D[b][4])}</span></div>`:''}<p class="src">HM Land Registry Price Paid Data · ONS Price Index of Private Rents, October 2026</p></div>`;
  if(d)h+=districtBreakdown(P.district);
- h+=`</div>`;el.innerHTML=h;document.title=P.pc+' · nook';
+ h+=`</div>`;el.innerHTML=h;document.title=P.pc+' · nook';if(APP&&P.la!=null)pcStreetMap(P,X0.st3);
  const tag=P.pc;const live=()=>$('pcpage').contains($('trips'))&&document.title.startsWith(tag);
  X0.trips.then(o=>{if(!live())return;const ks=Object.keys(o),ok=ks.filter(k=>o[k]&&o[k]!=='x');
   $('trips').innerHTML=ks.map(k=>{const v=o[k];return `<div class="row"><span>To ${esc(hubName(k))}</span><span class="v">${v==='x'?'n/a':v?v.min+' min':'No route'}</span><span class="n">${v==='x'?'Couldn\'t reach TfL just now.'+FULL(P):v?'By '+esc(v.via)+', door to door':''}</span></div>`;}).join('');
@@ -754,7 +823,7 @@ function districtBreakdown(pc){const d=DIST[pc],w=W(),Lb={afford:st.buy?'Sale pr
 function listingCard(L,b){const x=XB(b),beds=L.beds||null,avg=beds&&x.r?x.r.b[beds-1]:D[b]?.[0];if(!L.rent)return `<div class="card note" style="margin-top:12px;font-size:16px">We couldn't find a rent in what you pasted, so here's the area. Add the monthly rent to see how it compares.</div>`;
  if(avg==null)return `<div class="card note" style="margin-top:12px;font-size:16px">There's no official rent figure for ${esc(b)}, so we can't compare this listing.</div>`;
  const df=(L.rent-avg)/avg*100,word=Math.abs(df)<5?'About the same as':df>0?`${Math.round(df)}% above`:`${Math.round(-df)}% below`;
- return `<div class="card lcard"><div><div class="l">This listing</div><div class="v">${gbp(L.rent)}<span class="muted" style="font:600 16px Manrope,sans-serif"> a month${beds?`, ${beds===3?'3+ beds':beds+' bed'+(beds>1?'s':'')}`:''}</span></div></div><div><div class="l">Compared with ${esc(b)}</div><div class="v" style="color:${df>5?'var(--bad)':df<-5?'var(--good)':'var(--ink)'}">${word}</div><div class="c">the average ${beds?(beds===3?'3+ bed':beds+' bed'):'home'} at ${gbp(avg)}/mo. That average includes older tenancies, so new lets in a good area often sit 5 to 15% above it.${beds?'':' Tell us the bedrooms for a fairer comparison.'}</div></div></div>`;}
+ return `<div class="card lcard"><div><div class="l">This listing</div><div class="v">${gbp(L.rent)}<span class="muted" style="font:600 16px var(--ft)"> a month${beds?`, ${beds===3?'3+ beds':beds+' bed'+(beds>1?'s':'')}`:''}</span></div></div><div><div class="l">Compared with ${esc(b)}</div><div class="v" style="color:${df>5?'var(--bad)':df<-5?'var(--good)':'var(--ink)'}">${word}</div><div class="c">the average ${beds?(beds===3?'3+ bed':beds+' bed'):'home'} at ${gbp(avg)}/mo. That average includes older tenancies, so new lets in a good area often sit 5 to 15% above it.${beds?'':' Tell us the bedrooms for a fairer comparison.'}</div></div></div>`;}
 
 async function renderCompare(list){const el=$('pcpage');list=list.filter(Boolean).slice(0,3);if(list.length<2){location.hash='pc';return;}
  el.innerHTML='<p class="muted" style="padding:28px 0">Looking up those postcodes…</p>';try{await needGeo();}catch(e){el.innerHTML='<p class="muted">Couldn\'t load the station and school lists.</p>';return;}
@@ -765,7 +834,7 @@ async function renderCompare(list){const el=$('pcpage');list=list.filter(Boolean
   ['Flight path',x=>x.fly[0]?.ft??null,false,(v,x)=>x.fly.length?esc(x.fly.map(flightTxt).join('; ')):'None overhead',x=>!x.fly.length],['Good or better schools within 1 km',x=>x.goodKm,false,v=>v],['Large developments nearby',x=>({live:'dev'}),null],
   ['Typical sale price, district',x=>x.d?.pr&&x.d.pr[1]>=15?x.d.pr[0]:null,true,kgbp],['Average rent, borough',x=>D[x.P.b]?.[0]??null,true,v=>gbp(v)+'/mo']];
  const cell=(r,i)=>`data-r="${r}" data-i="${i}"`;
- el.innerHTML=`<div class="crumb" style="margin-top:20px"><a href="#pc">← Postcodes</a></div><h1 style="font-size:clamp(30px,4vw,44px)">Side by side</h1><p class="muted" style="font-size:17px">The better figure in each row is highlighted. Live figures fill in as they arrive.</p><div class="scroll"><table class="ctab"><thead><tr><th></th>${Ps.map(p=>`<th><a href="#pc/${encodeURIComponent(normPc(p.pc))}" style="text-decoration:none">${esc(p.pc)}</a><div class="muted" style="font:500 14px Manrope,sans-serif;margin-top:4px">${esc(p.ward||p.area||'')}</div></th>`).join('')}</tr></thead><tbody>${rows.map(([l,g,low,fmt,none],r)=>{const vs=XS.map(g);const nums=vs.filter(v=>typeof v==='number');const best=low==null||nums.length<2?null:low?Math.min(...nums):Math.max(...nums);return `<tr><th>${esc(l)}</th>${vs.map((v,i)=>v&&typeof v==='object'?`<td ${cell(r,i)} class="muted">…</td>`:`<td class="${best!=null&&v===best&&!(none&&none(XS[i]))?'win':''}">${v==null?(fmt&&none?fmt(v,XS[i]):'n/a'):fmt?fmt(v,XS[i]):v}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div><p class="src" style="font-size:13px;color:var(--ink2)">TfL Journey Planner, police.uk and Environment Agency figures are live. Flood zones ignore defences. Rent is a borough average.</p>`;
+ el.innerHTML=`<div class="crumb" style="margin-top:20px"><a href="#pc">← Postcodes</a></div><h1 style="font-size:clamp(30px,4vw,44px)">Side by side</h1><p class="muted" style="font-size:17px">The better figure in each row is highlighted. Live figures fill in as they arrive.</p><div class="scroll"><table class="ctab"><thead><tr><th></th>${Ps.map(p=>`<th><a href="#pc/${encodeURIComponent(normPc(p.pc))}" style="text-decoration:none">${esc(p.pc)}</a><div class="muted" style="font:500 14px var(--ft);margin-top:4px">${esc(p.ward||p.area||'')}</div></th>`).join('')}</tr></thead><tbody>${rows.map(([l,g,low,fmt,none],r)=>{const vs=XS.map(g);const nums=vs.filter(v=>typeof v==='number');const best=low==null||nums.length<2?null:low?Math.min(...nums):Math.max(...nums);return `<tr><th>${esc(l)}</th>${vs.map((v,i)=>v&&typeof v==='object'?`<td ${cell(r,i)} class="muted">…</td>`:`<td class="${best!=null&&v===best&&!(none&&none(XS[i]))?'win':''}">${v==null?(fmt&&none?fmt(v,XS[i]):'n/a'):fmt?fmt(v,XS[i]):v}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div><p class="src" style="font-size:13px;color:var(--ink2)">TfL Journey Planner, police.uk and Environment Agency figures are live. Flood zones ignore defences. Rent is a borough average.</p>`;
  const fill=(r,vals,fmt,low)=>{const nums=vals.filter(v=>typeof v==='number'),best=nums.length<2?null:low?Math.min(...nums):Math.max(...nums);vals.forEach((v,i)=>{const td=el.querySelector(`td[data-r="${r}"][data-i="${i}"]`);if(!td)return;td.classList.remove('muted');td.innerHTML=fmt(v,i);td.classList.toggle('win',best!=null&&v===best);});};
  rows.forEach(([l,g],r)=>{const v0=g(XS[0]);if(!v0||typeof v0!=='object')return;
   if(v0.live==='trips')Promise.all(XS.map(x=>x.trips)).then(T=>fill(r,T.map(o=>{const t=o[v0.k];return t&&t!=='x'?t.min:null;}),(v,i)=>{const t=T[i][v0.k];return v==null?'n/a':`${v} min<div class="muted" style="font-size:13px">${esc(t.via)}</div>`;},true));
@@ -787,21 +856,67 @@ document.addEventListener('submit',e=>{const f=e.target.closest('[data-pcform]')
   location.hash=`listing/${encodeURIComponent(pc)}/${rent||0}/${beds||0}`;}});
 function alertIn(f,msg){let p=f.querySelector('.err');if(!p){f.insertAdjacentHTML('beforeend','<p class="err"></p>');p=f.querySelector('.err');}p.hidden=false;p.textContent=msg;}
 
+
+/* app: home tab and the squares map (one square per borough) */
+const TILES=[["Enfield",4,0,"ENF"],["Barnet",3,1,"BRN"],["Haringey",4,1,"HGY"],["Waltham Forest",5,1,"WFO"],["Harrow",1,2,"HRW"],["Brent",2,2,"BRT"],["Camden",3,2,"CMD"],["Islington",4,2,"ISL"],["Hackney",5,2,"HCK"],["Redbridge",6,2,"RED"],["Havering",7,2,"HAV"],["Hillingdon",0,3,"HIL"],["Ealing",1,3,"EAL"],["Kensington and Chelsea",2,3,"KNS"],["Westminster",3,3,"WST"],["City of London",4,3,"CTY"],["Tower Hamlets",5,3,"TOW"],["Newham",6,3,"NWM"],["Barking and Dagenham",7,3,"BAR"],["Hounslow",0,4,"HNS"],["Hammersmith and Fulham",1,4,"HMS"],["Wandsworth",2,4,"WND"],["Lambeth",3,4,"LAM"],["Southwark",4,4,"STH"],["Lewisham",5,4,"LEW"],["Greenwich",6,4,"GRN"],["Bexley",7,4,"BXL"],["Richmond upon Thames",1,5,"RCH"],["Merton",2,5,"MRT"],["Croydon",4,5,"CRD"],["Bromley",5,5,"BRM"],["Kingston upon Thames",1,6,"KIN"],["Sutton",3,6,"SUT"]];
+const RAMP=['var(--m1)','var(--m2)','var(--m3)','var(--m4)','var(--m5)'];
+const rentCol=r=>r==null?'var(--empty)':RAMP[r<1700?0:r<1900?1:r<2200?2:r<2700?3:4];
+const tPos=(c,r)=>`grid-column:${c+1};grid-row:${r+1}`;
+const rampHtml=()=>`<div class="ramp5" aria-hidden="true">${RAMP.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+function renderHome(){const el=$('homepage');
+ if(!st.done){el.innerHTML=`<div class="card tmapc"><div class="tgrid" role="img" aria-label="Average rent in each London borough, darker costs more">${TILES.map(([n,c,r])=>`<i style="${tPos(c,r)};background:${rentCol(D[n][0])}" title="${esc(n)}: ${D[n][0]?gbp(D[n][0]):'no figure'}"></i>`).join('')}</div><div class="tcap"><b>Rent across London</b><span>One square per borough. Darker costs more.</span>${rampHtml()}<span>ONS, Oct 2026</span></div></div>
+  <h1>Find the part of London that <span class="hlt">fits your life.</span></h1>
+  <p class="lede">Answer four questions in about two minutes. We'll rank all 33 boroughs on cost, commute, safety and green space, and say why in plain words.</p>
+  <div class="feat">${['True monthly cost','Commute for two','Safety and parks','Postcode checks'].map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <div class="cta"><a class="btn acc" href="#start" data-fresh>Find my area</a><a class="btn ghost" href="#pc">I have a postcode to check</a></div>
+  <p class="muted" style="margin:0;font-size:14px">No sign-up. Figures from ONS, TfL and police.uk.</p>`;return;}
+ const R=ranked(),top=R.find(x=>!x.o)||R[0],n=top.n,d=D[n],hr=new Date().getHours(),hi=hr<12?'Good morning.':hr<18?'Good afternoon.':'Good evening.';
+ const money=st.buy?d[2]:st.allin?allin(n):d[0],under=st.budget&&money!=null?st.budget-money:null,cm=commute(n);
+ const watch=[...new Set([n,...st.sl])].filter(b=>D[b]).slice(0,3);
+ const news=watch.flatMap(b=>{const x=D[b],o=[];if(x[1]!=null)o.push(`<div class="row"><span><a href="#${slug(b)}">${esc(b)}</a> rents ${x[1]>=0?'up':'down'} ${Math.abs(x[1]).toFixed(1)}% in a year</span><span class="v">${gbp(x[0])}</span><span class="n">Average monthly rent · ONS, October 2026</span></div>`);if(st.buy&&x[3]!=null)o.push(`<div class="row"><span><a href="#${slug(b)}">${esc(b)}</a> prices ${x[3]>=0?'up':'down'} ${Math.abs(x[3]).toFixed(1)}%</span><span class="v">${kgbp(x[2])}</span><span class="n">Average sale price · UK HPI, August 2026</span></div>`);return o;}).slice(0,3).join('');
+ const SL=st.sl.filter(b=>D[b]);
+ el.innerHTML=`<h1 style="font-size:32px">${hi}</h1>
+  <div class="pick"><span style="font-weight:700;font-size:14px">Your top pick</span><div class="row1">${ring(top.s)}<div><div class="nm">${esc(n)}</div><div style="font-size:15px;font-weight:600">${money!=null?(st.buy?kgbp(money):gbp(money))+(st.buy?' average price':st.allin?' all in':' rent'):''}${cm!=null?' · '+cm+' min':''}${under!=null&&under>=0?' · '+(st.buy?kgbp(under):gbp(under))+' under budget':''}</div></div></div><div class="acts"><a class="btn" href="#${slug(n)}">Open ${esc(n)}</a><a class="btn lt" href="#${slug(n)}" data-gocheck>Plan a viewing</a></div></div>
+  <div class="hsec"><div class="hh"><h2>Latest for your areas</h2></div><div class="card news">${news||'<p class="muted">Nothing new yet.</p>'}</div></div>
+  <div class="hsec"><div class="hh"><h2>Your shortlist</h2>${SL.length>1?`<a href="#shortlist">Compare all ${SL.length}</a>`:''}</div>${SL.length?`<div class="sltiles">${SL.map(b=>`<a class="card" href="#${slug(b)}">${ring(score(b),'sm')}<b>${esc(b)}</b><span>${st.buy?kgbp(D[b][2]):gbp(D[b][0])}</span></a>`).join('')}</div>`:`<div class="card empty" style="padding:20px">Tap the heart on any match to keep it here. <a href="#results">See your matches</a></div>`}</div>
+  <div class="feat"><a class="chip" href="#start" style="text-decoration:none">Change my answers</a><a class="chip" href="#pc" style="text-decoration:none">Check a postcode</a></div>`;}
+let tsel=null;
+function renderTmap(){const el=$('tmap');if(!APP)return;const R=Object.fromEntries(ranked().map(x=>[x.n,x]));
+ const dark=n=>{const x=R[n];return !x.o&&x.s>=60;};
+ const sh=tsel&&R[tsel]?(()=>{const x=R[tsel],d=D[tsel];return `<a class="card tsheet" href="#${slug(tsel)}">${ring(x.s)}<div style="margin-right:auto"><div class="disp" style="font-size:20px">${esc(tsel)}</div><div class="muted" style="font-size:14px">${x.o?esc(overWhy(tsel)):fitWord(x.s)} · ${st.buy?kgbp(d[2]):gbp(d[0])}${commute(tsel)!=null?' · '+commute(tsel)+' min':''}</div></div><span class="btn sm">Open</span></a>`;})():`<p class="muted" style="margin:0">Tap a square to see that borough.</p>`;
+ el.innerHTML=`<div class="card" style="padding:14px"><div class="tgrid">${TILES.map(([n,c,r,a])=>`<button style="${tPos(c,r)};background:${mcol(n)}" class="${dark(n)?'dk':''} ${tsel===n?'sel':''}" data-tile="${esc(n)}" aria-label="${esc(n)}, match ${R[n].s}${R[n].o?', '+esc(overWhy(n).toLowerCase()):''}">${a}</button>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:600"><span>Weaker match</span>${rampHtml()}<span>Stronger</span></div><div style="font-size:13px;color:var(--ink2);margin-top:6px"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--empty);vertical-align:-1px;margin-right:6px"></i>Over your budget or commute</div></div>${sh}`;}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tile]');if(t){tsel=t.dataset.tile;renderTmap();return;}
+ if(e.target.closest('[data-fresh]')){step=0;}
+ if(e.target.closest('[data-gocheck]'))goCheck=true;});
+let goCheck=false;
+/* app: street map on the postcode report */
+async function ensureGL(){if(window.L.maplibreGL)return;if(!document.querySelector('link[data-gl]'))document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" data-gl href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">');for(const u of GLJS)await loadJs(u);}
+let pmap=null;
+async function pcStreetMap(P,st3){if(pmap){pmap.remove();pmap=null;}const box=$('pcmapbox');if(!box||!window.L)return;
+ pmap=L.map(box,{attributionControl:false,zoomControl:false,fadeAnimation:!reduce,zoomAnimation:!reduce}).setView([P.la,P.lo],15);
+ L.control.attribution({position:'bottomright',prefix:false}).addAttribution(ATT).addTo(pmap);
+ L.circle([P.la,P.lo],{radius:400,color:css('m4'),weight:1.5,fillColor:css('m2'),fillOpacity:.18,interactive:false}).addTo(pmap);
+ st3.forEach(([m,x])=>L.circleMarker([x[1],x[2]],{radius:7,color:'#fff',weight:2.5,fillColor:css('m5'),fillOpacity:1}).bindTooltip(esc(x[0])+' · '+walkMin(m)+' min',{permanent:true,direction:'top',offset:[0,-6]}).addTo(pmap));
+ L.circleMarker([P.la,P.lo],{radius:9,color:'#fff',weight:3,fillColor:css('acc'),fillOpacity:1}).bindTooltip(esc(P.pc),{permanent:true,direction:'right',offset:[8,0]}).addTo(pmap);
+ const b=L.latLngBounds([[P.la,P.lo],...st3.map(([,x])=>[x[1],x[2]])]);pmap.fitBounds(b.pad(.25),{maxZoom:16,animate:false});
+ try{await ensureGL();const m=isDark()?'dark':'positron';const sty=STYLES[m]||(STYLES[m]=await fetch('https://tiles.openfreemap.org/styles/'+m).then(r=>{if(!r.ok)throw 0;return r.json();}));if(pmap&&pmap.getContainer()===box)L.maplibreGL({style:sty,interactive:false,attributionControl:false,fadeDuration:0}).addTo(pmap);}catch(e){}}
+
 /* routing */
-function route(){const h=location.hash.replace(/^#\/?/,''),n=BYSLUG[h],seg=h.split('/');view=n?'borough':['results','shortlist','about'].includes(h)?h:h==='map'?'results':['pc','compare','listing'].includes(seg[0])?'pc':'start';
- $$('.view').forEach(v=>v.hidden=v.id!=='v-'+view);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===view));const tab=h==='map'?'map':view==='borough'?'results':view;$$('.bnav a').forEach(a=>{const on=a.dataset.r===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});document.documentElement.classList.toggle('mapmode',h==='map');closePop();
+function route(){const h=location.hash.replace(/^#\/?/,''),n=BYSLUG[h],seg=h.split('/');view=n?'borough':(h==='home'||(APP&&!h))?'home':['results','shortlist','about'].includes(h)?h:h==='map'?'results':['pc','compare','listing'].includes(seg[0])?'pc':'start';
+ $$('.view').forEach(v=>v.hidden=v.id!=='v-'+view);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===view));const tab=h==='map'?'map':view==='borough'?'results':view==='shortlist'?'home':view;$$('.bnav a').forEach(a=>{const on=a.dataset.r===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});document.documentElement.classList.toggle('mapmode',h==='map');closePop();
+ if(view==='home')renderHome();
  if(view==='start'){renderQuiz();paintPreview();}
- if(view==='results'){renderFbar();renderList();restyle();if(map)setTimeout(fitMap,40);}
- if(n)renderBorough(n);if(view==='shortlist')renderShortlist();
+ if(view==='results'){renderFbar();renderList();restyle();if(map)setTimeout(fitMap,40);if(h==='map')renderTmap();}
+ if(n){renderBorough(n);if(goCheck){goCheck=false;const c=$('bpage').querySelector('.check');if(c){c.closest('.card').scrollIntoView({block:'start'});return;}}}if(view==='shortlist')renderShortlist();
  if(view==='pc'){const a=seg.slice(1).map(decodeURIComponent);if(seg[0]==='pc'&&a[0])renderReport(a[0]);else if(seg[0]==='compare')renderCompare((a[0]||'').split(','));else if(seg[0]==='listing'&&a[0])renderReport(a[0],{rent:+a[1]||0,beds:+a[2]||0});else pcHome();}
  window.scrollTo(0,0);if(!(view==='pc'&&seg[1]))document.title=(n?n+' · ':view==='results'?'Your matches · ':view==='pc'?'Postcodes · ':'')+'nook';}
 window.addEventListener('hashchange',route);
-$('restart').onclick=()=>{st.done=false;step=0;save();location.hash='';route();};
+$('restart').onclick=()=>{st.done=false;step=0;save();location.hash=APP?'start':'';route();};
 $$('.slN').forEach(b=>{b.textContent=st.sl.length;b.classList.toggle('z',!st.sl.length);});
 route();
 Promise.all(['boroughs.json','areas.json','postcodes.json','extra.json','districts.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([GEO,A,PCG,EX,DS])=>{
  AREAS=A;X=EX;DIST=DS.d;DMETA=DS.meta||{};DCACHE=null;PCG.features.forEach(f=>PC[f.properties.pc]=f.properties);buildMini(GEO);initMap(GEO,PCG);
- if(!location.hash&&st.done){location.hash='results';}else route();
+ if(!location.hash&&st.done&&!APP){location.hash='results';}else route();
 }).catch(()=>{$('preview').innerHTML='<p class="muted" style="padding:20px">Couldn\'t load the map. Try reloading.</p>';});
 const re=()=>{setTiles();if(view==='results')restyle();if(view==='start')paintPreview();};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);
